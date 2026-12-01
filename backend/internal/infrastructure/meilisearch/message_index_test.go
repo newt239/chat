@@ -46,7 +46,7 @@ func TestMessageIndexSearch(t *testing.T) {
 	uid := fmt.Sprintf("test_messages_%d", time.Now().UnixNano())
 	client := meili.New(url, meili.WithAPIKey(apiKey))
 	index := &MessageIndex{index: client.Index(uid)}
-	t.Cleanup(func() { _, _ = client.DeleteIndexWithContext(ctx, uid) })
+	t.Cleanup(func() { _, _ = client.DeleteIndex(ctx, uid) })
 	if err := index.EnsureSettings(ctx); err != nil {
 		t.Fatalf("設定に失敗しました: %v", err)
 	}
@@ -129,7 +129,7 @@ func TestMessageIndexSearch(t *testing.T) {
 func waitForIndexing(t *testing.T, index *MessageIndex) {
 	t.Helper()
 	for range 100 {
-		stats, err := index.index.GetStatsWithContext(context.Background(), nil)
+		stats, err := index.index.GetStats(context.Background(), nil)
 		if err != nil {
 			t.Fatalf("状態の取得に失敗しました: %v", err)
 		}

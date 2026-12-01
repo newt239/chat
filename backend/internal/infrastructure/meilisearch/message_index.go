@@ -59,7 +59,7 @@ type messageDocument struct {
 }
 
 func (i *MessageIndex) EnsureSettings(ctx context.Context) error {
-	task, err := i.index.UpdateSettingsWithContext(ctx, messageIndexSettings)
+	task, err := i.index.UpdateSettings(ctx, messageIndexSettings)
 	if err != nil {
 		return err
 	}
@@ -67,7 +67,7 @@ func (i *MessageIndex) EnsureSettings(ctx context.Context) error {
 }
 
 func (i *MessageIndex) IsEmpty(ctx context.Context) (bool, error) {
-	stats, err := i.index.GetStatsWithContext(ctx, nil)
+	stats, err := i.index.GetStats(ctx, nil)
 	if err != nil {
 		return false, err
 	}
@@ -87,7 +87,7 @@ func (i *MessageIndex) Search(ctx context.Context, c domainrepository.MessageSea
 	if c.Sort != domainrepository.MessageSearchSortRelevance {
 		req.Sort = []string{"created_at:desc"}
 	}
-	res, err := i.index.SearchWithContext(ctx, strings.Join(c.Terms, " "), req)
+	res, err := i.index.Search(ctx, strings.Join(c.Terms, " "), req)
 	if err != nil {
 		return nil, err
 	}
@@ -127,7 +127,7 @@ func (i *MessageIndex) Upsert(ctx context.Context, documents []domainrepository.
 			CreatedAt:        d.CreatedAt.UnixMilli(),
 		})
 	}
-	_, err := i.index.AddDocumentsWithContext(ctx, docs, &meili.DocumentOptions{PrimaryKey: &primaryKey})
+	_, err := i.index.AddDocuments(ctx, docs, &meili.DocumentOptions{PrimaryKey: &primaryKey})
 	return err
 }
 
@@ -135,17 +135,17 @@ func (i *MessageIndex) Delete(ctx context.Context, messageIDs []string) error {
 	if len(messageIDs) == 0 {
 		return nil
 	}
-	_, err := i.index.DeleteDocumentsWithContext(ctx, messageIDs, nil)
+	_, err := i.index.DeleteDocuments(ctx, messageIDs, nil)
 	return err
 }
 
 func (i *MessageIndex) DeleteAll(ctx context.Context) error {
-	_, err := i.index.DeleteAllDocumentsWithContext(ctx, nil)
+	_, err := i.index.DeleteAllDocuments(ctx, nil)
 	return err
 }
 
 func (i *MessageIndex) wait(ctx context.Context, info *meili.TaskInfo) error {
-	task, err := i.index.WaitForTaskWithContext(ctx, info.TaskUID, 100*time.Millisecond)
+	task, err := i.index.WaitForTask(ctx, info.TaskUID, 100*time.Millisecond)
 	if err != nil {
 		return err
 	}
