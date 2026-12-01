@@ -38,13 +38,13 @@
   - 色・角丸・文字・影はトークンのユーティリティ（`bg-surface`、`text-muted`、`border-border`、`rounded-md`、`text-caption`、`shadow-lg`など）だけを使い、`bg-white`や`gray-*`、`#fff`などの色を直書きしないでください。
   - 状態によるスタイルは React Aria の data 属性（`data-hovered:`、`data-pressed:`、`data-selected:`、`data-focus-visible:`など）で書いてください。
   - 画面の文言は直接書かず、`useTranslation()`の`t("機能.文脈.項目")`で`packages/i18n`の辞書から取ってください。日本語と英語の両方の辞書に追加します。日時は`@chat/i18n`のフォーマッタを使ってください。
-  - アニメーションは`motion/react`を使い、値は`#/lib/motion`の`transitions`から選んでください。
-  - 通知は`#/components/ui/ToastRegion/toast`の`toast()`を使ってください。
+  - アニメーションは`motion/react`を使い、値は`#/lib/motion.ts`の`transitions`から選んでください。
+  - 通知は`#/components/ui/ToastRegion/toast.ts`の`toast()`を使ってください。
 - DOM に依存しない共有ロジック（トークン・テーマ生成・i18n 辞書など）は`packages/`に置きます。変更したら`pnpm --filter "./packages/*" run codecheck`を実行してください。
 - 型定義に`interface`を使用せず、必ず`type`を使用してください（ライブラリの型拡張で`interface`が必須な`src/tanstack-router.d.ts`のような`.d.ts`は例外です）。
 - 安易に`window`オブジェクトを使用しないでください。
   - ページ遷移には TanStack Router の`Link`や`useNavigate`を使い、`to`にはルート ID（`"/app/$workspaceId/$channelId"`など）、パラメータは`params` / `search`で渡してください。URL 文字列を手で組み立てないでください。
-  - リンクは`#/components/ui/Link/Link`（見た目がボタンなら`#/components/ui/LinkButton/LinkButton`）を使ってください。TanStack Router の`createLink`で React Aria の`Link`を包んだもので、`to` / `params`が型検査されます。`@tanstack/react-router`の`Link`に見た目のクラスを直接書かないでください。
+  - リンクは`#/components/ui/Link/Link.tsx`（見た目がボタンなら`#/components/ui/LinkButton/LinkButton.tsx`）を使ってください。TanStack Router の`createLink`で React Aria の`Link`を包んだもので、`to` / `params`が型検査されます。`@tanstack/react-router`の`Link`に見た目のクラスを直接書かないでください。
   - React のツリー外（fetch インターセプタや WebSocket クライアント）から遷移する場合は`src/lib/navigation.ts`の`navigateTo`を使ってください。
   - ルートパラメータは`useParams({ from: "/app/$workspaceId" })`のように`from`を指定して取得してください。ルートの外からも使うコンポーネントでは`useParams({ strict: false })`を使います。
 - ルーティングは TanStack Router のファイルベースルーティングです。
@@ -52,7 +52,7 @@
   - search params は各ルートの`validateSearch`に zod スキーマを渡して検証し、`getRouteApi(...).useSearch()`などで読んでください。
   - `src/routeTree.gen.ts`は Vite プラグインが自動生成します。手で編集しないでください。
 - 使用しない引数は削除してください。また、極力引数は Optional にしないようにしてください。
-- インポート文は原則として絶対パスで書いてください。パスエイリアスは`#/`です（`#/lib/router`のように書きます）。ただし、同階層や一つ上の階層に限って相対パスでの記述を許可します。
+- インポート文は原則として絶対パスで書いてください。`frontend/package.json`の`imports`（Subpath Imports）で`#/`を`src/`にマップしています（`tsconfig.json`の`paths`は使いません）。Subpath Imports は拡張子を補完しないため、`#/lib/router.ts`のように`.ts` / `.tsx`の拡張子を必ず付けてください。ただし、同階層や一つ上の階層に限って相対パスでの記述を許可します。
 - ディレクトリの置き場所は次のとおりです。
   - 機能に閉じるコンポーネント・hooks・ユーティリティは`src/features/<機能>/`の`components/`・`hooks/`・`utils/`に置きます。1 つの機能でしか使わないものを`src/lib/`や`src/hooks/`に置かないでください。
   - ドメインを持たない汎用コンポーネントは`src/components/<グループ>/<コンポーネント名>/<コンポーネント名>.tsx`に置きます。グループは基本部品の`ui/`と、それを組み合わせた`block/`です。spec や付属のヘルパーも同じディレクトリに置きます。
@@ -63,7 +63,7 @@
 - 関数の返り値の型は明示しないでください。
 - API は Connect RPC です。`proto/chat/v1/`の定義を変更したらリポジトリルートで`pnpm run proto:format && pnpm run proto:lint && pnpm run generate:proto`を実行し、生成物（`backend/internal/gen/`・`frontend/src/gen/`）もコミットしてください。生成物は手で編集しないでください。
   - API の呼び出しは`@connectrpc/connect-query`の`useQuery(Service.method.xxx, input)` / `useMutation(Service.method.xxx)`を使ってください。キャッシュの無効化には`createConnectQueryKey`で作ったキーを使います（`useQuery`のキーには transport も含まれるため、`setQueryData`ではなく部分一致の`setQueriesData`を使ってください）。
-  - 日時は`google.protobuf.Timestamp`で届くため、`#/lib/timestamp`の`toDate`で`Date`に変換してください。
+  - 日時は`google.protobuf.Timestamp`で届くため、`#/lib/timestamp.ts`の`toDate`で`Date`に変換してください。
 
 ## バックエンド
 
