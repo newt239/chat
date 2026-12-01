@@ -2,8 +2,8 @@ import { create } from "@bufbuild/protobuf";
 import { screen } from "@testing-library/react";
 import { describe, expect, test } from "vite-plus/test";
 
-import { DraftSchema, DraftService } from "#/gen/chat/v1/draft_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { DraftSchema, DraftService } from "#/gen/chat/v1/draft_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { DraftIndicator } from "./DraftIndicator";
 

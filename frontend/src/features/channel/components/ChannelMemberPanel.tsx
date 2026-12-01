@@ -1,16 +1,16 @@
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { channelViewersAtom } from "#/features/channel/atoms";
-import { ChannelMemberManager } from "#/features/channel/components/ChannelMemberManager";
-import { ChannelMemberMenu } from "#/features/channel/components/ChannelMemberMenu";
-import { useChannelMembers } from "#/features/channel/hooks/useChannelMembers";
-import { useDMs } from "#/features/channel/hooks/useDM";
-import { MemberRow } from "#/features/member/components/MemberRow";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { channelViewersAtom } from "#/features/channel/atoms.ts";
+import { ChannelMemberManager } from "#/features/channel/components/ChannelMemberManager.tsx";
+import { ChannelMemberMenu } from "#/features/channel/components/ChannelMemberMenu.tsx";
+import { useChannelMembers } from "#/features/channel/hooks/useChannelMembers.ts";
+import { useDMs } from "#/features/channel/hooks/useDM.ts";
+import { MemberRow } from "#/features/member/components/MemberRow.tsx";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
 
-import type { ChannelMember } from "#/gen/chat/v1/channel_member_service_pb";
+import type { ChannelMember } from "#/gen/chat/v1/channel_member_service_pb.ts";
 
 type ChannelMemberPanelProps = {
   workspaceId: string;

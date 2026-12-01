@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, test } from "vite-plus/test";
 
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { SidebarNavTabs } from "./SidebarNavTabs";
 

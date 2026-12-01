@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 
-import { ComboBox } from "#/components/ui/ComboBox/ComboBox";
-import { Switch } from "#/components/ui/Switch/Switch";
-import { usePreferences, useUpdatePreferences } from "#/hooks/usePreferences";
+import { ComboBox } from "#/components/ui/ComboBox/ComboBox.tsx";
+import { Switch } from "#/components/ui/Switch/Switch.tsx";
+import { usePreferences, useUpdatePreferences } from "#/hooks/usePreferences.ts";
 
 import { SettingRow } from "./SettingRow";
 

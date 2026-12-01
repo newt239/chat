@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
-import { usePreferences } from "#/hooks/usePreferences";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
+import { usePreferences } from "#/hooks/usePreferences.ts";
 
 import { useTypingUsers } from "../hooks/useTypingUsers";
 

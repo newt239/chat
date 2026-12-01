@@ -1,5 +1,5 @@
-import { CustomEmoji } from "#/features/customEmoji/components/CustomEmoji";
-import { customEmojiName } from "#/features/customEmoji/utils/customEmoji";
+import { CustomEmoji } from "#/features/customEmoji/components/CustomEmoji.tsx";
+import { customEmojiName } from "#/features/customEmoji/utils/customEmoji.ts";
 
 type ReactionEmojiProps = {
   emoji: string;

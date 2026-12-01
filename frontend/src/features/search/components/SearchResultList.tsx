@@ -3,20 +3,20 @@ import type { ReactNode } from "react";
 import { IconHash, IconLock, IconUsers } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { Link } from "#/components/ui/Link/Link";
-import { MemberRow } from "#/features/member/components/MemberRow";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
-import { workspaceRoleKey } from "#/features/member/utils/workspaceRoleKeys";
-import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory";
-import { MessageListCard } from "#/features/message/components/MessageListCard";
-import { excerpt, splitHighlights } from "#/features/search/utils/highlights";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { MemberRow } from "#/features/member/components/MemberRow.tsx";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
+import { workspaceRoleKey } from "#/features/member/utils/workspaceRoleKeys.ts";
+import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory.ts";
+import { MessageListCard } from "#/features/message/components/MessageListCard.tsx";
+import { excerpt, splitHighlights } from "#/features/search/utils/highlights.ts";
 
-import type { SearchFilter } from "#/features/search/schemas";
-import type { Channel } from "#/gen/chat/v1/channel_service_pb";
-import type { MessageSearchHit } from "#/gen/chat/v1/search_service_pb";
-import type { UserGroup } from "#/gen/chat/v1/user_group_service_pb";
-import type { WorkspaceMember } from "#/gen/chat/v1/workspace_service_pb";
+import type { SearchFilter } from "#/features/search/schemas.ts";
+import type { Channel } from "#/gen/chat/v1/channel_service_pb.ts";
+import type { MessageSearchHit } from "#/gen/chat/v1/search_service_pb.ts";
+import type { UserGroup } from "#/gen/chat/v1/user_group_service_pb.ts";
+import type { WorkspaceMember } from "#/gen/chat/v1/workspace_service_pb.ts";
 
 type SearchResultListProps = {
   messages: MessageSearchHit[];

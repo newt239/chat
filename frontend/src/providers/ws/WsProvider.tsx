@@ -3,11 +3,11 @@ import { useEffect, useState } from "react";
 import { createClient } from "@connectrpc/connect";
 import { useAtomValue } from "jotai";
 
-import { RealtimeService } from "#/gen/chat/v1/realtime_service_pb";
-import { transport } from "#/lib/api/transport";
-import { isMobileApp, isTauri } from "#/lib/platform/platform";
-import { WsClient } from "#/lib/ws";
-import { sessionAtom } from "#/providers/store/auth";
+import { RealtimeService } from "#/gen/chat/v1/realtime_service_pb.ts";
+import { transport } from "#/lib/api/transport.ts";
+import { isMobileApp, isTauri } from "#/lib/platform/platform.ts";
+import { WsClient } from "#/lib/ws.ts";
+import { sessionAtom } from "#/providers/store/auth.ts";
 
 import { WsClientContext } from "./useWsClient";
 

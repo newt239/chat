@@ -1,7 +1,7 @@
 import { createLink } from "@tanstack/react-router";
 import { Link as AriaLink } from "react-aria-components";
 
-import { focusRing, withBaseClassName } from "#/components/ui/styles/styles";
+import { focusRing, withBaseClassName } from "#/components/ui/styles/styles.ts";
 
 import type { LinkProps } from "react-aria-components";
 

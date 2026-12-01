@@ -2,7 +2,7 @@ import { useQuery } from "@connectrpc/connect-query";
 import { IconPencil } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { DraftService } from "#/gen/chat/v1/draft_service_pb";
+import { DraftService } from "#/gen/chat/v1/draft_service_pb.ts";
 
 type DraftIndicatorProps = {
   workspaceId: string;

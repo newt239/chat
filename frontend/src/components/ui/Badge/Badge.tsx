@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { cn } from "#/components/ui/styles/styles";
+import { cn } from "#/components/ui/styles/styles.ts";
 
 const tones = {
   // 強調したいラベル

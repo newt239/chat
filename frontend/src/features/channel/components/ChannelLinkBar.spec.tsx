@@ -3,13 +3,13 @@ import { fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { WorkspaceDialogs } from "#/features/layout/components/WorkspaceDialogs";
-import { ChannelLinkSchema, ChannelLinkService } from "#/gen/chat/v1/channel_link_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { WorkspaceDialogs } from "#/features/layout/components/WorkspaceDialogs.tsx";
+import { ChannelLinkSchema, ChannelLinkService } from "#/gen/chat/v1/channel_link_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { ChannelLinkBar } from "./ChannelLinkBar";
 
-import type { UpdateChannelLinkRequest } from "#/gen/chat/v1/channel_link_service_pb";
+import type { UpdateChannelLinkRequest } from "#/gen/chat/v1/channel_link_service_pb.ts";
 
 describe("ChannelLinkBar", () => {
   test("右クリックの「編集」でリンクを編集する", async () => {

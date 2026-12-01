@@ -3,7 +3,7 @@ import type { Ref } from "react";
 import { IconSearch } from "@tabler/icons-react";
 import { SearchField as AriaSearchField, Input } from "react-aria-components";
 
-import { withBaseClassName } from "#/components/ui/styles/styles";
+import { withBaseClassName } from "#/components/ui/styles/styles.ts";
 
 import type { SearchFieldProps as AriaSearchFieldProps } from "react-aria-components";
 

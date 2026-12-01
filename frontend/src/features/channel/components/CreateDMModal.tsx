@@ -7,22 +7,22 @@ import { AnimatePresence, motion } from "motion/react";
 import { Button as AriaButton, Form, ListBox, ListBoxItem, Text } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { Button } from "#/components/ui/Button/Button";
-import { Dialog } from "#/components/ui/Dialog/Dialog";
-import { SearchField } from "#/components/ui/SearchField/SearchField";
-import { cn, focusRing } from "#/components/ui/styles/styles";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { ChannelNameField } from "#/features/channel/components/ChannelNameField";
-import { useChannels, useCreateChannel } from "#/features/channel/hooks/useChannel";
-import { validateChannelPath } from "#/features/channel/utils/channelPath";
-import { useMembers } from "#/features/member/hooks/useMembers";
-import { transitions } from "#/lib/motion";
-import { myUserIdAtom } from "#/providers/store/auth";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
+import { SearchField } from "#/components/ui/SearchField/SearchField.tsx";
+import { cn, focusRing } from "#/components/ui/styles/styles.ts";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { ChannelNameField } from "#/features/channel/components/ChannelNameField.tsx";
+import { useChannels, useCreateChannel } from "#/features/channel/hooks/useChannel.ts";
+import { validateChannelPath } from "#/features/channel/utils/channelPath.ts";
+import { useMembers } from "#/features/member/hooks/useMembers.ts";
+import { transitions } from "#/lib/motion.ts";
+import { myUserIdAtom } from "#/providers/store/auth.ts";
 
 import { useCreateDM, useCreateGroupDM } from "../hooks/useDM";
 
-import type { DirectMessage } from "#/gen/chat/v1/direct_message_service_pb";
+import type { DirectMessage } from "#/gen/chat/v1/direct_message_service_pb.ts";
 
 // 自分を含めた DM の上限。超えると非公開チャンネルとして作る
 const DM_MAX = 10;

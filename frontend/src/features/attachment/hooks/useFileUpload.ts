@@ -4,9 +4,9 @@ import { formatBytes } from "@chat/i18n/format";
 import { useMutation } from "@connectrpc/connect-query";
 import { useTranslation } from "react-i18next";
 
-import { AttachmentService } from "#/gen/chat/v1/attachment_service_pb";
-import { usePreferences } from "#/hooks/usePreferences";
-import { putToStorage } from "#/lib/upload";
+import { AttachmentService } from "#/gen/chat/v1/attachment_service_pb.ts";
+import { usePreferences } from "#/hooks/usePreferences.ts";
+import { putToStorage } from "#/lib/upload.ts";
 
 import { measureMedia } from "../utils/measureMedia";
 

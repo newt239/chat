@@ -5,12 +5,12 @@ import { getRouteApi } from "@tanstack/react-router";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import { Link } from "#/components/ui/Link/Link";
-import { TextField } from "#/components/ui/TextField/TextField";
-import { useCompleteLogin } from "#/features/auth/hooks/useCompleteLogin";
-import { AuthService } from "#/gen/chat/v1/auth_service_pb";
-import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
-import { sessionAtom } from "#/providers/store/auth";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { useCompleteLogin } from "#/features/auth/hooks/useCompleteLogin.ts";
+import { AuthService } from "#/gen/chat/v1/auth_service_pb.ts";
+import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { sessionAtom } from "#/providers/store/auth.ts";
 
 import { AuthCard } from "./AuthCard";
 import { AuthMethods } from "./AuthMethods";

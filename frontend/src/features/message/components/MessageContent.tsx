@@ -1,12 +1,12 @@
-import { cn } from "#/components/ui/styles/styles";
-import { useCustomEmojiMap } from "#/features/customEmoji/hooks/useCustomEmojis";
-import { LinkPreviewEmbed } from "#/features/link/components/LinkPreviewEmbed";
+import { cn } from "#/components/ui/styles/styles.ts";
+import { useCustomEmojiMap } from "#/features/customEmoji/hooks/useCustomEmojis.ts";
+import { LinkPreviewEmbed } from "#/features/link/components/LinkPreviewEmbed.tsx";
 
 import { isJumboEmoji } from "../utils/isJumboEmoji";
 import { jumboClassName, markdownClassName } from "../utils/markdown/className";
 import { renderMarkdown } from "../utils/markdown/renderer";
 
-import type { Message } from "#/gen/chat/v1/message_pb";
+import type { Message } from "#/gen/chat/v1/message_pb.ts";
 
 type MessageContentProps = {
   message: Message;

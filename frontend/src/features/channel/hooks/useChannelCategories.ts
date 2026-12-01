@@ -1,10 +1,10 @@
 import { createConnectQueryKey, useMutation, useQuery } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { ChannelCategoryService } from "#/gen/chat/v1/channel_category_service_pb";
-import { toastError } from "#/lib/toastError";
+import { ChannelCategoryService } from "#/gen/chat/v1/channel_category_service_pb.ts";
+import { toastError } from "#/lib/toastError.ts";
 
-import type { ListChannelCategoriesResponse } from "#/gen/chat/v1/channel_category_service_pb";
+import type { ListChannelCategoriesResponse } from "#/gen/chat/v1/channel_category_service_pb.ts";
 
 const channelCategoriesKey = (workspaceId: string) =>
   createConnectQueryKey({

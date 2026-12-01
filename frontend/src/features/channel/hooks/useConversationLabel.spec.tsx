@@ -2,13 +2,13 @@ import { create } from "@bufbuild/protobuf";
 import { screen } from "@testing-library/react";
 import { describe, expect, test } from "vite-plus/test";
 
-import { ChannelSchema, ChannelService } from "#/gen/chat/v1/channel_service_pb";
+import { ChannelSchema, ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
 import {
   DirectMessageSchema,
   DirectMessageService,
   DirectMessageType,
-} from "#/gen/chat/v1/direct_message_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+} from "#/gen/chat/v1/direct_message_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { useConversationLabel } from "./useConversationLabel";
 

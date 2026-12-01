@@ -2,13 +2,13 @@ import { useQuery } from "@connectrpc/connect-query";
 import { useRouter } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { CopyableUrl } from "#/components/block/CopyableUrl/CopyableUrl";
-import { Switch } from "#/components/ui/Switch/Switch";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { useAdminActions } from "#/features/admin/hooks/useAdminActions";
-import { usePasswordAuthEnabled } from "#/features/auth/hooks/usePasswordAuthEnabled";
-import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
-import { toShareUrl } from "#/lib/shareUrl";
+import { CopyableUrl } from "#/components/block/CopyableUrl/CopyableUrl.tsx";
+import { Switch } from "#/components/ui/Switch/Switch.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { useAdminActions } from "#/features/admin/hooks/useAdminActions.ts";
+import { usePasswordAuthEnabled } from "#/features/auth/hooks/usePasswordAuthEnabled.ts";
+import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { toShareUrl } from "#/lib/shareUrl.ts";
 
 type AdminSignupSettingsProps = {
   workspaceId: string;

@@ -1,10 +1,10 @@
 import { Code, ConnectError } from "@connectrpc/connect";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { toastError } from "#/lib/toastError";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { toastError } from "#/lib/toastError.ts";
 
-vi.mock("#/components/ui/ToastRegion/toast", () => ({ toast: vi.fn() }));
+vi.mock("#/components/ui/ToastRegion/toast.ts", () => ({ toast: vi.fn() }));
 
 describe("toastError", () => {
   afterEach(() => {

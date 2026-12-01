@@ -1,4 +1,4 @@
-import { cn } from "#/components/ui/styles/styles";
+import { cn } from "#/components/ui/styles/styles.ts";
 
 type SkeletonProps = {
   // 大きさと形は利用側で指定する（例: "h-4 w-32"、"size-8 rounded-full"）

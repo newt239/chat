@@ -2,10 +2,10 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { MenuItem } from "#/components/ui/MenuItem/MenuItem";
-import { MenuSection } from "#/components/ui/MenuSection/MenuSection";
-import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { MenuItem } from "#/components/ui/MenuItem/MenuItem.tsx";
+import { MenuSection } from "#/components/ui/MenuSection/MenuSection.tsx";
+import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator.tsx";
 
 import { Menu } from "./Menu";
 

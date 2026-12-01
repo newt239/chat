@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 
-import { putToStorage } from "#/lib/upload";
+import { putToStorage } from "#/lib/upload.ts";
 
 type Listener = () => void;
 type SentRequest = { method: string; url: string; contentType: string | null };

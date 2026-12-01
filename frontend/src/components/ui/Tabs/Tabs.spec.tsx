@@ -2,9 +2,9 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { Tab } from "#/components/ui/Tab/Tab";
-import { TabList } from "#/components/ui/TabList/TabList";
-import { TabPanel } from "#/components/ui/TabPanel/TabPanel";
+import { Tab } from "#/components/ui/Tab/Tab.tsx";
+import { TabList } from "#/components/ui/TabList/TabList.tsx";
+import { TabPanel } from "#/components/ui/TabPanel/TabPanel.tsx";
 
 import { Tabs } from "./Tabs";
 

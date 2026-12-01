@@ -2,14 +2,14 @@ import { timestampNow } from "@bufbuild/protobuf/wkt";
 import { useMutation } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { ChannelService } from "#/gen/chat/v1/channel_service_pb";
-import { toastError } from "#/lib/toastError";
+import { ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
+import { toastError } from "#/lib/toastError.ts";
 
 import { channelListKey } from "./useChannel";
 import { updateListedDM } from "./useDM";
 import { useUpdateReadState } from "./useUpdateReadState";
 
-import type { DirectMessage } from "#/gen/chat/v1/direct_message_service_pb";
+import type { DirectMessage } from "#/gen/chat/v1/direct_message_service_pb.ts";
 
 /** サイドバーの行やチャンネルの「その他」メニューから行う、スター・ミュート・既読の操作 */
 export const useChannelListActions = (workspaceId: string) => {

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { RefObject } from "react";
 
-import { useWsClient } from "#/providers/ws/useWsClient";
+import { useWsClient } from "#/providers/ws/useWsClient.ts";
 
 const TYPING_THROTTLE_MS = 2_000;
 const TYPING_IDLE_MS = 5_000;

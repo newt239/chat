@@ -1,9 +1,9 @@
 import { callUnaryMethod, createConnectQueryKey, useTransport } from "@connectrpc/connect-query";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
-import { MentionService } from "#/gen/chat/v1/mention_service_pb";
+import { MentionService } from "#/gen/chat/v1/mention_service_pb.ts";
 
-import type { MentionCursor } from "#/gen/chat/v1/mention_service_pb";
+import type { MentionCursor } from "#/gen/chat/v1/mention_service_pb.ts";
 
 // connect-query の useInfiniteQuery は最初のカーソルに undefined を渡せないため、TanStack Query を直接使う
 export const useMentions = (workspaceId: string) => {

@@ -3,8 +3,8 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 
-import { AuthService } from "#/gen/chat/v1/auth_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { AuthService } from "#/gen/chat/v1/auth_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { AuthMethods } from "./AuthMethods";
 

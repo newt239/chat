@@ -9,15 +9,15 @@ import {
   updateMessagePages,
   updateTimelineMessage,
   updateUserMessages,
-} from "#/features/message/utils/updateTimelineMessage";
-import { pinListKey } from "#/features/pin/hooks/useTogglePin";
-import { ThreadMetadataSchema, TimelineItemSchema } from "#/gen/chat/v1/message_pb";
-import { myUserIdAtom } from "#/providers/store/auth";
-import { useWsClient } from "#/providers/ws/useWsClient";
+} from "#/features/message/utils/updateTimelineMessage.ts";
+import { pinListKey } from "#/features/pin/hooks/useTogglePin.ts";
+import { ThreadMetadataSchema, TimelineItemSchema } from "#/gen/chat/v1/message_pb.ts";
+import { myUserIdAtom } from "#/providers/store/auth.ts";
+import { useWsClient } from "#/providers/ws/useWsClient.ts";
 
 import { messagePagesKey } from "./useMessagePages";
 
-import type { TimelineItem } from "#/gen/chat/v1/message_pb";
+import type { TimelineItem } from "#/gen/chat/v1/message_pb.ts";
 
 type UseChannelTimelineArgs = {
   channelId: string;

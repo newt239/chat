@@ -1,23 +1,23 @@
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { Button } from "#/components/ui/Button/Button";
-import { Dialog } from "#/components/ui/Dialog/Dialog";
-import { Tab } from "#/components/ui/Tab/Tab";
-import { TabList } from "#/components/ui/TabList/TabList";
-import { TabPanel } from "#/components/ui/TabPanel/TabPanel";
-import { Tabs } from "#/components/ui/Tabs/Tabs";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
-import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory";
-import { useDateFormat } from "#/hooks/useDateFormat";
-import { toDate } from "#/lib/timestamp";
-import { myUserIdAtom } from "#/providers/store/auth";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
+import { Tab } from "#/components/ui/Tab/Tab.tsx";
+import { TabList } from "#/components/ui/TabList/TabList.tsx";
+import { TabPanel } from "#/components/ui/TabPanel/TabPanel.tsx";
+import { Tabs } from "#/components/ui/Tabs/Tabs.tsx";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
+import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory.ts";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
+import { toDate } from "#/lib/timestamp.ts";
+import { myUserIdAtom } from "#/providers/store/auth.ts";
 
 import { ALL_REACTIONS_TAB, groupReactions } from "../utils/groupReactions";
 import { ReactionEmoji } from "./ReactionEmoji";
 
-import type { Message } from "#/gen/chat/v1/message_pb";
+import type { Message } from "#/gen/chat/v1/message_pb.ts";
 
 type ReactionsDialogProps = {
   message: Message;

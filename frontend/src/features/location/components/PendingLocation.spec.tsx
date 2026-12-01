@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { MessageLocationSchema } from "#/gen/chat/v1/message_pb";
+import { MessageLocationSchema } from "#/gen/chat/v1/message_pb.ts";
 
 import { PendingLocation } from "./PendingLocation";
 

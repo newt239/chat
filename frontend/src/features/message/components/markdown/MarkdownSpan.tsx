@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
-import { CustomEmoji } from "#/features/customEmoji/components/CustomEmoji";
-import { Mention } from "#/features/mention/components/Mention";
-import { splitMentionTokens } from "#/features/mention/utils/mentionToken";
+import { CustomEmoji } from "#/features/customEmoji/components/CustomEmoji.tsx";
+import { Mention } from "#/features/mention/components/Mention.tsx";
+import { splitMentionTokens } from "#/features/mention/utils/mentionToken.ts";
 
 type MarkdownSpanProps = {
   className?: string;

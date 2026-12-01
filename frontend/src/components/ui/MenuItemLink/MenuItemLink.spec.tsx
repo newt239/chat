@@ -9,8 +9,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test } from "vite-plus/test";
 
-import { Button } from "#/components/ui/Button/Button";
-import { Menu } from "#/components/ui/Menu/Menu";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Menu } from "#/components/ui/Menu/Menu.tsx";
 
 import { MenuItemLink } from "./MenuItemLink";
 

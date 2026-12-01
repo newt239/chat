@@ -9,7 +9,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vite-plus/test";
 
-import { LinkButton } from "#/components/ui/LinkButton/LinkButton";
+import { LinkButton } from "#/components/ui/LinkButton/LinkButton.tsx";
 
 import { Link } from "./Link";
 

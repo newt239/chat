@@ -1,10 +1,10 @@
 import { locales } from "@chat/i18n/i18n";
 import { useTranslation } from "react-i18next";
 
-import { SegmentedControl } from "#/components/ui/SegmentedControl/SegmentedControl";
-import { Switch } from "#/components/ui/Switch/Switch";
-import { usePreferences, useUpdatePreferences } from "#/hooks/usePreferences";
-import { channelSortOrders } from "#/providers/store/preferences";
+import { SegmentedControl } from "#/components/ui/SegmentedControl/SegmentedControl.tsx";
+import { Switch } from "#/components/ui/Switch/Switch.tsx";
+import { usePreferences, useUpdatePreferences } from "#/hooks/usePreferences.ts";
+import { channelSortOrders } from "#/providers/store/preferences.ts";
 
 import { SettingRow } from "./SettingRow";
 

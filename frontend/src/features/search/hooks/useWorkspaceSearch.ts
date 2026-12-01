@@ -2,15 +2,15 @@ import { create } from "@bufbuild/protobuf";
 import { timestampFromDate } from "@bufbuild/protobuf/wkt";
 import { skipToken, useQuery } from "@connectrpc/connect-query";
 
-import { useChannels } from "#/features/channel/hooks/useChannel";
-import { isDescendantPath } from "#/features/channel/utils/channelTree";
-import { useMembers } from "#/features/member/hooks/useMembers";
-import { searchFilterMessages, searchSortMessages } from "#/features/search/schemas";
+import { useChannels } from "#/features/channel/hooks/useChannel.ts";
+import { isDescendantPath } from "#/features/channel/utils/channelTree.ts";
+import { useMembers } from "#/features/member/hooks/useMembers.ts";
+import { searchFilterMessages, searchSortMessages } from "#/features/search/schemas.ts";
 import {
   hasSearchConditions,
   parseSearchQuery,
   searchDateRange,
-} from "#/features/search/utils/searchQuery";
+} from "#/features/search/utils/searchQuery.ts";
 import {
   ChannelSearchResultSchema,
   MessageSearchResultSchema,
@@ -18,11 +18,11 @@ import {
   SearchService,
   UserGroupSearchResultSchema,
   UserSearchResultSchema,
-} from "#/gen/chat/v1/search_service_pb";
+} from "#/gen/chat/v1/search_service_pb.ts";
 
-import type { SearchParams } from "#/features/search/schemas";
-import type { SearchHas as SearchHasValue } from "#/features/search/utils/searchQuery";
-import type { WorkspaceMember } from "#/gen/chat/v1/workspace_service_pb";
+import type { SearchParams } from "#/features/search/schemas.ts";
+import type { SearchHas as SearchHasValue } from "#/features/search/utils/searchQuery.ts";
+import type { WorkspaceMember } from "#/gen/chat/v1/workspace_service_pb.ts";
 
 const hasMessages: Record<SearchHasValue, SearchHas> = {
   file: SearchHas.FILE,

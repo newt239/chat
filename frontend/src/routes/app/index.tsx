@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
-import { WorkspaceSelection } from "#/features/workspace/components/WorkspaceSelection";
+import { WorkspaceSelection } from "#/features/workspace/components/WorkspaceSelection.tsx";
 
 export const Route = createFileRoute("/app/")({
   component: WorkspaceSelection,

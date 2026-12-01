@@ -1,15 +1,15 @@
 import { IconTrash } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { Badge } from "#/components/ui/Badge/Badge";
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { LinkButton } from "#/components/ui/LinkButton/LinkButton";
-import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory";
-import { useDateFormat } from "#/hooks/useDateFormat";
-import { messageLocation } from "#/lib/messageLocation";
-import { toDate } from "#/lib/timestamp";
+import { Badge } from "#/components/ui/Badge/Badge.tsx";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { LinkButton } from "#/components/ui/LinkButton/LinkButton.tsx";
+import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory.ts";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
+import { messageLocation } from "#/lib/messageLocation.ts";
+import { toDate } from "#/lib/timestamp.ts";
 
-import type { Draft } from "#/gen/chat/v1/draft_service_pb";
+import type { Draft } from "#/gen/chat/v1/draft_service_pb.ts";
 
 type DraftListItemProps = {
   workspaceId: string;

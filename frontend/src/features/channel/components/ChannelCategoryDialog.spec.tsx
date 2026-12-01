@@ -6,8 +6,8 @@ import { describe, expect, test, vi } from "vite-plus/test";
 import {
   ChannelCategorySchema,
   ChannelCategoryService,
-} from "#/gen/chat/v1/channel_category_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+} from "#/gen/chat/v1/channel_category_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { ChannelCategoryDialog } from "./ChannelCategoryDialog";
 
@@ -15,7 +15,7 @@ import type {
   CreateChannelCategoryRequest,
   SetChannelCategoryRequest,
   UpdateChannelCategoryRequest,
-} from "#/gen/chat/v1/channel_category_service_pb";
+} from "#/gen/chat/v1/channel_category_service_pb.ts";
 
 describe("ChannelCategoryDialog", () => {
   test("作成したカテゴリへ指定のチャンネルを移して閉じる", async () => {

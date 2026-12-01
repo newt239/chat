@@ -2,13 +2,13 @@ import { IconChevronDown, IconPlus, IconSettings, IconShieldCheck } from "@table
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Menu } from "#/components/ui/Menu/Menu";
-import { MenuItemLink } from "#/components/ui/MenuItemLink/MenuItemLink";
-import { MenuSection } from "#/components/ui/MenuSection/MenuSection";
-import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator";
-import { focusRing } from "#/components/ui/styles/styles";
-import { useIsWorkspaceAdmin } from "#/hooks/useIsWorkspaceAdmin";
-import { openDialog } from "#/lib/overlaySearch";
+import { Menu } from "#/components/ui/Menu/Menu.tsx";
+import { MenuItemLink } from "#/components/ui/MenuItemLink/MenuItemLink.tsx";
+import { MenuSection } from "#/components/ui/MenuSection/MenuSection.tsx";
+import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator.tsx";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+import { useIsWorkspaceAdmin } from "#/hooks/useIsWorkspaceAdmin.ts";
+import { openDialog } from "#/lib/overlaySearch.ts";
 
 import { useWorkspaces } from "../hooks/useWorkspace";
 import { WorkspaceLogo } from "./WorkspaceLogo";

@@ -2,20 +2,20 @@ import { create } from "@bufbuild/protobuf";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { BaseMessageInput } from "#/features/message/components/BaseMessageInput";
-import { MessageItem } from "#/features/message/components/MessageItem";
-import { MessageList } from "#/features/message/components/MessageList";
-import { SystemMessageItem } from "#/features/message/components/SystemMessageItem";
-import { ThreadPanelContext } from "#/features/message/hooks/useOwnsMessageOverlay";
-import { buildTimelineRows } from "#/features/message/utils/timelineRows";
-import { TimelineItemSchema } from "#/gen/chat/v1/message_pb";
-import { useDateFormat } from "#/hooks/useDateFormat";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { BaseMessageInput } from "#/features/message/components/BaseMessageInput.tsx";
+import { MessageItem } from "#/features/message/components/MessageItem.tsx";
+import { MessageList } from "#/features/message/components/MessageList.tsx";
+import { SystemMessageItem } from "#/features/message/components/SystemMessageItem.tsx";
+import { ThreadPanelContext } from "#/features/message/hooks/useOwnsMessageOverlay.ts";
+import { buildTimelineRows } from "#/features/message/utils/timelineRows.ts";
+import { TimelineItemSchema } from "#/gen/chat/v1/message_pb.ts";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
 
 import { useThreadReplies } from "../hooks/useThreadReplies";
 
-import type { TimelineRow } from "#/features/message/utils/timelineRows";
-import type { Message, SystemMessage } from "#/gen/chat/v1/message_pb";
+import type { TimelineRow } from "#/features/message/utils/timelineRows.ts";
+import type { Message, SystemMessage } from "#/gen/chat/v1/message_pb.ts";
 
 type ThreadPanelProps = {
   channelId: string;

@@ -1,14 +1,14 @@
 import { useTranslation } from "react-i18next";
 
-import { cn } from "#/components/ui/styles/styles";
-import { useAuditLogFormatter } from "#/features/admin/hooks/useAuditLogFormatter";
-import { auditActionKey, sensitiveAuditActions } from "#/features/admin/utils/labels";
-import { tableClassNames } from "#/features/admin/utils/tableClassNames";
-import { summarizeUserAgent } from "#/features/admin/utils/userAgent";
-import { useDateFormat } from "#/hooks/useDateFormat";
-import { toDate } from "#/lib/timestamp";
+import { cn } from "#/components/ui/styles/styles.ts";
+import { useAuditLogFormatter } from "#/features/admin/hooks/useAuditLogFormatter.ts";
+import { auditActionKey, sensitiveAuditActions } from "#/features/admin/utils/labels.ts";
+import { tableClassNames } from "#/features/admin/utils/tableClassNames.ts";
+import { summarizeUserAgent } from "#/features/admin/utils/userAgent.ts";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
+import { toDate } from "#/lib/timestamp.ts";
 
-import type { AuditLog } from "#/gen/chat/v1/admin_service_pb";
+import type { AuditLog } from "#/gen/chat/v1/admin_service_pb.ts";
 
 const columns = ["time", "actor", "action", "target", "detail", "source"] as const;
 

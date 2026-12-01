@@ -1,7 +1,7 @@
 import { createConnectQueryKey, useMutation, useQuery } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { DraftService } from "#/gen/chat/v1/draft_service_pb";
+import { DraftService } from "#/gen/chat/v1/draft_service_pb.ts";
 
 export const useDrafts = (workspaceId: string) =>
   useQuery(DraftService.method.listDrafts, { workspaceId }, { select: (res) => res.drafts });

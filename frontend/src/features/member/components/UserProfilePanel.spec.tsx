@@ -3,18 +3,21 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { DirectMessageSchema, DirectMessageService } from "#/gen/chat/v1/direct_message_service_pb";
-import { UserNoteSchema, UserService } from "#/gen/chat/v1/user_service_pb";
+import {
+  DirectMessageSchema,
+  DirectMessageService,
+} from "#/gen/chat/v1/direct_message_service_pb.ts";
+import { UserNoteSchema, UserService } from "#/gen/chat/v1/user_service_pb.ts";
 import {
   WorkspaceMemberSchema,
   WorkspaceRole,
   WorkspaceService,
-} from "#/gen/chat/v1/workspace_service_pb";
-import { currentUser, renderWithProviders } from "#/test/renderWithProviders";
+} from "#/gen/chat/v1/workspace_service_pb.ts";
+import { currentUser, renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { UserProfilePanel } from "./UserProfilePanel";
 
-import type { UpdateUserNoteRequest } from "#/gen/chat/v1/user_service_pb";
+import type { UpdateUserNoteRequest } from "#/gen/chat/v1/user_service_pb.ts";
 
 const updateNote = vi.fn<(req: UpdateUserNoteRequest) => void>();
 

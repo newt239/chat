@@ -5,15 +5,15 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, test } from "vite-plus/test";
 
-import { ServerEventSchema } from "#/gen/chat/v1/event_pb";
-import { ListMessagesResponseSchema } from "#/gen/chat/v1/message_service_pb";
-import { WsClient } from "#/lib/ws";
-import { WsClientContext } from "#/providers/ws/useWsClient";
+import { ServerEventSchema } from "#/gen/chat/v1/event_pb.ts";
+import { ListMessagesResponseSchema } from "#/gen/chat/v1/message_service_pb.ts";
+import { WsClient } from "#/lib/ws.ts";
+import { WsClientContext } from "#/providers/ws/useWsClient.ts";
 
 import { useChannelTimeline } from "./useChannelTimeline";
 import { messagePagesKey } from "./useMessagePages";
 
-import type { ListMessagesResponse } from "#/gen/chat/v1/message_service_pb";
+import type { ListMessagesResponse } from "#/gen/chat/v1/message_service_pb.ts";
 
 import type { MessageInitShape } from "@bufbuild/protobuf";
 import type { InfiniteData } from "@tanstack/react-query";

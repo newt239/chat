@@ -2,16 +2,16 @@ import { IconPlus, IconShieldCheck } from "@tabler/icons-react";
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { Link } from "#/components/ui/Link/Link";
-import { navItemClassName } from "#/components/ui/styles/navTone";
-import { ChannelCategoryMenu } from "#/features/channel/components/ChannelCategoryMenu";
-import { ChannelList } from "#/features/channel/components/ChannelList";
-import { ChannelSectionMenu } from "#/features/channel/components/ChannelSectionMenu";
-import { DMList } from "#/features/channel/components/DMList";
-import { useChannelCategories } from "#/features/channel/hooks/useChannelCategories";
-import { UserGroupNavList } from "#/features/userGroup/components/UserGroupNavList";
-import { useIsWorkspaceAdmin } from "#/hooks/useIsWorkspaceAdmin";
-import { openDialog } from "#/lib/overlaySearch";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { navItemClassName } from "#/components/ui/styles/navTone.ts";
+import { ChannelCategoryMenu } from "#/features/channel/components/ChannelCategoryMenu.tsx";
+import { ChannelList } from "#/features/channel/components/ChannelList.tsx";
+import { ChannelSectionMenu } from "#/features/channel/components/ChannelSectionMenu.tsx";
+import { DMList } from "#/features/channel/components/DMList.tsx";
+import { useChannelCategories } from "#/features/channel/hooks/useChannelCategories.ts";
+import { UserGroupNavList } from "#/features/userGroup/components/UserGroupNavList.tsx";
+import { useIsWorkspaceAdmin } from "#/hooks/useIsWorkspaceAdmin.ts";
+import { openDialog } from "#/lib/overlaySearch.ts";
 
 import { SidebarSection } from "./SidebarSection";
 import { StarredSection } from "./StarredSection";

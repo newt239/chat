@@ -2,13 +2,13 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { ChannelSortOrder } from "#/gen/chat/v1/user_pb";
-import { UserService } from "#/gen/chat/v1/user_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { ChannelSortOrder } from "#/gen/chat/v1/user_pb.ts";
+import { UserService } from "#/gen/chat/v1/user_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { ChannelSectionMenu } from "./ChannelSectionMenu";
 
-import type { UserPreferences } from "#/gen/chat/v1/user_pb";
+import type { UserPreferences } from "#/gen/chat/v1/user_pb.ts";
 
 describe("ChannelSectionMenu", () => {
   test("並び順を新しいメッセージ順に切り替えて保存する", async () => {

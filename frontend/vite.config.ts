@@ -2,7 +2,6 @@ import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
-import path from "node:path";
 import { VitePWA } from "vite-plugin-pwa";
 import { defineConfig } from "vite-plus";
 
@@ -254,11 +253,6 @@ export default defineConfig(({ mode }) => {
         strategies: "injectManifest",
       }),
     ],
-    resolve: {
-      alias: {
-        "#": path.resolve(import.meta.dirname, "src"),
-      },
-    },
     server: {
       // 実機やエミュレータから開発サーバーに届くよう、Tauri が渡すホストで待ち受ける
       host: process.env.TAURI_DEV_HOST || true,

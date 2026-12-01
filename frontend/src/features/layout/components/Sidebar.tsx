@@ -1,9 +1,9 @@
 import { useAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import { surfaceNavTone } from "#/components/ui/styles/navTone";
-import { sidebarWidthRanges, sidebarWidthsAtom } from "#/features/layout/atoms";
-import { ResizeHandle } from "#/features/layout/components/ResizeHandle";
+import { surfaceNavTone } from "#/components/ui/styles/navTone.ts";
+import { sidebarWidthRanges, sidebarWidthsAtom } from "#/features/layout/atoms.ts";
+import { ResizeHandle } from "#/features/layout/components/ResizeHandle.tsx";
 
 import { NavigationList } from "./NavigationList";
 import { SidebarNavTabs } from "./SidebarNavTabs";

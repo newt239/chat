@@ -3,7 +3,7 @@ import { useId } from "react";
 import { LayoutGroup } from "motion/react";
 import { Tabs as AriaTabs } from "react-aria-components";
 
-import { withBaseClassName } from "#/components/ui/styles/styles";
+import { withBaseClassName } from "#/components/ui/styles/styles.ts";
 
 import type { TabsProps } from "react-aria-components";
 

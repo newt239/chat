@@ -2,13 +2,13 @@ import type { ReactNode } from "react";
 
 import { useTranslation } from "react-i18next";
 
-import { Link } from "#/components/ui/Link/Link";
-import { useConversationLabel } from "#/features/channel/hooks/useConversationLabel";
-import { useDateFormat } from "#/hooks/useDateFormat";
-import { messageLocation } from "#/lib/messageLocation";
-import { toDate } from "#/lib/timestamp";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { useConversationLabel } from "#/features/channel/hooks/useConversationLabel.ts";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
+import { messageLocation } from "#/lib/messageLocation.ts";
+import { toDate } from "#/lib/timestamp.ts";
 
-import type { Message } from "#/gen/chat/v1/message_pb";
+import type { Message } from "#/gen/chat/v1/message_pb.ts";
 
 type MessageListCardProps = {
   workspaceId: string;

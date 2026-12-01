@@ -2,23 +2,23 @@ import { useState } from "react";
 
 import { useTranslation } from "react-i18next";
 
-import { CopyableUrl } from "#/components/block/CopyableUrl/CopyableUrl";
-import { IconImageField } from "#/components/block/IconImageField/IconImageField";
-import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog";
-import { Button } from "#/components/ui/Button/Button";
-import { Checkbox } from "#/components/ui/Checkbox/Checkbox";
-import { Dialog } from "#/components/ui/Dialog/Dialog";
-import { Select } from "#/components/ui/Select/Select";
-import { TextField } from "#/components/ui/TextField/TextField";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { useChannels } from "#/features/channel/hooks/useChannel";
-import { AppPermission } from "#/gen/chat/v1/app_service_pb";
-import { ImagePurpose } from "#/gen/chat/v1/image_service_pb";
-import { apiBaseUrl } from "#/lib/api/createTransport";
+import { CopyableUrl } from "#/components/block/CopyableUrl/CopyableUrl.tsx";
+import { IconImageField } from "#/components/block/IconImageField/IconImageField.tsx";
+import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog.tsx";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Checkbox } from "#/components/ui/Checkbox/Checkbox.tsx";
+import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
+import { Select } from "#/components/ui/Select/Select.tsx";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { useChannels } from "#/features/channel/hooks/useChannel.ts";
+import { AppPermission } from "#/gen/chat/v1/app_service_pb.ts";
+import { ImagePurpose } from "#/gen/chat/v1/image_service_pb.ts";
+import { apiBaseUrl } from "#/lib/api/createTransport.ts";
 
 import { useAppActions } from "../hooks/useApps";
 
-import type { App } from "#/gen/chat/v1/app_service_pb";
+import type { App } from "#/gen/chat/v1/app_service_pb.ts";
 
 type AppDialogProps = {
   workspaceId: string;

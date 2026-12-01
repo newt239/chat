@@ -1,4 +1,4 @@
-import { isTauri } from "#/lib/platform/platform";
+import { isTauri } from "#/lib/platform/platform.ts";
 
 type ShowNotificationOptions = {
   title: string;

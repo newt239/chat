@@ -1,12 +1,12 @@
 import { IconSearch } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { Link } from "#/components/ui/Link/Link";
-import { mobileNavTone, navItemClassName } from "#/components/ui/styles/navTone";
-import { cn } from "#/components/ui/styles/styles";
-import { WorkspaceMenu } from "#/features/workspace/components/WorkspaceMenu";
-import { useMe } from "#/hooks/useMe";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { mobileNavTone, navItemClassName } from "#/components/ui/styles/navTone.ts";
+import { cn } from "#/components/ui/styles/styles.ts";
+import { WorkspaceMenu } from "#/features/workspace/components/WorkspaceMenu.tsx";
+import { useMe } from "#/hooks/useMe.ts";
 
 import { NavigationList } from "./NavigationList";
 import { NavigationShortcuts } from "./NavigationShortcuts";

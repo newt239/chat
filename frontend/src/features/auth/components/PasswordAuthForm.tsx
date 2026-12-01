@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { Form } from "react-aria-components";
 
-import { Button } from "#/components/ui/Button/Button";
+import { Button } from "#/components/ui/Button/Button.tsx";
 
 type PasswordAuthFormProps = {
   onSubmit: () => void;

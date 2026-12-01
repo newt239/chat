@@ -2,9 +2,9 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { InvitationService } from "#/gen/chat/v1/invitation_service_pb";
-import { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { InvitationService } from "#/gen/chat/v1/invitation_service_pb.ts";
+import { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { InviteMemberForm } from "./InviteMemberForm";
 

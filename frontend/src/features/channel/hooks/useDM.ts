@@ -1,12 +1,12 @@
 import { createConnectQueryKey, useMutation, useQuery } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { DirectMessageService } from "#/gen/chat/v1/direct_message_service_pb";
+import { DirectMessageService } from "#/gen/chat/v1/direct_message_service_pb.ts";
 
 import type {
   DirectMessage,
   ListDirectMessagesResponse,
-} from "#/gen/chat/v1/direct_message_service_pb";
+} from "#/gen/chat/v1/direct_message_service_pb.ts";
 
 import type { QueryClient } from "@tanstack/react-query";
 

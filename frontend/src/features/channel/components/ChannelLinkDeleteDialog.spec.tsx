@@ -3,12 +3,12 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { ChannelLinkSchema, ChannelLinkService } from "#/gen/chat/v1/channel_link_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { ChannelLinkSchema, ChannelLinkService } from "#/gen/chat/v1/channel_link_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { ChannelLinkDeleteDialog } from "./ChannelLinkDeleteDialog";
 
-import type { DeleteChannelLinkRequest } from "#/gen/chat/v1/channel_link_service_pb";
+import type { DeleteChannelLinkRequest } from "#/gen/chat/v1/channel_link_service_pb.ts";
 
 describe("ChannelLinkDeleteDialog", () => {
   test("確定するとリンクを削除して onDeleted を呼ぶ", async () => {

@@ -3,8 +3,8 @@ import { timestampFromDate } from "@bufbuild/protobuf/wkt";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vite-plus/test";
 
-import { AuditAction, AuditLogSchema } from "#/gen/chat/v1/admin_service_pb";
-import { QueryWrapper } from "#/test/QueryWrapper";
+import { AuditAction, AuditLogSchema } from "#/gen/chat/v1/admin_service_pb.ts";
+import { QueryWrapper } from "#/test/QueryWrapper.tsx";
 
 import { AuditLogTable } from "./AuditLogTable";
 

@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { Heading } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { DialogFrame } from "#/components/ui/Dialog/DialogFrame";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { DialogFrame } from "#/components/ui/Dialog/DialogFrame.tsx";
 
 type AlertDialogProps = {
   isOpen: boolean;

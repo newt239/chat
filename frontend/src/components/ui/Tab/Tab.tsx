@@ -1,8 +1,8 @@
 import { motion } from "motion/react";
 import { Tab as AriaTab, composeRenderProps } from "react-aria-components";
 
-import { focusRing, withBaseClassName } from "#/components/ui/styles/styles";
-import { transitions } from "#/lib/motion";
+import { focusRing, withBaseClassName } from "#/components/ui/styles/styles.ts";
+import { transitions } from "#/lib/motion.ts";
 
 import type { TabProps } from "react-aria-components";
 

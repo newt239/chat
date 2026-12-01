@@ -7,13 +7,13 @@ import {
   Permission,
   PermissionGrantSchema,
   PermissionService,
-} from "#/gen/chat/v1/permission_service_pb";
-import { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+} from "#/gen/chat/v1/permission_service_pb.ts";
+import { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { AdminPermissionsTab } from "./AdminPermissionsTab";
 
-import type { UpdatePermissionRequest } from "#/gen/chat/v1/permission_service_pb";
+import type { UpdatePermissionRequest } from "#/gen/chat/v1/permission_service_pb.ts";
 
 const grants = [
   create(PermissionGrantSchema, {

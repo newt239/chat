@@ -2,11 +2,11 @@ import { createConnectQueryKey, useMutation } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { AdminService } from "#/gen/chat/v1/admin_service_pb";
-import { InvitationService } from "#/gen/chat/v1/invitation_service_pb";
-import { PermissionService } from "#/gen/chat/v1/permission_service_pb";
-import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { AdminService } from "#/gen/chat/v1/admin_service_pb.ts";
+import { InvitationService } from "#/gen/chat/v1/invitation_service_pb.ts";
+import { PermissionService } from "#/gen/chat/v1/permission_service_pb.ts";
+import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
 
 // 操作は監査ログにも残り、招待で既存ユーザーはメンバーに加わるため、管理画面の問い合わせはまとめて取り直す
 const affectedServices = [AdminService, InvitationService, PermissionService, WorkspaceService];

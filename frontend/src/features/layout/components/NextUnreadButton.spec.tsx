@@ -3,10 +3,10 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vite-plus/test";
 
-import { ChannelCategoryService } from "#/gen/chat/v1/channel_category_service_pb";
-import { ChannelSchema, ChannelService } from "#/gen/chat/v1/channel_service_pb";
-import { DirectMessageService } from "#/gen/chat/v1/direct_message_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { ChannelCategoryService } from "#/gen/chat/v1/channel_category_service_pb.ts";
+import { ChannelSchema, ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
+import { DirectMessageService } from "#/gen/chat/v1/direct_message_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { NextUnreadButton } from "./NextUnreadButton";
 

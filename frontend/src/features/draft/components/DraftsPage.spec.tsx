@@ -3,9 +3,9 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vite-plus/test";
 
-import { DraftSchema, DraftService } from "#/gen/chat/v1/draft_service_pb";
-import { ScheduledMessageService } from "#/gen/chat/v1/scheduled_message_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { DraftSchema, DraftService } from "#/gen/chat/v1/draft_service_pb.ts";
+import { ScheduledMessageService } from "#/gen/chat/v1/scheduled_message_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { DraftsPage } from "./DraftsPage";
 

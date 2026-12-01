@@ -2,16 +2,16 @@ import { screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { AuthService } from "#/gen/chat/v1/auth_service_pb";
-import { openExternal } from "#/lib/platform/openExternal";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { AuthService } from "#/gen/chat/v1/auth_service_pb.ts";
+import { openExternal } from "#/lib/platform/openExternal.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { GoogleSignInButtonNative } from "./GoogleSignInButtonNative";
 
 const deepLink = vi.hoisted(() => ({ handler: (_url: string) => {} }));
 
-vi.mock("#/lib/platform/openExternal", () => ({ openExternal: vi.fn() }));
-vi.mock("#/features/auth/utils/deepLink", () => ({
+vi.mock("#/lib/platform/openExternal.ts", () => ({ openExternal: vi.fn() }));
+vi.mock("#/features/auth/utils/deepLink.ts", () => ({
   listenDeepLinks: (handler: (url: string) => void) => {
     deepLink.handler = handler;
     return () => {};

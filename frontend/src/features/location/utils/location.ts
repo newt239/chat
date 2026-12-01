@@ -1,4 +1,4 @@
-import type { MessageLocation } from "#/gen/chat/v1/message_pb";
+import type { MessageLocation } from "#/gen/chat/v1/message_pb.ts";
 
 import type { TFunction } from "i18next";
 

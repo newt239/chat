@@ -1,8 +1,8 @@
-import { toDate } from "#/lib/timestamp";
+import { toDate } from "#/lib/timestamp.ts";
 
-import type { ChannelCategory } from "#/gen/chat/v1/channel_category_service_pb";
-import type { Channel } from "#/gen/chat/v1/channel_service_pb";
-import type { Preferences } from "#/providers/store/preferences";
+import type { ChannelCategory } from "#/gen/chat/v1/channel_category_service_pb.ts";
+import type { Channel } from "#/gen/chat/v1/channel_service_pb.ts";
+import type { Preferences } from "#/providers/store/preferences.ts";
 
 export type ChannelTreeNode = {
   channel: Channel;

@@ -1,11 +1,11 @@
 import { IconPencil } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { EmptyState } from "#/components/ui/EmptyState/EmptyState";
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { useConversationLabel } from "#/features/channel/hooks/useConversationLabel";
-import { toastError } from "#/lib/toastError";
+import { EmptyState } from "#/components/ui/EmptyState/EmptyState.tsx";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { useConversationLabel } from "#/features/channel/hooks/useConversationLabel.ts";
+import { toastError } from "#/lib/toastError.ts";
 
 import { useDeleteDraft, useDrafts } from "../hooks/useDrafts";
 import { DraftListItem } from "./DraftListItem";

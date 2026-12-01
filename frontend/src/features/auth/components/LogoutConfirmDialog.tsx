@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
-import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog";
-import { useLogout } from "#/features/auth/hooks/useLogout";
+import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog.tsx";
+import { useLogout } from "#/features/auth/hooks/useLogout.ts";
 
 type LogoutConfirmDialogProps = {
   isOpen: boolean;

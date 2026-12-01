@@ -2,10 +2,10 @@ import { IconSearch } from "@tabler/icons-react";
 import { Keyboard } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Link } from "#/components/ui/Link/Link";
-import { surfaceNavTone } from "#/components/ui/styles/navTone";
-import { WorkspaceMenu } from "#/features/workspace/components/WorkspaceMenu";
-import { openDialog } from "#/lib/overlaySearch";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { surfaceNavTone } from "#/components/ui/styles/navTone.ts";
+import { WorkspaceMenu } from "#/features/workspace/components/WorkspaceMenu.tsx";
+import { openDialog } from "#/lib/overlaySearch.ts";
 
 import { AccountMenu } from "./AccountMenu";
 import { NextUnreadButton } from "./NextUnreadButton";

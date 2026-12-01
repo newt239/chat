@@ -2,11 +2,11 @@ import { IconAt } from "@tabler/icons-react";
 import { useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { PageHeader } from "#/components/block/PageHeader/PageHeader";
-import { EmptyState } from "#/components/ui/EmptyState/EmptyState";
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { useMentions } from "#/features/inbox/hooks/useMentions";
-import { useLoadMoreRef } from "#/hooks/useLoadMoreRef";
+import { PageHeader } from "#/components/block/PageHeader/PageHeader.tsx";
+import { EmptyState } from "#/components/ui/EmptyState/EmptyState.tsx";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { useMentions } from "#/features/inbox/hooks/useMentions.ts";
+import { useLoadMoreRef } from "#/hooks/useLoadMoreRef.ts";
 
 import { MentionCard } from "./MentionCard";
 

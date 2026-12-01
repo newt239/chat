@@ -2,12 +2,12 @@ import { createConnectQueryKey, useMutation } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { useInvalidateMessageLists } from "#/features/message/hooks/useInvalidateMessageLists";
-import { PinService } from "#/gen/chat/v1/pin_service_pb";
-import { toastError } from "#/lib/toastError";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { useInvalidateMessageLists } from "#/features/message/hooks/useInvalidateMessageLists.ts";
+import { PinService } from "#/gen/chat/v1/pin_service_pb.ts";
+import { toastError } from "#/lib/toastError.ts";
 
-import type { Message } from "#/gen/chat/v1/message_pb";
+import type { Message } from "#/gen/chat/v1/message_pb.ts";
 
 export const pinListKey = (channelId: string) =>
   createConnectQueryKey({

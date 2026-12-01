@@ -5,15 +5,15 @@ import { useAtomValue } from "jotai";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { cn, focusRing } from "#/components/ui/styles/styles";
-import { myUserIdAtom } from "#/providers/store/auth";
+import { cn, focusRing } from "#/components/ui/styles/styles.ts";
+import { myUserIdAtom } from "#/providers/store/auth.ts";
 
 import { groupReactions } from "../utils/groupReactions";
 import { reactionPillClassName } from "../utils/reactionPillClassName";
 import { EmojiPickerPopover } from "./EmojiPickerPopover";
 import { ReactionButton } from "./ReactionButton";
 
-import type { Message } from "#/gen/chat/v1/message_pb";
+import type { Message } from "#/gen/chat/v1/message_pb.ts";
 
 type ReactionListProps = {
   message: Message;

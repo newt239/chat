@@ -2,8 +2,8 @@ import { defaultLocale, resolveLocale, resources } from "@chat/i18n/i18n";
 import { createInstance } from "i18next";
 import { initReactI18next } from "react-i18next";
 
-import { storedPreferencesAtom } from "#/providers/store/preferences";
-import { store } from "#/providers/store/store";
+import { storedPreferencesAtom } from "#/providers/store/preferences.ts";
+import { store } from "#/providers/store/store.ts";
 
 export const i18n = createInstance();
 

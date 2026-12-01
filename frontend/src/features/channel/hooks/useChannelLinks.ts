@@ -1,10 +1,10 @@
 import { createConnectQueryKey, skipToken, useMutation, useQuery } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { ChannelLinkService } from "#/gen/chat/v1/channel_link_service_pb";
-import { toastError } from "#/lib/toastError";
+import { ChannelLinkService } from "#/gen/chat/v1/channel_link_service_pb.ts";
+import { toastError } from "#/lib/toastError.ts";
 
-import type { ListChannelLinksResponse } from "#/gen/chat/v1/channel_link_service_pb";
+import type { ListChannelLinksResponse } from "#/gen/chat/v1/channel_link_service_pb.ts";
 
 const channelLinksKey = (channelId: string) =>
   createConnectQueryKey({

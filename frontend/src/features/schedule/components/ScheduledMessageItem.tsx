@@ -11,24 +11,24 @@ import {
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog";
-import { Badge } from "#/components/ui/Badge/Badge";
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { LinkButton } from "#/components/ui/LinkButton/LinkButton";
-import { Menu } from "#/components/ui/Menu/Menu";
-import { MenuItem } from "#/components/ui/MenuItem/MenuItem";
-import { TextArea } from "#/components/ui/TextArea/TextArea";
-import { useMentionCodec } from "#/features/mention/hooks/useMentionCodec";
-import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory";
-import { ScheduledMessageStatus } from "#/gen/chat/v1/scheduled_message_service_pb";
-import { useDateFormat } from "#/hooks/useDateFormat";
-import { messageLocation } from "#/lib/messageLocation";
-import { toDate } from "#/lib/timestamp";
+import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog.tsx";
+import { Badge } from "#/components/ui/Badge/Badge.tsx";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { LinkButton } from "#/components/ui/LinkButton/LinkButton.tsx";
+import { Menu } from "#/components/ui/Menu/Menu.tsx";
+import { MenuItem } from "#/components/ui/MenuItem/MenuItem.tsx";
+import { TextArea } from "#/components/ui/TextArea/TextArea.tsx";
+import { useMentionCodec } from "#/features/mention/hooks/useMentionCodec.ts";
+import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory.ts";
+import { ScheduledMessageStatus } from "#/gen/chat/v1/scheduled_message_service_pb.ts";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
+import { messageLocation } from "#/lib/messageLocation.ts";
+import { toDate } from "#/lib/timestamp.ts";
 
 import { useScheduledMessageActions } from "../hooks/useScheduledMessages";
 import { ScheduleDialog } from "./ScheduleDialog";
 
-import type { ScheduledMessage } from "#/gen/chat/v1/scheduled_message_service_pb";
+import type { ScheduledMessage } from "#/gen/chat/v1/scheduled_message_service_pb.ts";
 
 type ScheduledMessageItemProps = {
   workspaceId: string;

@@ -4,11 +4,11 @@ import ja from "@emoji-mart/data/i18n/ja.json";
 import Picker from "@emoji-mart/react";
 import { useTranslation } from "react-i18next";
 
-import { useCustomEmojiMap } from "#/features/customEmoji/hooks/useCustomEmojis";
-import { toCustomEmojiValue } from "#/features/customEmoji/utils/customEmoji";
-import { useIsMobile } from "#/hooks/useMediaQuery";
-import { usePreferences } from "#/hooks/usePreferences";
-import { useColorMode } from "#/providers/theme/colorMode";
+import { useCustomEmojiMap } from "#/features/customEmoji/hooks/useCustomEmojis.ts";
+import { toCustomEmojiValue } from "#/features/customEmoji/utils/customEmoji.ts";
+import { useIsMobile } from "#/hooks/useMediaQuery.ts";
+import { usePreferences } from "#/hooks/usePreferences.ts";
+import { useColorMode } from "#/providers/theme/colorMode.ts";
 
 type EmojiPickerProps = {
   onEmojiSelect: (emoji: string) => void;

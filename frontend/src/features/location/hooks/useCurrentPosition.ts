@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 
 import { create } from "@bufbuild/protobuf";
 
-import { MessageLocationSchema } from "#/gen/chat/v1/message_pb";
+import { MessageLocationSchema } from "#/gen/chat/v1/message_pb.ts";
 
-import type { MessageLocation } from "#/gen/chat/v1/message_pb";
+import type { MessageLocation } from "#/gen/chat/v1/message_pb.ts";
 
 type PositionState =
   | { status: "locating" }

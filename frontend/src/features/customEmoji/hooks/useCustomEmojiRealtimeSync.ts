@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 import { useQueryClient } from "@tanstack/react-query";
 
-import { useWsClient } from "#/providers/ws/useWsClient";
+import { useWsClient } from "#/providers/ws/useWsClient.ts";
 
 import { customEmojiListKey } from "./useCustomEmojis";
 

@@ -4,9 +4,9 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { MessageSchema } from "#/gen/chat/v1/message_pb";
-import { UserSummarySchema } from "#/gen/chat/v1/user_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { MessageSchema } from "#/gen/chat/v1/message_pb.ts";
+import { UserSummarySchema } from "#/gen/chat/v1/user_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { MessageActionSheet } from "./MessageActionSheet";
 

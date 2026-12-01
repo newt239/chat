@@ -3,13 +3,13 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { MessageSchema, PollMode, PollSchema } from "#/gen/chat/v1/message_pb";
-import { PollService } from "#/gen/chat/v1/poll_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { MessageSchema, PollMode, PollSchema } from "#/gen/chat/v1/message_pb.ts";
+import { PollService } from "#/gen/chat/v1/poll_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { MessagePollCard } from "./MessagePollCard";
 
-import type { VoteRequest } from "#/gen/chat/v1/poll_service_pb";
+import type { VoteRequest } from "#/gen/chat/v1/poll_service_pb.ts";
 
 const poll = create(PollSchema, {
   id: "p1",

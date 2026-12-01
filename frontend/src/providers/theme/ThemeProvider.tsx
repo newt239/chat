@@ -5,11 +5,11 @@ import { useSetAtom } from "jotai";
 import { MotionConfig } from "motion/react";
 import { I18nProvider } from "react-aria-components";
 
-import { useMe } from "#/hooks/useMe";
-import { useMediaQuery } from "#/hooks/useMediaQuery";
-import { usePreferences } from "#/hooks/usePreferences";
-import { i18n } from "#/lib/i18n";
-import { storedPreferencesAtom } from "#/providers/store/preferences";
+import { useMe } from "#/hooks/useMe.ts";
+import { useMediaQuery } from "#/hooks/useMediaQuery.ts";
+import { usePreferences } from "#/hooks/usePreferences.ts";
+import { i18n } from "#/lib/i18n.ts";
+import { storedPreferencesAtom } from "#/providers/store/preferences.ts";
 
 import { ColorModeContext } from "./colorMode";
 import { themeVariables } from "./theme";

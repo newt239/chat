@@ -7,12 +7,12 @@ import { useParams } from "@tanstack/react-router";
 import { DialogTrigger } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { Dialog } from "#/components/ui/Dialog/Dialog";
-import { ResponsivePopover } from "#/components/ui/ResponsivePopover/ResponsivePopover";
-import { CustomEmojiForm } from "#/features/customEmoji/components/CustomEmojiForm";
-import { toCustomEmojiValue } from "#/features/customEmoji/utils/customEmoji";
-import { Permission, PermissionService } from "#/gen/chat/v1/permission_service_pb";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
+import { ResponsivePopover } from "#/components/ui/ResponsivePopover/ResponsivePopover.tsx";
+import { CustomEmojiForm } from "#/features/customEmoji/components/CustomEmojiForm.tsx";
+import { toCustomEmojiValue } from "#/features/customEmoji/utils/customEmoji.ts";
+import { Permission, PermissionService } from "#/gen/chat/v1/permission_service_pb.ts";
 
 import { EmojiPicker } from "./EmojiPicker";
 

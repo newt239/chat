@@ -3,20 +3,20 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { ChannelMemberService } from "#/gen/chat/v1/channel_member_service_pb";
+import { ChannelMemberService } from "#/gen/chat/v1/channel_member_service_pb.ts";
 import {
   BrowsableChannelMembership,
   BrowsableChannelSchema,
   BrowsableChannelSort,
   ChannelSchema,
   ChannelService,
-} from "#/gen/chat/v1/channel_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+} from "#/gen/chat/v1/channel_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { BrowseChannelsPage } from "./BrowseChannelsPage";
 
-import type { JoinChannelRequest } from "#/gen/chat/v1/channel_member_service_pb";
-import type { SearchBrowsableChannelsRequest } from "#/gen/chat/v1/channel_service_pb";
+import type { JoinChannelRequest } from "#/gen/chat/v1/channel_member_service_pb.ts";
+import type { SearchBrowsableChannelsRequest } from "#/gen/chat/v1/channel_service_pb.ts";
 
 const channels = [
   create(BrowsableChannelSchema, {

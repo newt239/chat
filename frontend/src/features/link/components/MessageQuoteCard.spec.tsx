@@ -3,13 +3,13 @@ import { Code, ConnectError } from "@connectrpc/connect";
 import { screen, waitFor } from "@testing-library/react";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { MessageLinkSchema, MessagePreviewSchema } from "#/gen/chat/v1/message_pb";
-import { MessageService } from "#/gen/chat/v1/message_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { MessageLinkSchema, MessagePreviewSchema } from "#/gen/chat/v1/message_pb.ts";
+import { MessageService } from "#/gen/chat/v1/message_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { MessageQuoteCard } from "./MessageQuoteCard";
 
-import type { MessageLink } from "#/gen/chat/v1/message_pb";
+import type { MessageLink } from "#/gen/chat/v1/message_pb.ts";
 
 const preview = create(MessagePreviewSchema, {
   bodyExcerpt: "**リリース**は金曜です",

@@ -2,12 +2,12 @@ import { useState } from "react";
 
 import { useTranslation } from "react-i18next";
 
-import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog";
-import { Button } from "#/components/ui/Button/Button";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { useAdminActions } from "#/features/admin/hooks/useAdminActions";
+import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog.tsx";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { useAdminActions } from "#/features/admin/hooks/useAdminActions.ts";
 
-import type { AdminMember } from "#/gen/chat/v1/admin_service_pb";
+import type { AdminMember } from "#/gen/chat/v1/admin_service_pb.ts";
 
 type MemberSuspendButtonProps = {
   workspaceId: string;

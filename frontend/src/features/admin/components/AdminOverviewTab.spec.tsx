@@ -8,9 +8,9 @@ import {
   AdminService,
   AuditAction,
   AuditLogSchema,
-} from "#/gen/chat/v1/admin_service_pb";
-import { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+} from "#/gen/chat/v1/admin_service_pb.ts";
+import { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { AdminOverviewTab } from "./AdminOverviewTab";
 

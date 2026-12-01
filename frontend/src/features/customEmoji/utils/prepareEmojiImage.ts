@@ -1,4 +1,4 @@
-import { canvasToBlob } from "#/lib/canvasToBlob";
+import { canvasToBlob } from "#/lib/canvasToBlob.ts";
 
 export const EMOJI_IMAGE_TYPES = ["image/png", "image/gif", "image/jpeg", "image/webp"];
 const EMOJI_MAX_BYTES = 256 * 1024;

@@ -5,14 +5,14 @@ import { useNavigate } from "@tanstack/react-router";
 import { Autocomplete, Menu, MenuItem, useFilter } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Dialog } from "#/components/ui/Dialog/Dialog";
-import { SearchField } from "#/components/ui/SearchField/SearchField";
-import { cn, overlayStyles } from "#/components/ui/styles/styles";
-import { ChannelName } from "#/features/channel/components/ChannelName";
-import { useChannels } from "#/features/channel/hooks/useChannel";
-import { useDMs } from "#/features/channel/hooks/useDM";
-import { dmName } from "#/features/channel/utils/dmName";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
+import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
+import { SearchField } from "#/components/ui/SearchField/SearchField.tsx";
+import { cn, overlayStyles } from "#/components/ui/styles/styles.ts";
+import { ChannelName } from "#/features/channel/components/ChannelName.tsx";
+import { useChannels } from "#/features/channel/hooks/useChannel.ts";
+import { useDMs } from "#/features/channel/hooks/useDM.ts";
+import { dmName } from "#/features/channel/utils/dmName.ts";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
 
 type QuickSwitcherProps = {
   workspaceId: string;

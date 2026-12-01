@@ -8,8 +8,8 @@ import {
   ScheduledMessageSchema,
   ScheduledMessageService,
   ScheduledMessageStatus,
-} from "#/gen/chat/v1/scheduled_message_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+} from "#/gen/chat/v1/scheduled_message_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { ScheduledMessageItem } from "./ScheduledMessageItem";
 
@@ -17,7 +17,7 @@ import type {
   ScheduledMessage,
   SendScheduledMessageNowRequest,
   UpdateScheduledMessageRequest,
-} from "#/gen/chat/v1/scheduled_message_service_pb";
+} from "#/gen/chat/v1/scheduled_message_service_pb.ts";
 
 const future = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000);
 future.setSeconds(0, 0);

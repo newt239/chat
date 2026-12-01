@@ -3,10 +3,10 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vite-plus/test";
 
-import { AdminMemberSchema, AdminService } from "#/gen/chat/v1/admin_service_pb";
-import { PermissionService } from "#/gen/chat/v1/permission_service_pb";
-import { WorkspaceRole, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { AdminMemberSchema, AdminService } from "#/gen/chat/v1/admin_service_pb.ts";
+import { PermissionService } from "#/gen/chat/v1/permission_service_pb.ts";
+import { WorkspaceRole, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { AdminPage } from "./AdminPage";
 

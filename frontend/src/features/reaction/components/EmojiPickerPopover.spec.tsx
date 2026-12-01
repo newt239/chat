@@ -3,9 +3,9 @@ import userEvent from "@testing-library/user-event";
 import { Button } from "react-aria-components";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { CustomEmojiService } from "#/gen/chat/v1/custom_emoji_service_pb";
-import { Permission, PermissionService } from "#/gen/chat/v1/permission_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { CustomEmojiService } from "#/gen/chat/v1/custom_emoji_service_pb.ts";
+import { Permission, PermissionService } from "#/gen/chat/v1/permission_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { EmojiPickerPopover } from "./EmojiPickerPopover";
 

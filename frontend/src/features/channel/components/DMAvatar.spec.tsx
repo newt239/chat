@@ -2,7 +2,7 @@ import { create } from "@bufbuild/protobuf";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vite-plus/test";
 
-import { DirectMessageSchema, DirectMessageType } from "#/gen/chat/v1/direct_message_service_pb";
+import { DirectMessageSchema, DirectMessageType } from "#/gen/chat/v1/direct_message_service_pb.ts";
 
 import { DMAvatar } from "./DMAvatar";
 

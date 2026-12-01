@@ -1,7 +1,7 @@
 import { create } from "@bufbuild/protobuf";
 import { expect, test } from "vite-plus/test";
 
-import { DirectMessageSchema, DirectMessageType } from "#/gen/chat/v1/direct_message_service_pb";
+import { DirectMessageSchema, DirectMessageType } from "#/gen/chat/v1/direct_message_service_pb.ts";
 
 import { dmName } from "./dmName";
 

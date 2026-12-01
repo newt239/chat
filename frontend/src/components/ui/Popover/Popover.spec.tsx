@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { DialogTrigger } from "react-aria-components";
 import { describe, expect, test } from "vite-plus/test";
 
-import { Button } from "#/components/ui/Button/Button";
+import { Button } from "#/components/ui/Button/Button.tsx";
 
 import { Popover } from "./Popover";
 

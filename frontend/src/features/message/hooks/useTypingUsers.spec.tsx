@@ -4,9 +4,9 @@ import { create, toJsonString } from "@bufbuild/protobuf";
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 
-import { ServerEventSchema } from "#/gen/chat/v1/event_pb";
-import { WsClient } from "#/lib/ws";
-import { WsClientContext } from "#/providers/ws/useWsClient";
+import { ServerEventSchema } from "#/gen/chat/v1/event_pb.ts";
+import { WsClient } from "#/lib/ws.ts";
+import { WsClientContext } from "#/providers/ws/useWsClient.ts";
 
 import { useTypingUsers } from "./useTypingUsers";
 

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { IconCheck } from "@tabler/icons-react";
 import { CheckboxButton, CheckboxField } from "react-aria-components";
 
-import { withBaseClassName } from "#/components/ui/styles/styles";
+import { withBaseClassName } from "#/components/ui/styles/styles.ts";
 
 import type { CheckboxFieldProps } from "react-aria-components";
 

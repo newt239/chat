@@ -3,21 +3,21 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { notificationPreferencesAtom } from "#/features/notification/atoms";
-import { NotificationService } from "#/gen/chat/v1/notification_service_pb";
-import { UserService } from "#/gen/chat/v1/user_service_pb";
-import { signOut } from "#/lib/session";
-import { currentUser, renderWithProviders } from "#/test/renderWithProviders";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { notificationPreferencesAtom } from "#/features/notification/atoms.ts";
+import { NotificationService } from "#/gen/chat/v1/notification_service_pb.ts";
+import { UserService } from "#/gen/chat/v1/user_service_pb.ts";
+import { signOut } from "#/lib/session.ts";
+import { currentUser, renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { AccountSettings } from "./AccountSettings";
 
-vi.mock("#/components/ui/ToastRegion/toast", () => ({ toast: vi.fn() }));
-vi.mock("#/lib/session", async (importOriginal) => ({
+vi.mock("#/components/ui/ToastRegion/toast.ts", () => ({ toast: vi.fn() }));
+vi.mock("#/lib/session.ts", async (importOriginal) => ({
   ...(await importOriginal()),
   signOut: vi.fn(),
 }));
-vi.mock("#/features/notification/utils/pushMessaging", () => ({
+vi.mock("#/features/notification/utils/pushMessaging.ts", () => ({
   isPushSupported: () => true,
   registerPush: vi.fn(() => Promise.resolve("token-1")),
   unregisterPush: vi.fn(() => Promise.resolve()),

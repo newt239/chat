@@ -1,8 +1,8 @@
 import { IconUsers } from "@tabler/icons-react";
 
-import { Link } from "#/components/ui/Link/Link";
-import { navItemClassName } from "#/components/ui/styles/navTone";
-import { openPanel } from "#/lib/overlaySearch";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { navItemClassName } from "#/components/ui/styles/navTone.ts";
+import { openPanel } from "#/lib/overlaySearch.ts";
 
 import { useUserGroups } from "../hooks/useUserGroups";
 

@@ -4,27 +4,27 @@ import { formatBytes, formatNumber, formatRelativeTime } from "@chat/i18n/format
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog";
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { Button } from "#/components/ui/Button/Button";
-import { SearchField } from "#/components/ui/SearchField/SearchField";
-import { Select } from "#/components/ui/Select/Select";
-import { cn } from "#/components/ui/styles/styles";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { useAdminActions } from "#/features/admin/hooks/useAdminActions";
-import { tableClassNames } from "#/features/admin/utils/tableClassNames";
-import { summarizeUserAgent } from "#/features/admin/utils/userAgent";
-import { workspaceRoleKey, workspaceRoles } from "#/features/member/utils/workspaceRoleKeys";
-import { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb";
-import { useDateFormat } from "#/hooks/useDateFormat";
-import { toDate } from "#/lib/timestamp";
-import { myUserIdAtom } from "#/providers/store/auth";
+import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog.tsx";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { SearchField } from "#/components/ui/SearchField/SearchField.tsx";
+import { Select } from "#/components/ui/Select/Select.tsx";
+import { cn } from "#/components/ui/styles/styles.ts";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { useAdminActions } from "#/features/admin/hooks/useAdminActions.ts";
+import { tableClassNames } from "#/features/admin/utils/tableClassNames.ts";
+import { summarizeUserAgent } from "#/features/admin/utils/userAgent.ts";
+import { workspaceRoleKey, workspaceRoles } from "#/features/member/utils/workspaceRoleKeys.ts";
+import { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
+import { toDate } from "#/lib/timestamp.ts";
+import { myUserIdAtom } from "#/providers/store/auth.ts";
 
 import { MemberSuspendButton } from "./MemberSuspendButton";
 import { RoleSelect } from "./RoleSelect";
 
-import type { WorkspaceRoleKey } from "#/features/member/utils/workspaceRoleKeys";
-import type { AdminMember } from "#/gen/chat/v1/admin_service_pb";
+import type { WorkspaceRoleKey } from "#/features/member/utils/workspaceRoleKeys.ts";
+import type { AdminMember } from "#/gen/chat/v1/admin_service_pb.ts";
 
 type RoleFilter = WorkspaceRoleKey | "all";
 

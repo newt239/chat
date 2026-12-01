@@ -3,10 +3,10 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 
-import { AuthService } from "#/gen/chat/v1/auth_service_pb";
-import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
-import { sessionAtom } from "#/providers/store/auth";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { AuthService } from "#/gen/chat/v1/auth_service_pb.ts";
+import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { sessionAtom } from "#/providers/store/auth.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { JoinWorkspace } from "./JoinWorkspace";
 

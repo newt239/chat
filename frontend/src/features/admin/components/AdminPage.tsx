@@ -3,24 +3,24 @@ import { IconShieldCheck } from "@tabler/icons-react";
 import { getRouteApi } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { PageHeader } from "#/components/block/PageHeader/PageHeader";
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { Tab } from "#/components/ui/Tab/Tab";
-import { TabList } from "#/components/ui/TabList/TabList";
-import { TabPanel } from "#/components/ui/TabPanel/TabPanel";
-import { Tabs } from "#/components/ui/Tabs/Tabs";
-import { AdminAppsTab } from "#/features/admin/components/AdminAppsTab";
-import { AdminAuditTab } from "#/features/admin/components/AdminAuditTab";
-import { AdminInvitationsTab } from "#/features/admin/components/AdminInvitationsTab";
-import { AdminMembersTab } from "#/features/admin/components/AdminMembersTab";
-import { AdminOverviewTab } from "#/features/admin/components/AdminOverviewTab";
-import { AdminPermissionsTab } from "#/features/admin/components/AdminPermissionsTab";
-import { adminTabValues } from "#/features/admin/schemas";
-import { AdminService } from "#/gen/chat/v1/admin_service_pb";
-import { PermissionService } from "#/gen/chat/v1/permission_service_pb";
-import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
+import { PageHeader } from "#/components/block/PageHeader/PageHeader.tsx";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { Tab } from "#/components/ui/Tab/Tab.tsx";
+import { TabList } from "#/components/ui/TabList/TabList.tsx";
+import { TabPanel } from "#/components/ui/TabPanel/TabPanel.tsx";
+import { Tabs } from "#/components/ui/Tabs/Tabs.tsx";
+import { AdminAppsTab } from "#/features/admin/components/AdminAppsTab.tsx";
+import { AdminAuditTab } from "#/features/admin/components/AdminAuditTab.tsx";
+import { AdminInvitationsTab } from "#/features/admin/components/AdminInvitationsTab.tsx";
+import { AdminMembersTab } from "#/features/admin/components/AdminMembersTab.tsx";
+import { AdminOverviewTab } from "#/features/admin/components/AdminOverviewTab.tsx";
+import { AdminPermissionsTab } from "#/features/admin/components/AdminPermissionsTab.tsx";
+import { adminTabValues } from "#/features/admin/schemas.ts";
+import { AdminService } from "#/gen/chat/v1/admin_service_pb.ts";
+import { PermissionService } from "#/gen/chat/v1/permission_service_pb.ts";
+import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
 
-import type { adminSearchSchema } from "#/features/admin/schemas";
+import type { adminSearchSchema } from "#/features/admin/schemas.ts";
 
 import type { z } from "zod";
 

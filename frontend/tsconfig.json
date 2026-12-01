@@ -4,9 +4,7 @@
     "incremental": true,
     "jsx": "react-jsx",
     "lib": ["dom", "esnext"],
-    "paths": {
-      "#/*": ["./src/*"]
-    },
+    "allowImportingTsExtensions": true,
     "resolveJsonModule": true
   },
   "include": ["src", "vite.config.ts"]

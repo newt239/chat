@@ -2,10 +2,10 @@ import { IconDownload } from "@tabler/icons-react";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { navItemClassName } from "#/components/ui/styles/navTone";
-import { cn, focusRing } from "#/components/ui/styles/styles";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { promptInstall, useInstallPrompt } from "#/features/layout/utils/installPrompt";
+import { navItemClassName } from "#/components/ui/styles/navTone.ts";
+import { cn, focusRing } from "#/components/ui/styles/styles.ts";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { promptInstall, useInstallPrompt } from "#/features/layout/utils/installPrompt.ts";
 
 // 「自分」タブの行。インストールできるときだけ出し、iOS では追加の手順を案内する
 export const InstallAppRow = () => {

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { SearchSort, SearchTarget } from "#/gen/chat/v1/search_service_pb";
+import { SearchSort, SearchTarget } from "#/gen/chat/v1/search_service_pb.ts";
 
 export const searchFilterValues = ["all", "messages", "channels", "users", "groups"] as const;
 export type SearchFilter = (typeof searchFilterValues)[number];

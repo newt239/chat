@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { toast } from "#/components/ui/ToastRegion/toast";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
 
 import { useChannelMemberActions } from "../hooks/useChannelMemberActions";
 

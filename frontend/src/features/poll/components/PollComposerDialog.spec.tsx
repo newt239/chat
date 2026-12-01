@@ -2,12 +2,12 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { PollMode } from "#/gen/chat/v1/message_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { PollMode } from "#/gen/chat/v1/message_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { PollComposerDialog } from "./PollComposerDialog";
 
-import type { PollInput } from "#/gen/chat/v1/message_pb";
+import type { PollInput } from "#/gen/chat/v1/message_pb.ts";
 
 const setup = async () => {
   const onConfirm = vi.fn<(poll: PollInput) => void>();

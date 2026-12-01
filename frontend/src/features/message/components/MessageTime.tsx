@@ -1,8 +1,8 @@
 import { Focusable } from "react-aria-components";
 
-import { focusRing } from "#/components/ui/styles/styles";
-import { Tooltip } from "#/components/ui/Tooltip/Tooltip";
-import { useDateFormat } from "#/hooks/useDateFormat";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+import { Tooltip } from "#/components/ui/Tooltip/Tooltip.tsx";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
 
 type MessageTimeProps = {
   date: Date;

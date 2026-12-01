@@ -3,8 +3,8 @@ import { useState } from "react";
 import { TextArea, TextField } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { useMentionCodec } from "#/features/mention/hooks/useMentionCodec";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { useMentionCodec } from "#/features/mention/hooks/useMentionCodec.ts";
 
 import { useComposerTextarea } from "../hooks/useComposerTextarea";
 import { SuggestionList } from "./SuggestionList";

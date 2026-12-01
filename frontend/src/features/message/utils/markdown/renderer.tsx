@@ -6,9 +6,9 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 
-import { CodeBlock } from "#/features/message/components/markdown/CodeBlock";
-import { LinkComponent } from "#/features/message/components/markdown/LinkComponent";
-import { MarkdownSpan } from "#/features/message/components/markdown/MarkdownSpan";
+import { CodeBlock } from "#/features/message/components/markdown/CodeBlock.tsx";
+import { LinkComponent } from "#/features/message/components/markdown/LinkComponent.tsx";
+import { MarkdownSpan } from "#/features/message/components/markdown/MarkdownSpan.tsx";
 
 import { remarkCustomEmoji } from "./plugins/customEmoji";
 import { remarkHideLinks } from "./plugins/hideLinks";

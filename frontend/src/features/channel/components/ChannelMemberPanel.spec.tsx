@@ -3,15 +3,15 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { channelViewersAtom } from "#/features/channel/atoms";
+import { channelViewersAtom } from "#/features/channel/atoms.ts";
 import {
   ChannelMemberSchema,
   ChannelMemberService,
   ChannelRole,
-} from "#/gen/chat/v1/channel_member_service_pb";
-import { DirectMessageService } from "#/gen/chat/v1/direct_message_service_pb";
-import { WorkspaceMemberSchema, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
-import { currentUser, renderWithProviders } from "#/test/renderWithProviders";
+} from "#/gen/chat/v1/channel_member_service_pb.ts";
+import { DirectMessageService } from "#/gen/chat/v1/direct_message_service_pb.ts";
+import { WorkspaceMemberSchema, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { currentUser, renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { ChannelMemberPanel } from "./ChannelMemberPanel";
 
@@ -20,7 +20,7 @@ import type {
   LeaveChannelRequest,
   RemoveChannelMemberRequest,
   UpdateChannelMemberRoleRequest,
-} from "#/gen/chat/v1/channel_member_service_pb";
+} from "#/gen/chat/v1/channel_member_service_pb.ts";
 
 const bob = { displayName: "Bob", email: "bob@example.com", userId: "u-bob" };
 const carol = { displayName: "Carol", email: "carol@example.com", userId: "u-carol" };

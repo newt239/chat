@@ -2,7 +2,7 @@ import { create } from "@bufbuild/protobuf";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vite-plus/test";
 
-import { MessageLocationSchema } from "#/gen/chat/v1/message_pb";
+import { MessageLocationSchema } from "#/gen/chat/v1/message_pb.ts";
 
 import { MessageLocationCard } from "./MessageLocationCard";
 

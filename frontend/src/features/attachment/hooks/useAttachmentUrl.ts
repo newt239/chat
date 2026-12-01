@@ -1,6 +1,6 @@
 import { skipToken, useQuery } from "@connectrpc/connect-query";
 
-import { AttachmentService } from "#/gen/chat/v1/attachment_service_pb";
+import { AttachmentService } from "#/gen/chat/v1/attachment_service_pb.ts";
 
 // 署名付き URL の有効期限（5 分）より少し短い間だけ使い回す
 const URL_STALE_TIME_MS = 4 * 60 * 1000;

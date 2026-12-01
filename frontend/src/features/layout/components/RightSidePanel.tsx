@@ -3,10 +3,10 @@ import { useAtom } from "jotai";
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { sidebarWidthRanges, sidebarWidthsAtom } from "#/features/layout/atoms";
-import { ResizeHandle } from "#/features/layout/components/ResizeHandle";
-import { transitions } from "#/lib/motion";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { sidebarWidthRanges, sidebarWidthsAtom } from "#/features/layout/atoms.ts";
+import { ResizeHandle } from "#/features/layout/components/ResizeHandle.tsx";
+import { transitions } from "#/lib/motion.ts";
 
 import { useRightPanel } from "../hooks/useRightPanel";
 

@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from "@tanstack/react-router";
 
-import { usePreferences } from "#/hooks/usePreferences";
+import { usePreferences } from "#/hooks/usePreferences.ts";
 
 import { nextUnreadId, sidebarOrder } from "../utils/sidebarOrder";
 import { useChannels } from "./useChannel";

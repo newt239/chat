@@ -2,19 +2,19 @@ import { useEffect, useEffectEvent } from "react";
 
 import { useAtomValue } from "jotai";
 
-import { useChannels } from "#/features/channel/hooks/useChannel";
-import { useDMs } from "#/features/channel/hooks/useDM";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
-import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory";
-import { notificationPreferencesAtom } from "#/features/notification/atoms";
-import { isNotificationSupported, showNotification } from "#/features/notification/utils/notify";
-import { usePreferences } from "#/hooks/usePreferences";
-import { messageLocation } from "#/lib/messageLocation";
-import { navigateTo } from "#/lib/navigation";
-import { myUserIdAtom } from "#/providers/store/auth";
-import { useWsClient } from "#/providers/ws/useWsClient";
+import { useChannels } from "#/features/channel/hooks/useChannel.ts";
+import { useDMs } from "#/features/channel/hooks/useDM.ts";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
+import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory.ts";
+import { notificationPreferencesAtom } from "#/features/notification/atoms.ts";
+import { isNotificationSupported, showNotification } from "#/features/notification/utils/notify.ts";
+import { usePreferences } from "#/hooks/usePreferences.ts";
+import { messageLocation } from "#/lib/messageLocation.ts";
+import { navigateTo } from "#/lib/navigation.ts";
+import { myUserIdAtom } from "#/providers/store/auth.ts";
+import { useWsClient } from "#/providers/ws/useWsClient.ts";
 
-import type { MessageEvent } from "#/gen/chat/v1/event_pb";
+import type { MessageEvent } from "#/gen/chat/v1/event_pb.ts";
 
 /** 設定に従って新着メッセージを OS の通知で知らせる。ミュート中と表示中のチャンネルは除く。プッシュ通知と同じ tag で出し、二重にならないようにする */
 export const useDesktopNotifications = (workspaceId: string, currentChannelId: string | null) => {

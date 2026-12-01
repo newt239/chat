@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { copyWithToast } from "#/lib/clipboard";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { copyWithToast } from "#/lib/clipboard.ts";
 
-vi.mock("#/components/ui/ToastRegion/toast", () => ({ toast: vi.fn() }));
+vi.mock("#/components/ui/ToastRegion/toast.ts", () => ({ toast: vi.fn() }));
 
 const stubClipboard = (writeText: () => Promise<void>) => {
   Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });

@@ -2,9 +2,9 @@ import { useQuery } from "@connectrpc/connect-query";
 import { IconX } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { LinkService } from "#/gen/chat/v1/link_service_pb";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { LinkService } from "#/gen/chat/v1/link_service_pb.ts";
 
 import { OgpCard } from "./OgpCard";
 

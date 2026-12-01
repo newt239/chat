@@ -4,19 +4,19 @@ import { IconMoodPlus } from "@tabler/icons-react";
 import { Button, Heading, Menu } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { DialogFrame } from "#/components/ui/Dialog/DialogFrame";
-import { MenuItem } from "#/components/ui/MenuItem/MenuItem";
-import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator";
-import { focusRing } from "#/components/ui/styles/styles";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
-import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory";
-import { EmojiPicker } from "#/features/reaction/components/EmojiPicker";
+import { DialogFrame } from "#/components/ui/Dialog/DialogFrame.tsx";
+import { MenuItem } from "#/components/ui/MenuItem/MenuItem.tsx";
+import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator.tsx";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
+import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory.ts";
+import { EmojiPicker } from "#/features/reaction/components/EmojiPicker.tsx";
 
 import { quickReactions } from "../hooks/useMessageMenuActions";
 
 import type { MessageMenuAction } from "../hooks/useMessageMenuActions";
 
-import type { Message } from "#/gen/chat/v1/message_pb";
+import type { Message } from "#/gen/chat/v1/message_pb.ts";
 
 type MessageActionSheetProps = {
   onClose: () => void;

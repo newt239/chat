@@ -2,17 +2,17 @@ import { skipToken, useQuery } from "@connectrpc/connect-query";
 import { useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { Link } from "#/components/ui/Link/Link";
-import { lastSegment } from "#/features/channel/utils/channelPath";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
-import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory";
-import { MessageService } from "#/gen/chat/v1/message_service_pb";
-import { useDateFormat } from "#/hooks/useDateFormat";
-import { messageLocation } from "#/lib/messageLocation";
-import { toDate } from "#/lib/timestamp";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { lastSegment } from "#/features/channel/utils/channelPath.ts";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
+import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory.ts";
+import { MessageService } from "#/gen/chat/v1/message_service_pb.ts";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
+import { messageLocation } from "#/lib/messageLocation.ts";
+import { toDate } from "#/lib/timestamp.ts";
 
-import type { MessageLink } from "#/gen/chat/v1/message_pb";
+import type { MessageLink } from "#/gen/chat/v1/message_pb.ts";
 
 type MessageQuoteCardProps = {
   link: MessageLink;

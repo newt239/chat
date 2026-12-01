@@ -6,13 +6,13 @@ import { RouterProvider } from "@tanstack/react-router";
 import { Provider as JotaiProvider } from "jotai";
 import { createRoot } from "react-dom/client";
 
-import { ToastRegion } from "#/components/ui/ToastRegion/ToastRegion";
-import { transport } from "#/lib/api/transport";
-import { isTauri } from "#/lib/platform/platform";
-import { router } from "#/lib/router";
-import { queryClient } from "#/providers/query/query";
-import { store } from "#/providers/store/store";
-import { ThemeProvider } from "#/providers/theme/ThemeProvider";
+import { ToastRegion } from "#/components/ui/ToastRegion/ToastRegion.tsx";
+import { transport } from "#/lib/api/transport.ts";
+import { isTauri } from "#/lib/platform/platform.ts";
+import { router } from "#/lib/router.ts";
+import { queryClient } from "#/providers/query/query.ts";
+import { store } from "#/providers/store/store.ts";
+import { ThemeProvider } from "#/providers/theme/ThemeProvider.tsx";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "@fontsource/ibm-plex-sans-jp/400.css";
@@ -23,12 +23,12 @@ import "@fontsource/ibm-plex-sans-jp/700.css";
 import "./styles/globals.css";
 
 if (isTauri) {
-  const { interceptExternalLinks } = await import("#/lib/platform/tauri/externalLinks");
+  const { interceptExternalLinks } = await import("#/lib/platform/tauri/externalLinks.ts");
   interceptExternalLinks();
 } else {
   const [{ listenInstallPrompt }, { registerServiceWorker }] = await Promise.all([
-    import("#/features/layout/utils/installPrompt"),
-    import("#/lib/registerServiceWorker"),
+    import("#/features/layout/utils/installPrompt.ts"),
+    import("#/lib/registerServiceWorker.ts"),
   ]);
   listenInstallPrompt();
   registerServiceWorker();

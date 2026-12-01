@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
-import { Link } from "#/components/ui/Link/Link";
-import { navItemClassName } from "#/components/ui/styles/navTone";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { navItemClassName } from "#/components/ui/styles/navTone.ts";
 
 import { navShortcuts } from "../utils/navShortcuts";
 

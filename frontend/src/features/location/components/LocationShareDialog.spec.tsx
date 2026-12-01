@@ -4,7 +4,7 @@ import { describe, expect, test, vi } from "vite-plus/test";
 
 import { LocationShareDialog } from "./LocationShareDialog";
 
-import type { MessageLocation } from "#/gen/chat/v1/message_pb";
+import type { MessageLocation } from "#/gen/chat/v1/message_pb.ts";
 
 type Coordinates = { latitude: number; longitude: number; accuracy: number };
 type Success = (position: { coords: Coordinates }) => void;

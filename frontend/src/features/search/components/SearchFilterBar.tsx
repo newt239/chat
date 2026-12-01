@@ -2,22 +2,22 @@ import { getRouteApi } from "@tanstack/react-router";
 import { Button, ToggleButton } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { focusRing } from "#/components/ui/styles/styles";
-import { chipClassName } from "#/features/search/utils/chipClassName";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+import { chipClassName } from "#/features/search/utils/chipClassName.ts";
 import {
   emptySearchQuery,
   formatSearchQuery,
   hasSearchConditions,
   searchHasValues,
   searchIsValues,
-} from "#/features/search/utils/searchQuery";
+} from "#/features/search/utils/searchQuery.ts";
 
 import { SearchDateFilter } from "./SearchDateFilter";
 import { SearchFilterPicker } from "./SearchFilterPicker";
 
-import type { ResolvedSearchQuery } from "#/features/search/hooks/useWorkspaceSearch";
-import type { SearchParams } from "#/features/search/schemas";
-import type { SearchQuery } from "#/features/search/utils/searchQuery";
+import type { ResolvedSearchQuery } from "#/features/search/hooks/useWorkspaceSearch.ts";
+import type { SearchParams } from "#/features/search/schemas.ts";
+import type { SearchQuery } from "#/features/search/utils/searchQuery.ts";
 
 const searchRoute = getRouteApi("/app/$workspaceId/search");
 

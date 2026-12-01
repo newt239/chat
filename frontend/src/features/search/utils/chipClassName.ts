@@ -1,4 +1,4 @@
-import { cn, focusRing } from "#/components/ui/styles/styles";
+import { cn, focusRing } from "#/components/ui/styles/styles.ts";
 
 // 選択中は data-selected（ToggleButton）か data-active、名前を解決できなければ data-invalid
 export const chipClassName = cn(

@@ -1,6 +1,6 @@
 import { openUrl } from "@tauri-apps/plugin-opener";
 
-import { navigateTo } from "#/lib/navigation";
+import { navigateTo } from "#/lib/navigation.ts";
 
 const externalProtocols = new Set(["http:", "https:", "mailto:"]);
 

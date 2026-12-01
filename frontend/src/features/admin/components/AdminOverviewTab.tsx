@@ -2,14 +2,14 @@ import { formatBytes, formatNumber } from "@chat/i18n/format";
 import { useQuery } from "@connectrpc/connect-query";
 import { useTranslation } from "react-i18next";
 
-import { Link } from "#/components/ui/Link/Link";
-import { AdminService } from "#/gen/chat/v1/admin_service_pb";
-import { usePreferences } from "#/hooks/usePreferences";
-import { isAdminRole } from "#/lib/isAdminRole";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { AdminService } from "#/gen/chat/v1/admin_service_pb.ts";
+import { usePreferences } from "#/hooks/usePreferences.ts";
+import { isAdminRole } from "#/lib/isAdminRole.ts";
 
 import { AuditLogTable } from "./AuditLogTable";
 
-import type { AdminMember } from "#/gen/chat/v1/admin_service_pb";
+import type { AdminMember } from "#/gen/chat/v1/admin_service_pb.ts";
 
 const TOP_MEMBERS = 5;
 

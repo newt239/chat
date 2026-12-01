@@ -1,6 +1,6 @@
 import { visit } from "unist-util-visit";
 
-import { CUSTOM_EMOJI_IN_TEXT } from "#/features/customEmoji/utils/customEmoji";
+import { CUSTOM_EMOJI_IN_TEXT } from "#/features/customEmoji/utils/customEmoji.ts";
 
 import type { Root, RootContent, Text } from "mdast";
 

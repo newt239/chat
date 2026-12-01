@@ -1,10 +1,10 @@
 import { expect, test, vi } from "vite-plus/test";
 
-import { showNotification } from "#/features/notification/utils/notify";
+import { showNotification } from "#/features/notification/utils/notify.ts";
 
 const show = vi.fn();
 
-vi.mock("#/lib/platform/platform", () => ({ isTauri: true }));
+vi.mock("#/lib/platform/platform.ts", () => ({ isTauri: true }));
 vi.mock("@tauri-apps/plugin-notification", () => ({
   isPermissionGranted: () => Promise.resolve(true),
   requestPermission: () => Promise.resolve("granted"),

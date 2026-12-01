@@ -4,8 +4,8 @@ import { IconX } from "@tabler/icons-react";
 import { Heading } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { useIsMobile } from "#/hooks/useMediaQuery";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { useIsMobile } from "#/hooks/useMediaQuery.ts";
 
 import { DialogFrame } from "./DialogFrame";
 

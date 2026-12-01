@@ -1,9 +1,9 @@
 import { useNavigate } from "@tanstack/react-router";
 import { Button } from "react-aria-components";
 
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { focusRing } from "#/components/ui/styles/styles";
-import { openPanel } from "#/lib/overlaySearch";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+import { openPanel } from "#/lib/overlaySearch.ts";
 
 type MemberRowProps = {
   userId: string;

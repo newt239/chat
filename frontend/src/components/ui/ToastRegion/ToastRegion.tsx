@@ -8,7 +8,7 @@ import {
 } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { focusRing } from "#/components/ui/styles/styles";
+import { focusRing } from "#/components/ui/styles/styles.ts";
 
 import { toastQueue } from "./toast";
 

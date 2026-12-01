@@ -13,11 +13,11 @@ import {
 import { render } from "@testing-library/react";
 import { Provider as JotaiProvider, createStore } from "jotai";
 
-import { adminSearchSchema } from "#/features/admin/schemas";
-import { browseChannelsSearchSchema, channelSearchSchema } from "#/features/channel/schemas";
-import { searchQuerySchema } from "#/features/search/schemas";
-import { workspaceSearchSchema } from "#/lib/overlaySearch";
-import { sessionAtom } from "#/providers/store/auth";
+import { adminSearchSchema } from "#/features/admin/schemas.ts";
+import { browseChannelsSearchSchema, channelSearchSchema } from "#/features/channel/schemas.ts";
+import { searchQuerySchema } from "#/features/search/schemas.ts";
+import { workspaceSearchSchema } from "#/lib/overlaySearch.ts";
+import { sessionAtom } from "#/providers/store/auth.ts";
 
 import type { ConnectRouter } from "@connectrpc/connect";
 

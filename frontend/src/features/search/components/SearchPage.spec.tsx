@@ -4,9 +4,9 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { ChannelSchema, ChannelService } from "#/gen/chat/v1/channel_service_pb";
-import { DirectMessageService } from "#/gen/chat/v1/direct_message_service_pb";
-import { MessageSchema } from "#/gen/chat/v1/message_pb";
+import { ChannelSchema, ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
+import { DirectMessageService } from "#/gen/chat/v1/direct_message_service_pb.ts";
+import { MessageSchema } from "#/gen/chat/v1/message_pb.ts";
 import {
   ChannelSearchResultSchema,
   MessageSearchResultSchema,
@@ -15,13 +15,13 @@ import {
   SearchSort,
   SearchTarget,
   UserSearchResultSchema,
-} from "#/gen/chat/v1/search_service_pb";
-import { WorkspaceMemberSchema, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+} from "#/gen/chat/v1/search_service_pb.ts";
+import { WorkspaceMemberSchema, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { SearchPage } from "./SearchPage";
 
-import type { SearchWorkspaceRequest } from "#/gen/chat/v1/search_service_pb";
+import type { SearchWorkspaceRequest } from "#/gen/chat/v1/search_service_pb.ts";
 
 const setup = async (url: string) => {
   const search = vi.fn<(req: SearchWorkspaceRequest) => void>();

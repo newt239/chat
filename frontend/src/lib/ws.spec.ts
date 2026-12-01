@@ -1,15 +1,15 @@
 import { create, toJsonString } from "@bufbuild/protobuf";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 
-import { ServerEventSchema } from "#/gen/chat/v1/event_pb";
-import { navigateTo } from "#/lib/navigation";
-import { refreshOrSignOut } from "#/lib/session";
-import { WsClient } from "#/lib/ws";
+import { ServerEventSchema } from "#/gen/chat/v1/event_pb.ts";
+import { navigateTo } from "#/lib/navigation.ts";
+import { refreshOrSignOut } from "#/lib/session.ts";
+import { WsClient } from "#/lib/ws.ts";
 
 import type { MessageInitShape } from "@bufbuild/protobuf";
 
-vi.mock("#/lib/session", () => ({ refreshOrSignOut: vi.fn(() => Promise.resolve("token")) }));
-vi.mock("#/lib/navigation", () => ({ navigateTo: vi.fn() }));
+vi.mock("#/lib/session.ts", () => ({ refreshOrSignOut: vi.fn(() => Promise.resolve("token")) }));
+vi.mock("#/lib/navigation.ts", () => ({ navigateTo: vi.fn() }));
 
 const issueTicket = () => Promise.resolve("ticket1");
 

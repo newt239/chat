@@ -1,7 +1,7 @@
 import { getApps, initializeApp } from "firebase/app";
 import { getMessaging, onRegistered, register, unregister } from "firebase/messaging";
 
-import { firebaseConfig } from "#/lib/firebaseConfig";
+import { firebaseConfig } from "#/lib/firebaseConfig.ts";
 
 /** Firebase の設定があり、ブラウザが Service Worker とプッシュに対応しているか */
 export const isPushSupported = () =>

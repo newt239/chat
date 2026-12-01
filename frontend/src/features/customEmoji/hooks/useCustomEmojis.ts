@@ -1,9 +1,9 @@
 import { createConnectQueryKey, skipToken, useQuery } from "@connectrpc/connect-query";
 import { useParams } from "@tanstack/react-router";
 
-import { CustomEmojiService } from "#/gen/chat/v1/custom_emoji_service_pb";
+import { CustomEmojiService } from "#/gen/chat/v1/custom_emoji_service_pb.ts";
 
-import type { CustomEmoji } from "#/gen/chat/v1/custom_emoji_service_pb";
+import type { CustomEmoji } from "#/gen/chat/v1/custom_emoji_service_pb.ts";
 
 // 画像 URL の有効期限（12 時間）の半分で取り直す
 const IMAGE_URL_REFRESH_MS = 6 * 60 * 60 * 1000;

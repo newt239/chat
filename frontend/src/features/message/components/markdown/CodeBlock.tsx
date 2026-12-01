@@ -6,10 +6,10 @@ import { toJsxRuntime } from "hast-util-to-jsx-runtime";
 import { useTranslation } from "react-i18next";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 
-import { Button } from "#/components/ui/Button/Button";
-import { cn } from "#/components/ui/styles/styles";
-import { highlightCode } from "#/features/message/utils/highlight";
-import { copyWithToast } from "#/lib/clipboard";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { cn } from "#/components/ui/styles/styles.ts";
+import { highlightCode } from "#/features/message/utils/highlight.ts";
+import { copyWithToast } from "#/lib/clipboard.ts";
 
 // これより長いコードは折りたたみ、「すべて表示」で広げる
 const COLLAPSE_LINES = 12;

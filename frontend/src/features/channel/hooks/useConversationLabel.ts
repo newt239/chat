@@ -1,6 +1,6 @@
-import { useDMs } from "#/features/channel/hooks/useDM";
-import { dmName } from "#/features/channel/utils/dmName";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
+import { useDMs } from "#/features/channel/hooks/useDM.ts";
+import { dmName } from "#/features/channel/utils/dmName.ts";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
 
 import { useChannels } from "./useChannel";
 

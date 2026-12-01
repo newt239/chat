@@ -1,6 +1,6 @@
 import { TabPanel as AriaTabPanel } from "react-aria-components";
 
-import { focusRing, withBaseClassName } from "#/components/ui/styles/styles";
+import { focusRing, withBaseClassName } from "#/components/ui/styles/styles.ts";
 
 import type { TabPanelProps } from "react-aria-components";
 

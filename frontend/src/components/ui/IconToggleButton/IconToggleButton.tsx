@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 
 import { ToggleButton } from "react-aria-components";
 
-import { iconButtonClassName } from "#/components/ui/IconButton/iconButtonClassName";
-import { cn, withBaseClassName } from "#/components/ui/styles/styles";
-import { Tooltip } from "#/components/ui/Tooltip/Tooltip";
+import { iconButtonClassName } from "#/components/ui/IconButton/iconButtonClassName.ts";
+import { cn, withBaseClassName } from "#/components/ui/styles/styles.ts";
+import { Tooltip } from "#/components/ui/Tooltip/Tooltip.tsx";
 
 import type { ToggleButtonProps } from "react-aria-components";
 

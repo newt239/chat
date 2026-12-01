@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb";
+import { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb.ts";
 
 import { RoleSelect } from "./RoleSelect";
 

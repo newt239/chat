@@ -5,16 +5,16 @@ import { useParams } from "@tanstack/react-router";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { Menu } from "#/components/ui/Menu/Menu";
-import { MenuItem } from "#/components/ui/MenuItem/MenuItem";
-import { MenuItemLink } from "#/components/ui/MenuItemLink/MenuItemLink";
-import { MenuSection } from "#/components/ui/MenuSection/MenuSection";
-import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator";
-import { focusRing } from "#/components/ui/styles/styles";
-import { LogoutConfirmDialog } from "#/features/auth/components/LogoutConfirmDialog";
-import { useMe } from "#/hooks/useMe";
-import { openPanel } from "#/lib/overlaySearch";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { Menu } from "#/components/ui/Menu/Menu.tsx";
+import { MenuItem } from "#/components/ui/MenuItem/MenuItem.tsx";
+import { MenuItemLink } from "#/components/ui/MenuItemLink/MenuItemLink.tsx";
+import { MenuSection } from "#/components/ui/MenuSection/MenuSection.tsx";
+import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator.tsx";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+import { LogoutConfirmDialog } from "#/features/auth/components/LogoutConfirmDialog.tsx";
+import { useMe } from "#/hooks/useMe.ts";
+import { openPanel } from "#/lib/overlaySearch.ts";
 
 // トップバー右端の自分のアバター。プロフィール・設定・ログアウトを出す
 export const AccountMenu = () => {

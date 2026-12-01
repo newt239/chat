@@ -1,8 +1,8 @@
 import { create } from "@bufbuild/protobuf";
 import { describe, expect, test } from "vite-plus/test";
 
-import { ReactionSchema } from "#/gen/chat/v1/message_pb";
-import { UserSummarySchema } from "#/gen/chat/v1/user_pb";
+import { ReactionSchema } from "#/gen/chat/v1/message_pb.ts";
+import { UserSummarySchema } from "#/gen/chat/v1/user_pb.ts";
 
 import { groupReactions } from "./groupReactions";
 

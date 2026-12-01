@@ -2,20 +2,20 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 
-import { notificationPreferencesAtom } from "#/features/notification/atoms";
-import { NotificationService, PushPlatform } from "#/gen/chat/v1/notification_service_pb";
-import { NotificationLevel } from "#/gen/chat/v1/user_pb";
-import { UserService } from "#/gen/chat/v1/user_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { notificationPreferencesAtom } from "#/features/notification/atoms.ts";
+import { NotificationService, PushPlatform } from "#/gen/chat/v1/notification_service_pb.ts";
+import { NotificationLevel } from "#/gen/chat/v1/user_pb.ts";
+import { UserService } from "#/gen/chat/v1/user_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { NotificationSettings } from "./NotificationSettings";
 
-import type { RegisterPushTokenRequest } from "#/gen/chat/v1/notification_service_pb";
-import type { UserPreferences } from "#/gen/chat/v1/user_pb";
+import type { RegisterPushTokenRequest } from "#/gen/chat/v1/notification_service_pb.ts";
+import type { UserPreferences } from "#/gen/chat/v1/user_pb.ts";
 
 const push = vi.hoisted(() => ({ supported: false }));
 
-vi.mock("#/features/notification/utils/pushMessaging", () => ({
+vi.mock("#/features/notification/utils/pushMessaging.ts", () => ({
   isPushSupported: () => push.supported,
   registerPush: vi.fn(() => Promise.resolve("token-1")),
   unregisterPush: vi.fn(() => Promise.resolve()),

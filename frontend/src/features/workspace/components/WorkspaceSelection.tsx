@@ -2,9 +2,9 @@ import { getRouteApi, Navigate } from "@tanstack/react-router";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import { WorkspaceList } from "#/features/workspace/components/WorkspaceList";
-import { useWorkspaces } from "#/features/workspace/hooks/useWorkspace";
-import { lastWorkspaceIdAtom } from "#/providers/store/workspace";
+import { WorkspaceList } from "#/features/workspace/components/WorkspaceList.tsx";
+import { useWorkspaces } from "#/features/workspace/hooks/useWorkspace.ts";
+import { lastWorkspaceIdAtom } from "#/providers/store/workspace.ts";
 
 const shortcutRoutes = {
   activity: "/app/$workspaceId/mentions",

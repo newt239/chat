@@ -1,13 +1,13 @@
 import { IconHash, IconLock } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { LinkButton } from "#/components/ui/LinkButton/LinkButton";
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { surfaceNavTone } from "#/components/ui/styles/navTone";
-import { ChannelAppsSection } from "#/features/app/components/ChannelAppsSection";
-import { ChannelSettingsPanel } from "#/features/channel/components/ChannelSettingsPanel";
-import { canHaveChildChannel } from "#/features/channel/utils/channelPath";
-import { openDialog } from "#/lib/overlaySearch";
+import { LinkButton } from "#/components/ui/LinkButton/LinkButton.tsx";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { surfaceNavTone } from "#/components/ui/styles/navTone.ts";
+import { ChannelAppsSection } from "#/features/app/components/ChannelAppsSection.tsx";
+import { ChannelSettingsPanel } from "#/features/channel/components/ChannelSettingsPanel.tsx";
+import { canHaveChildChannel } from "#/features/channel/utils/channelPath.ts";
+import { openDialog } from "#/lib/overlaySearch.ts";
 
 import { useChannelAggregation } from "../hooks/useChannelAggregation";
 import { useChannelById } from "../hooks/useChannelById";

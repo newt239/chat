@@ -3,11 +3,11 @@ import type { ReactNode } from "react";
 import { IconBellOff } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { Badge } from "#/components/ui/Badge/Badge";
-import { ContextMenu } from "#/components/ui/ContextMenu/ContextMenu";
-import { Link } from "#/components/ui/Link/Link";
-import { navItemClassName } from "#/components/ui/styles/navTone";
-import { cn } from "#/components/ui/styles/styles";
+import { Badge } from "#/components/ui/Badge/Badge.tsx";
+import { ContextMenu } from "#/components/ui/ContextMenu/ContextMenu.tsx";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { navItemClassName } from "#/components/ui/styles/navTone.ts";
+import { cn } from "#/components/ui/styles/styles.ts";
 
 import { ChannelMenuItems } from "./ChannelMenuItems";
 import { DraftIndicator } from "./DraftIndicator";

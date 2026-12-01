@@ -5,13 +5,13 @@ import { useNavigate } from "@tanstack/react-router";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Calendar } from "#/components/ui/Calendar/Calendar";
-import { Menu } from "#/components/ui/Menu/Menu";
-import { MenuItem } from "#/components/ui/MenuItem/MenuItem";
-import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator";
-import { ResponsivePopover } from "#/components/ui/ResponsivePopover/ResponsivePopover";
-import { focusRing } from "#/components/ui/styles/styles";
-import { useDateFormat } from "#/hooks/useDateFormat";
+import { Calendar } from "#/components/ui/Calendar/Calendar.tsx";
+import { Menu } from "#/components/ui/Menu/Menu.tsx";
+import { MenuItem } from "#/components/ui/MenuItem/MenuItem.tsx";
+import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator.tsx";
+import { ResponsivePopover } from "#/components/ui/ResponsivePopover/ResponsivePopover.tsx";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
 
 import { FIRST_MESSAGE, jumpPresets, startOfDateKey } from "../utils/dateJump";
 

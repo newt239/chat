@@ -1,13 +1,13 @@
 import { Code, ConnectError, createClient } from "@connectrpc/connect";
 
-import { AuthService } from "#/gen/chat/v1/auth_service_pb";
-import { createTransport } from "#/lib/api/createTransport";
-import { navigateTo } from "#/lib/navigation";
-import { queryClient } from "#/providers/query/query";
-import { sessionAtom } from "#/providers/store/auth";
-import { store } from "#/providers/store/store";
+import { AuthService } from "#/gen/chat/v1/auth_service_pb.ts";
+import { createTransport } from "#/lib/api/createTransport.ts";
+import { navigateTo } from "#/lib/navigation.ts";
+import { queryClient } from "#/providers/query/query.ts";
+import { sessionAtom } from "#/providers/store/auth.ts";
+import { store } from "#/providers/store/store.ts";
 
-import type { User } from "#/gen/chat/v1/user_pb";
+import type { User } from "#/gen/chat/v1/user_pb.ts";
 
 // ネイティブアプリだけが本文でリフレッシュトークンを受け取り、ここに保存する
 const refreshTokenKey = "refresh-token";

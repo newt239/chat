@@ -3,18 +3,18 @@ import { AnimatePresence, motion } from "motion/react";
 import { Button, Dialog, Modal, ModalOverlay } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { cn, focusRing } from "#/components/ui/styles/styles";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
-import { useDateFormat } from "#/hooks/useDateFormat";
-import { useIsMobile } from "#/hooks/useMediaQuery";
-import { transitions } from "#/lib/motion";
-import { toDate } from "#/lib/timestamp";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { cn, focusRing } from "#/components/ui/styles/styles.ts";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
+import { useIsMobile } from "#/hooks/useMediaQuery.ts";
+import { transitions } from "#/lib/motion.ts";
+import { toDate } from "#/lib/timestamp.ts";
 
 import { useAttachmentUrl } from "../hooks/useAttachmentUrl";
 import { AttachmentImage } from "./AttachmentImage";
 
-import type { Message, MessageAttachment } from "#/gen/chat/v1/message_pb";
+import type { Message, MessageAttachment } from "#/gen/chat/v1/message_pb.ts";
 
 type LightboxProps = {
   images: MessageAttachment[];

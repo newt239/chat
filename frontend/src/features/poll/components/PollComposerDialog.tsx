@@ -5,19 +5,19 @@ import { timestampFromDate } from "@bufbuild/protobuf/wkt";
 import { IconPlus, IconX } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { Checkbox } from "#/components/ui/Checkbox/Checkbox";
-import { DateTimeField } from "#/components/ui/DateTimeField/DateTimeField";
-import { Dialog } from "#/components/ui/Dialog/Dialog";
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { SegmentedControl } from "#/components/ui/SegmentedControl/SegmentedControl";
-import { Switch } from "#/components/ui/Switch/Switch";
-import { TextField } from "#/components/ui/TextField/TextField";
-import { PollInputSchema, PollMode } from "#/gen/chat/v1/message_pb";
-import { useDateFormat } from "#/hooks/useDateFormat";
-import { atHourDaysLater } from "#/lib/zonedDate";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Checkbox } from "#/components/ui/Checkbox/Checkbox.tsx";
+import { DateTimeField } from "#/components/ui/DateTimeField/DateTimeField.tsx";
+import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { SegmentedControl } from "#/components/ui/SegmentedControl/SegmentedControl.tsx";
+import { Switch } from "#/components/ui/Switch/Switch.tsx";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { PollInputSchema, PollMode } from "#/gen/chat/v1/message_pb.ts";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
+import { atHourDaysLater } from "#/lib/zonedDate.ts";
 
-import type { PollInput } from "#/gen/chat/v1/message_pb";
+import type { PollInput } from "#/gen/chat/v1/message_pb.ts";
 
 type PollComposerDialogProps = {
   onClose: () => void;

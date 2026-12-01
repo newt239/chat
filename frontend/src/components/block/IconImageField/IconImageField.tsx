@@ -4,14 +4,14 @@ import { IconPhoto } from "@tabler/icons-react";
 import { FileTrigger } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { Button } from "#/components/ui/Button/Button";
-import { fieldStyles } from "#/components/ui/styles/styles";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { fieldStyles } from "#/components/ui/styles/styles.ts";
 
 import { ImageCropDialog } from "./ImageCropDialog";
 import { useImageUpload } from "./useImageUpload";
 
-import type { ImagePurpose } from "#/gen/chat/v1/image_service_pb";
+import type { ImagePurpose } from "#/gen/chat/v1/image_service_pb.ts";
 
 const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
 

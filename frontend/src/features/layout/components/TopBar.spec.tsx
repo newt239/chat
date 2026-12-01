@@ -2,8 +2,8 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vite-plus/test";
 
-import { UserService } from "#/gen/chat/v1/user_service_pb";
-import { currentUser, renderWithProviders } from "#/test/renderWithProviders";
+import { UserService } from "#/gen/chat/v1/user_service_pb.ts";
+import { currentUser, renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { TopBar } from "./TopBar";
 

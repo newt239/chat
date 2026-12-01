@@ -2,10 +2,10 @@ import { skipToken, useQuery } from "@connectrpc/connect-query";
 import { useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { useChannels } from "#/features/channel/hooks/useChannel";
-import { useMembers } from "#/features/member/hooks/useMembers";
-import { useUserGroups } from "#/features/userGroup/hooks/useUserGroups";
-import { ChannelService } from "#/gen/chat/v1/channel_service_pb";
+import { useChannels } from "#/features/channel/hooks/useChannel.ts";
+import { useMembers } from "#/features/member/hooks/useMembers.ts";
+import { useUserGroups } from "#/features/userGroup/hooks/useUserGroups.ts";
+import { ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
 
 import { replaceMentionTokens } from "../utils/mentionToken";
 import { toPlainText } from "../utils/plainText";

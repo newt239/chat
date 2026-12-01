@@ -3,14 +3,14 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vite-plus/test";
 
-import { ToastRegion } from "#/components/ui/ToastRegion/ToastRegion";
-import { UserPreferencesSchema } from "#/gen/chat/v1/user_pb";
-import { UserService } from "#/gen/chat/v1/user_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { ToastRegion } from "#/components/ui/ToastRegion/ToastRegion.tsx";
+import { UserPreferencesSchema } from "#/gen/chat/v1/user_pb.ts";
+import { UserService } from "#/gen/chat/v1/user_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { useTimezoneSync } from "./useTimezoneSync";
 
-import type { UserPreferences } from "#/gen/chat/v1/user_pb";
+import type { UserPreferences } from "#/gen/chat/v1/user_pb.ts";
 
 const deviceTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const otherTimezone = deviceTimezone === "Asia/Tokyo" ? "Europe/London" : "Asia/Tokyo";

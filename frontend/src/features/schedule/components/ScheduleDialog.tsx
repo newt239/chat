@@ -3,10 +3,10 @@ import type { ReactNode } from "react";
 
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { DateTimeField } from "#/components/ui/DateTimeField/DateTimeField";
-import { Dialog } from "#/components/ui/Dialog/Dialog";
-import { useDateFormat } from "#/hooks/useDateFormat";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { DateTimeField } from "#/components/ui/DateTimeField/DateTimeField.tsx";
+import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
 
 type ScheduleDialogProps = {
   onClose: () => void;

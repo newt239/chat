@@ -1,7 +1,10 @@
 import { z } from "zod";
 
-import { jumpDateSchema } from "#/features/message/utils/dateJump";
-import { BrowsableChannelMembership, BrowsableChannelSort } from "#/gen/chat/v1/channel_service_pb";
+import { jumpDateSchema } from "#/features/message/utils/dateJump.ts";
+import {
+  BrowsableChannelMembership,
+  BrowsableChannelSort,
+} from "#/gen/chat/v1/channel_service_pb.ts";
 
 export const browseMembershipValues = ["all", "joined", "notJoined"] as const;
 type BrowseMembership = (typeof browseMembershipValues)[number];

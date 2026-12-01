@@ -1,9 +1,9 @@
 import { createLink } from "@tanstack/react-router";
 import { Link as AriaLink } from "react-aria-components";
 
-import { buttonClassName } from "#/components/ui/Button/buttonClassName";
+import { buttonClassName } from "#/components/ui/Button/buttonClassName.ts";
 
-import type { ButtonSize, ButtonVariant } from "#/components/ui/Button/buttonClassName";
+import type { ButtonSize, ButtonVariant } from "#/components/ui/Button/buttonClassName.ts";
 
 import type { LinkProps } from "react-aria-components";
 

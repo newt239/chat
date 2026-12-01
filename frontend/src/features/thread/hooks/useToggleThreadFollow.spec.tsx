@@ -7,25 +7,25 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { ListMessagesResponseSchema, MessageService } from "#/gen/chat/v1/message_service_pb";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { ListMessagesResponseSchema, MessageService } from "#/gen/chat/v1/message_service_pb.ts";
 import {
   GetThreadMetadataResponseSchema,
   ListParticipatingThreadsResponseSchema,
   ThreadService,
-} from "#/gen/chat/v1/thread_service_pb";
+} from "#/gen/chat/v1/thread_service_pb.ts";
 
 import { useToggleThreadFollow } from "./useToggleThreadFollow";
 
-import type { ListMessagesResponse } from "#/gen/chat/v1/message_service_pb";
+import type { ListMessagesResponse } from "#/gen/chat/v1/message_service_pb.ts";
 import type {
   GetThreadMetadataResponse,
   ListParticipatingThreadsResponse,
-} from "#/gen/chat/v1/thread_service_pb";
+} from "#/gen/chat/v1/thread_service_pb.ts";
 
 import type { InfiniteData } from "@tanstack/react-query";
 
-vi.mock("#/components/ui/ToastRegion/toast", () => ({ toast: vi.fn() }));
+vi.mock("#/components/ui/ToastRegion/toast.ts", () => ({ toast: vi.fn() }));
 
 const metadataKey = createConnectQueryKey({
   cardinality: "finite",

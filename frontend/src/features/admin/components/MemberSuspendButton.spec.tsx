@@ -4,12 +4,12 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { AdminMemberSchema, AdminService } from "#/gen/chat/v1/admin_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { AdminMemberSchema, AdminService } from "#/gen/chat/v1/admin_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { MemberSuspendButton } from "./MemberSuspendButton";
 
-import type { ResumeMemberRequest, SuspendMemberRequest } from "#/gen/chat/v1/admin_service_pb";
+import type { ResumeMemberRequest, SuspendMemberRequest } from "#/gen/chat/v1/admin_service_pb.ts";
 
 const bob = create(AdminMemberSchema, { displayName: "Bob", userId: "u-bob" });
 

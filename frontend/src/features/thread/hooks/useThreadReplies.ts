@@ -3,13 +3,13 @@ import { useEffect } from "react";
 import { callUnaryMethod, createConnectQueryKey, useTransport } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { toRange, useBidirectionalPages } from "#/features/message/hooks/useBidirectionalPages";
-import { subscribeMessagePatches } from "#/features/message/utils/updateTimelineMessage";
-import { ThreadService } from "#/gen/chat/v1/thread_service_pb";
-import { useWsClient } from "#/providers/ws/useWsClient";
+import { toRange, useBidirectionalPages } from "#/features/message/hooks/useBidirectionalPages.ts";
+import { subscribeMessagePatches } from "#/features/message/utils/updateTimelineMessage.ts";
+import { ThreadService } from "#/gen/chat/v1/thread_service_pb.ts";
+import { useWsClient } from "#/providers/ws/useWsClient.ts";
 
-import type { PageCursor } from "#/features/message/hooks/useBidirectionalPages";
-import type { GetThreadRepliesResponse } from "#/gen/chat/v1/thread_service_pb";
+import type { PageCursor } from "#/features/message/hooks/useBidirectionalPages.ts";
+import type { GetThreadRepliesResponse } from "#/gen/chat/v1/thread_service_pb.ts";
 
 import type { InfiniteData } from "@tanstack/react-query";
 

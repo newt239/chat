@@ -4,7 +4,7 @@ import { FileAttachment } from "./FileAttachment";
 import { ImageGallery } from "./ImageGallery";
 import { VideoAttachment } from "./VideoAttachment";
 
-import type { Message } from "#/gen/chat/v1/message_pb";
+import type { Message } from "#/gen/chat/v1/message_pb.ts";
 
 type MessageAttachmentsProps = {
   message: Message;

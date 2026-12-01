@@ -1,7 +1,7 @@
 import { ChannelName } from "./ChannelName";
 import { ChannelNavItem } from "./ChannelNavItem";
 
-import type { Channel } from "#/gen/chat/v1/channel_service_pb";
+import type { Channel } from "#/gen/chat/v1/channel_service_pb.ts";
 
 type ChannelRowProps = {
   workspaceId: string;

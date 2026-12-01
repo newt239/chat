@@ -1,9 +1,9 @@
 import { callUnaryMethod, useMutation, useTransport } from "@connectrpc/connect-query";
 import { useMutation as useQueryMutation, useQueryClient } from "@tanstack/react-query";
 
-import { CustomEmojiService } from "#/gen/chat/v1/custom_emoji_service_pb";
-import { toastError } from "#/lib/toastError";
-import { putToStorage } from "#/lib/upload";
+import { CustomEmojiService } from "#/gen/chat/v1/custom_emoji_service_pb.ts";
+import { toastError } from "#/lib/toastError.ts";
+import { putToStorage } from "#/lib/upload.ts";
 
 import { prepareEmojiImage } from "../utils/prepareEmojiImage";
 import { customEmojiListKey } from "./useCustomEmojis";

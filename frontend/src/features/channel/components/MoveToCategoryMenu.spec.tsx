@@ -4,25 +4,25 @@ import userEvent from "@testing-library/user-event";
 import { Button } from "react-aria-components";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { Menu } from "#/components/ui/Menu/Menu";
-import { toast } from "#/components/ui/ToastRegion/toast";
+import { Menu } from "#/components/ui/Menu/Menu.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
 import {
   ChannelCategorySchema,
   ChannelCategoryService,
-} from "#/gen/chat/v1/channel_category_service_pb";
-import { ChannelSchema } from "#/gen/chat/v1/channel_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+} from "#/gen/chat/v1/channel_category_service_pb.ts";
+import { ChannelSchema } from "#/gen/chat/v1/channel_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { MoveToCategoryMenu } from "./MoveToCategoryMenu";
 
-import type { SetChannelCategoryRequest } from "#/gen/chat/v1/channel_category_service_pb";
-import type { Channel } from "#/gen/chat/v1/channel_service_pb";
+import type { SetChannelCategoryRequest } from "#/gen/chat/v1/channel_category_service_pb.ts";
+import type { Channel } from "#/gen/chat/v1/channel_service_pb.ts";
 
 const dev = create(ChannelSchema, { id: "dev", name: "dev" });
 const frontend = create(ChannelSchema, { id: "fe", name: "dev/frontend", parentId: "dev" });
 const backend = create(ChannelSchema, { id: "be", name: "dev/backend", parentId: "dev" });
 
-vi.mock("#/components/ui/ToastRegion/toast", () => ({ toast: vi.fn() }));
+vi.mock("#/components/ui/ToastRegion/toast.ts", () => ({ toast: vi.fn() }));
 
 const setup = async (channel: Channel) => {
   const assigned = vi.fn<(req: SetChannelCategoryRequest) => void>();

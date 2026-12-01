@@ -24,11 +24,11 @@ import { useNavigate } from "@tanstack/react-router";
 import { FileTrigger } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { IconToggleButton } from "#/components/ui/IconToggleButton/IconToggleButton";
-import { EmojiPickerPopover } from "#/features/reaction/components/EmojiPickerPopover";
-import { ScheduleSendMenu } from "#/features/schedule/components/ScheduleSendMenu";
-import { openDialog } from "#/lib/overlaySearch";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { IconToggleButton } from "#/components/ui/IconToggleButton/IconToggleButton.tsx";
+import { EmojiPickerPopover } from "#/features/reaction/components/EmojiPickerPopover.tsx";
+import { ScheduleSendMenu } from "#/features/schedule/components/ScheduleSendMenu.tsx";
+import { openDialog } from "#/lib/overlaySearch.ts";
 
 import type { FormatKey } from "../utils/format";
 

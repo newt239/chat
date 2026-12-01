@@ -1,7 +1,7 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, test } from "vite-plus/test";
 
-import { useHighlightedMessage } from "#/features/message/hooks/useHighlightedMessage";
+import { useHighlightedMessage } from "#/features/message/hooks/useHighlightedMessage.ts";
 
 describe("useHighlightedMessage", () => {
   test("対象が無いときはハイライトしない", () => {

@@ -1,6 +1,6 @@
 import { skipToken, useQuery } from "@connectrpc/connect-query";
 
-import { ChannelService } from "#/gen/chat/v1/channel_service_pb";
+import { ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
 
 import { useChannels } from "./useChannel";
 

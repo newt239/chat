@@ -1,12 +1,12 @@
 import { useMutation } from "@connectrpc/connect-query";
 import { useAtomValue } from "jotai";
 
-import { useInvalidateMessageLists } from "#/features/message/hooks/useInvalidateMessageLists";
-import { ReactionService } from "#/gen/chat/v1/reaction_service_pb";
-import { toastError } from "#/lib/toastError";
-import { myUserIdAtom } from "#/providers/store/auth";
+import { useInvalidateMessageLists } from "#/features/message/hooks/useInvalidateMessageLists.ts";
+import { ReactionService } from "#/gen/chat/v1/reaction_service_pb.ts";
+import { toastError } from "#/lib/toastError.ts";
+import { myUserIdAtom } from "#/providers/store/auth.ts";
 
-import type { Message } from "#/gen/chat/v1/message_pb";
+import type { Message } from "#/gen/chat/v1/message_pb.ts";
 
 // 自分が付けていなければ付け、付けていれば外す。チャンネルの表示は WebSocket の差分で更新する
 export const useToggleReaction = (message: Message) => {

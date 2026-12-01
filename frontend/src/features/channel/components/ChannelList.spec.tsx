@@ -7,12 +7,12 @@ import { describe, expect, test } from "vite-plus/test";
 import {
   ChannelCategorySchema,
   ChannelCategoryService,
-} from "#/gen/chat/v1/channel_category_service_pb";
-import { ChannelSchema, ChannelService } from "#/gen/chat/v1/channel_service_pb";
-import { DirectMessageService } from "#/gen/chat/v1/direct_message_service_pb";
-import { ChannelSortOrder, UserPreferencesSchema } from "#/gen/chat/v1/user_pb";
-import { storedPreferencesAtom } from "#/providers/store/preferences";
-import { renderWithProviders } from "#/test/renderWithProviders";
+} from "#/gen/chat/v1/channel_category_service_pb.ts";
+import { ChannelSchema, ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
+import { DirectMessageService } from "#/gen/chat/v1/direct_message_service_pb.ts";
+import { ChannelSortOrder, UserPreferencesSchema } from "#/gen/chat/v1/user_pb.ts";
+import { storedPreferencesAtom } from "#/providers/store/preferences.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { ChannelList } from "./ChannelList";
 

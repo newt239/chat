@@ -1,9 +1,9 @@
 import { create } from "@bufbuild/protobuf";
 import { describe, expect, test } from "vite-plus/test";
 
-import { ChannelCategorySchema } from "#/gen/chat/v1/channel_category_service_pb";
-import { ChannelSchema } from "#/gen/chat/v1/channel_service_pb";
-import { DirectMessageSchema } from "#/gen/chat/v1/direct_message_service_pb";
+import { ChannelCategorySchema } from "#/gen/chat/v1/channel_category_service_pb.ts";
+import { ChannelSchema } from "#/gen/chat/v1/channel_service_pb.ts";
+import { DirectMessageSchema } from "#/gen/chat/v1/direct_message_service_pb.ts";
 
 import { nextUnreadId, sidebarOrder } from "./sidebarOrder";
 

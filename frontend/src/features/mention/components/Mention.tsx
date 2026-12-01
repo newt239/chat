@@ -2,10 +2,10 @@ import { useNavigate } from "@tanstack/react-router";
 import { useAtomValue } from "jotai";
 import { Button } from "react-aria-components";
 
-import { Link } from "#/components/ui/Link/Link";
-import { cn, focusRing } from "#/components/ui/styles/styles";
-import { openPanel } from "#/lib/overlaySearch";
-import { myUserIdAtom } from "#/providers/store/auth";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { cn, focusRing } from "#/components/ui/styles/styles.ts";
+import { openPanel } from "#/lib/overlaySearch.ts";
+import { myUserIdAtom } from "#/providers/store/auth.ts";
 
 import { useMentionDirectory } from "../hooks/useMentionDirectory";
 

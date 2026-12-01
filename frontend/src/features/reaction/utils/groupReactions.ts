@@ -1,5 +1,5 @@
-import type { Reaction } from "#/gen/chat/v1/message_pb";
-import type { UserSummary } from "#/gen/chat/v1/user_pb";
+import type { Reaction } from "#/gen/chat/v1/message_pb.ts";
+import type { UserSummary } from "#/gen/chat/v1/user_pb.ts";
 
 // リアクションの一覧で、絵文字ごとではなくすべてを並べるタブ
 export const ALL_REACTIONS_TAB = "all";

@@ -1,6 +1,6 @@
 import { useAtom } from "jotai";
 
-import { excludedDescendantsAtom } from "#/features/channel/atoms";
+import { excludedDescendantsAtom } from "#/features/channel/atoms.ts";
 
 import { isDescendantPath } from "../utils/channelTree";
 import { useChannels } from "./useChannel";

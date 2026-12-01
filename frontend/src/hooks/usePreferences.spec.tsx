@@ -8,16 +8,16 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { createStore, Provider as JotaiProvider } from "jotai";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { ColorMode, UserPreferencesSchema } from "#/gen/chat/v1/user_pb";
-import { UserService } from "#/gen/chat/v1/user_service_pb";
-import { sessionAtom } from "#/providers/store/auth";
-import { storedPreferencesAtom } from "#/providers/store/preferences";
+import { ColorMode, UserPreferencesSchema } from "#/gen/chat/v1/user_pb.ts";
+import { UserService } from "#/gen/chat/v1/user_service_pb.ts";
+import { sessionAtom } from "#/providers/store/auth.ts";
+import { storedPreferencesAtom } from "#/providers/store/preferences.ts";
 
 import { usePreferences, useUpdatePreferences } from "./usePreferences";
 
 import type { ConnectRouter } from "@connectrpc/connect";
 
-vi.mock("#/components/ui/ToastRegion/toast", () => ({ toast: vi.fn() }));
+vi.mock("#/components/ui/ToastRegion/toast.ts", () => ({ toast: vi.fn() }));
 
 const setup = (hasSession: boolean, routes: (router: ConnectRouter) => void) => {
   const store = createStore();

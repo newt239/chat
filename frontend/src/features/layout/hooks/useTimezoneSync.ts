@@ -2,9 +2,9 @@ import { useEffect, useEffectEvent } from "react";
 
 import { useTranslation } from "react-i18next";
 
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { useMe } from "#/hooks/useMe";
-import { useUpdatePreferences } from "#/hooks/usePreferences";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { useMe } from "#/hooks/useMe.ts";
+import { useUpdatePreferences } from "#/hooks/usePreferences.ts";
 
 // 読み込んだときに一度だけ、端末のタイムゾーンがアカウントの設定と違えば更新する。自動更新が無効なら更新するか尋ねる
 export const useTimezoneSync = () => {

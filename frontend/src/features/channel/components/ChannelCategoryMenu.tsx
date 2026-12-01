@@ -4,18 +4,18 @@ import { IconArrowDown, IconArrowUp, IconDots, IconPencil, IconTrash } from "@ta
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog";
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { Menu } from "#/components/ui/Menu/Menu";
-import { MenuItem } from "#/components/ui/MenuItem/MenuItem";
-import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator";
-import { navIconButtonClassName } from "#/components/ui/styles/navTone";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { openDialog } from "#/lib/overlaySearch";
+import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog.tsx";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { Menu } from "#/components/ui/Menu/Menu.tsx";
+import { MenuItem } from "#/components/ui/MenuItem/MenuItem.tsx";
+import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator.tsx";
+import { navIconButtonClassName } from "#/components/ui/styles/navTone.ts";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { openDialog } from "#/lib/overlaySearch.ts";
 
 import { useChannelCategoryActions } from "../hooks/useChannelCategories";
 
-import type { ChannelCategory } from "#/gen/chat/v1/channel_category_service_pb";
+import type { ChannelCategory } from "#/gen/chat/v1/channel_category_service_pb.ts";
 
 type ChannelCategoryMenuProps = {
   workspaceId: string;

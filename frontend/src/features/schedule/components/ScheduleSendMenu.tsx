@@ -3,11 +3,11 @@ import { useState } from "react";
 import { IconCalendarEvent, IconChevronDown, IconClock } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { Menu } from "#/components/ui/Menu/Menu";
-import { MenuItem } from "#/components/ui/MenuItem/MenuItem";
-import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator";
-import { useDateFormat } from "#/hooks/useDateFormat";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { Menu } from "#/components/ui/Menu/Menu.tsx";
+import { MenuItem } from "#/components/ui/MenuItem/MenuItem.tsx";
+import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator.tsx";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
 
 import { schedulePresets } from "../utils/schedulePresets";
 import { ScheduleDialog } from "./ScheduleDialog";

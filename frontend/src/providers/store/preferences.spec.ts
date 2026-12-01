@@ -2,7 +2,7 @@ import { create } from "@bufbuild/protobuf";
 import { themePresets } from "@chat/design-tokens/theme";
 import { describe, expect, test } from "vite-plus/test";
 
-import { ColorMode, NotificationLevel, UserPreferencesSchema } from "#/gen/chat/v1/user_pb";
+import { ColorMode, NotificationLevel, UserPreferencesSchema } from "#/gen/chat/v1/user_pb.ts";
 
 import { preferencesFromProto, preferencesToProto } from "./preferences";
 

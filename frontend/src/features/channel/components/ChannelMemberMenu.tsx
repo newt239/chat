@@ -3,15 +3,15 @@ import { useState } from "react";
 import { IconCheck, IconDots, IconUserMinus } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog";
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { Menu } from "#/components/ui/Menu/Menu";
-import { MenuItem } from "#/components/ui/MenuItem/MenuItem";
-import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator";
-import { useChannelMemberActions } from "#/features/channel/hooks/useChannelMemberActions";
-import { ChannelRole } from "#/gen/chat/v1/channel_member_service_pb";
+import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog.tsx";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { Menu } from "#/components/ui/Menu/Menu.tsx";
+import { MenuItem } from "#/components/ui/MenuItem/MenuItem.tsx";
+import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator.tsx";
+import { useChannelMemberActions } from "#/features/channel/hooks/useChannelMemberActions.ts";
+import { ChannelRole } from "#/gen/chat/v1/channel_member_service_pb.ts";
 
-import type { ChannelMember } from "#/gen/chat/v1/channel_member_service_pb";
+import type { ChannelMember } from "#/gen/chat/v1/channel_member_service_pb.ts";
 
 const ROLES = [ChannelRole.MEMBER, ChannelRole.ADMIN];
 

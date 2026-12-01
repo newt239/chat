@@ -1,9 +1,9 @@
 import { IconX } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { IconButton } from "#/components/ui/IconButton/IconButton";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
 
-import type { OgpData } from "#/gen/chat/v1/message_pb";
+import type { OgpData } from "#/gen/chat/v1/message_pb.ts";
 
 type OgpCardProps = {
   url: string;

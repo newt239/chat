@@ -9,10 +9,10 @@ import {
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { SegmentedControl } from "#/components/ui/SegmentedControl/SegmentedControl";
-import { Slider } from "#/components/ui/Slider/Slider";
-import { focusRing } from "#/components/ui/styles/styles";
-import { usePreferences, useUpdatePreferences } from "#/hooks/usePreferences";
+import { SegmentedControl } from "#/components/ui/SegmentedControl/SegmentedControl.tsx";
+import { Slider } from "#/components/ui/Slider/Slider.tsx";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+import { usePreferences, useUpdatePreferences } from "#/hooks/usePreferences.ts";
 
 import { SettingRow } from "./SettingRow";
 import { ThemePreview } from "./ThemePreview";

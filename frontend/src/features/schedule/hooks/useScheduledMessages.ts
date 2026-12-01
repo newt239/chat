@@ -3,11 +3,11 @@ import { createConnectQueryKey, useMutation, useQuery } from "@connectrpc/connec
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { ScheduledMessageService } from "#/gen/chat/v1/scheduled_message_service_pb";
-import { useDateFormat } from "#/hooks/useDateFormat";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { ScheduledMessageService } from "#/gen/chat/v1/scheduled_message_service_pb.ts";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
 
-import type { MessageLocation } from "#/gen/chat/v1/message_pb";
+import type { MessageLocation } from "#/gen/chat/v1/message_pb.ts";
 
 export const useScheduledMessages = (workspaceId: string) =>
   useQuery(

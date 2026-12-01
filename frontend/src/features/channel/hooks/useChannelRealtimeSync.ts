@@ -3,13 +3,13 @@ import { useEffect } from "react";
 import { createConnectQueryKey } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { MessageService } from "#/gen/chat/v1/message_service_pb";
-import { useWsClient } from "#/providers/ws/useWsClient";
+import { MessageService } from "#/gen/chat/v1/message_service_pb.ts";
+import { useWsClient } from "#/providers/ws/useWsClient.ts";
 
 import { channelListKey } from "./useChannel";
 import { dmListKey, updateListedDM } from "./useDM";
 
-import type { Channel, ListChannelsResponse } from "#/gen/chat/v1/channel_service_pb";
+import type { Channel, ListChannelsResponse } from "#/gen/chat/v1/channel_service_pb.ts";
 
 /** WebSocket イベントでチャンネルと DM の一覧の未読を更新する。表示中は既読扱いにし、再接続したら取り直す */
 export const useChannelRealtimeSync = (workspaceId: string, currentChannelId: string | null) => {

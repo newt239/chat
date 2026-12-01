@@ -2,12 +2,12 @@ import { IconEdit, IconMessageCircle } from "@tabler/icons-react";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { PageHeader } from "#/components/block/PageHeader/PageHeader";
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { mobileNavTone } from "#/components/ui/styles/navTone";
-import { cn } from "#/components/ui/styles/styles";
-import { DMList } from "#/features/channel/components/DMList";
-import { openDialog } from "#/lib/overlaySearch";
+import { PageHeader } from "#/components/block/PageHeader/PageHeader.tsx";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { mobileNavTone } from "#/components/ui/styles/navTone.ts";
+import { cn } from "#/components/ui/styles/styles.ts";
+import { DMList } from "#/features/channel/components/DMList.tsx";
+import { openDialog } from "#/lib/overlaySearch.ts";
 
 // モバイルの「DM」タブ
 export const DMsPage = () => {

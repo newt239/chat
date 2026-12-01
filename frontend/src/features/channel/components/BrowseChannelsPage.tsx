@@ -4,18 +4,18 @@ import { keepPreviousData } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { PageHeader } from "#/components/block/PageHeader/PageHeader";
-import { Pagination } from "#/components/block/Pagination/Pagination";
-import { Badge } from "#/components/ui/Badge/Badge";
-import { Button } from "#/components/ui/Button/Button";
-import { EmptyState } from "#/components/ui/EmptyState/EmptyState";
-import { Link } from "#/components/ui/Link/Link";
-import { SegmentedControl } from "#/components/ui/SegmentedControl/SegmentedControl";
-import { Select } from "#/components/ui/Select/Select";
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { TextField } from "#/components/ui/TextField/TextField";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { ChannelService } from "#/gen/chat/v1/channel_service_pb";
+import { PageHeader } from "#/components/block/PageHeader/PageHeader.tsx";
+import { Pagination } from "#/components/block/Pagination/Pagination.tsx";
+import { Badge } from "#/components/ui/Badge/Badge.tsx";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { EmptyState } from "#/components/ui/EmptyState/EmptyState.tsx";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { SegmentedControl } from "#/components/ui/SegmentedControl/SegmentedControl.tsx";
+import { Select } from "#/components/ui/Select/Select.tsx";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
 
 import { useChannelMemberActions } from "../hooks/useChannelMemberActions";
 import {
