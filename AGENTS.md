@@ -42,7 +42,6 @@
   - 通知は`#/components/ui/ToastRegion/toast`の`toast()`を使ってください。
 - DOM に依存しない共有ロジック（トークン・テーマ生成・i18n 辞書など）は`packages/`に置きます。変更したら`pnpm --filter "./packages/*" run codecheck`を実行してください。
 - 型定義に`interface`を使用せず、必ず`type`を使用してください（ライブラリの型拡張で`interface`が必須な`src/tanstack-router.d.ts`のような`.d.ts`は例外です）。
-- 関数は関数宣言ではなくアロー関数式で定義してください（lint ルール `func-style` で強制されます）。
 - 安易に`window`オブジェクトを使用しないでください。
   - ページ遷移には TanStack Router の`Link`や`useNavigate`を使い、`to`にはルート ID（`"/app/$workspaceId/$channelId"`など）、パラメータは`params` / `search`で渡してください。URL 文字列を手で組み立てないでください。
   - リンクは`#/components/ui/Link/Link`（見た目がボタンなら`#/components/ui/LinkButton/LinkButton`）を使ってください。TanStack Router の`createLink`で React Aria の`Link`を包んだもので、`to` / `params`が型検査されます。`@tanstack/react-router`の`Link`に見た目のクラスを直接書かないでください。
@@ -68,9 +67,7 @@
 
 ## バックエンド
 
-- エントリーポイントは`backend/cmd/server/main.go`です。
 - 常にクリーンアーキテクチャを意識してください。
-- 冗長なコードは避けてください。
 - 過度に共通化しないでください。同様の処理が 2, 3 個しかないのに共通化してしまうと保守性が低下します。
 - データベースのテーブル名は単数形で命名してください。
 - API は`internal/interfaces/handler/rpc/`のサービスに実装し、ユースケースの出力から proto のメッセージへの変換は`internal/interfaces/presenter/`に置いてください。
