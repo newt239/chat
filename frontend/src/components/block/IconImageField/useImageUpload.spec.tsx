@@ -6,14 +6,14 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { ImagePurpose, ImageService } from "#/gen/chat/v1/image_service_pb";
-import { putToStorage } from "#/lib/upload";
+import { ImagePurpose, ImageService } from "#/gen/chat/v1/image_service_pb.ts";
+import { putToStorage } from "#/lib/upload.ts";
 
 import { useImageUpload } from "./useImageUpload";
 
-import type { PresignImageUploadRequest } from "#/gen/chat/v1/image_service_pb";
+import type { PresignImageUploadRequest } from "#/gen/chat/v1/image_service_pb.ts";
 
-vi.mock("#/lib/upload", () => ({ putToStorage: vi.fn(() => Promise.resolve()) }));
+vi.mock("#/lib/upload.ts", () => ({ putToStorage: vi.fn(() => Promise.resolve()) }));
 
 describe("useImageUpload", () => {
   test("発行された URL に画像を PUT して配信用の URL を返す", async () => {

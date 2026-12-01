@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { DialogTrigger } from "react-aria-components";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 
-import { Button } from "#/components/ui/Button/Button";
+import { Button } from "#/components/ui/Button/Button.tsx";
 
 import { ResponsivePopover } from "./ResponsivePopover";
 

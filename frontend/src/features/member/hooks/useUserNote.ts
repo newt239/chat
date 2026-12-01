@@ -1,8 +1,8 @@
 import { createConnectQueryKey, skipToken, useMutation, useQuery } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { UserService } from "#/gen/chat/v1/user_service_pb";
-import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
+import { UserService } from "#/gen/chat/v1/user_service_pb.ts";
+import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
 
 export const useUserNote = (targetUserId: string | null) =>
   useQuery(UserService.method.getUserNote, targetUserId === null ? skipToken : { targetUserId }, {

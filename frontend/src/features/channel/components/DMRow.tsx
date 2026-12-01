@@ -1,10 +1,10 @@
-import { ChannelNavItem } from "#/features/channel/components/ChannelNavItem";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
+import { ChannelNavItem } from "#/features/channel/components/ChannelNavItem.tsx";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
 
 import { dmName } from "../utils/dmName";
 import { DMAvatar } from "./DMAvatar";
 
-import type { DirectMessage } from "#/gen/chat/v1/direct_message_service_pb";
+import type { DirectMessage } from "#/gen/chat/v1/direct_message_service_pb.ts";
 
 type DMRowProps = {
   workspaceId: string;

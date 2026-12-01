@@ -3,18 +3,18 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { WorkspaceDialogs } from "#/features/layout/components/WorkspaceDialogs";
+import { WorkspaceDialogs } from "#/features/layout/components/WorkspaceDialogs.tsx";
 import {
   UserGroupMemberSchema,
   UserGroupSchema,
   UserGroupService,
-} from "#/gen/chat/v1/user_group_service_pb";
+} from "#/gen/chat/v1/user_group_service_pb.ts";
 import {
   WorkspaceMemberSchema,
   WorkspaceRole,
   WorkspaceService,
-} from "#/gen/chat/v1/workspace_service_pb";
-import { currentUser, renderWithProviders } from "#/test/renderWithProviders";
+} from "#/gen/chat/v1/workspace_service_pb.ts";
+import { currentUser, renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { UserGroupPanel } from "./UserGroupPanel";
 
@@ -23,7 +23,7 @@ import type {
   DeleteUserGroupRequest,
   RemoveUserGroupMemberRequest,
   UpdateUserGroupRequest,
-} from "#/gen/chat/v1/user_group_service_pb";
+} from "#/gen/chat/v1/user_group_service_pb.ts";
 
 const setup = async (role = WorkspaceRole.ADMIN) => {
   const updateGroup = vi.fn<(req: UpdateUserGroupRequest) => void>();

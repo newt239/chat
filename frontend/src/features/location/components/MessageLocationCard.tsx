@@ -2,11 +2,11 @@ import { IconExternalLink, IconMapPin } from "@tabler/icons-react";
 import { Link } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { focusRing } from "#/components/ui/styles/styles";
+import { focusRing } from "#/components/ui/styles/styles.ts";
 
 import { externalMapUrl, formatCoordinates } from "../utils/location";
 
-import type { MessageLocation } from "#/gen/chat/v1/message_pb";
+import type { MessageLocation } from "#/gen/chat/v1/message_pb.ts";
 
 type MessageLocationCardProps = {
   location: MessageLocation;

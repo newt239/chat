@@ -1,4 +1,4 @@
-import { cn, focusRing, withBaseClassName } from "#/components/ui/styles/styles";
+import { cn, focusRing, withBaseClassName } from "#/components/ui/styles/styles.ts";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "md" | "sm";

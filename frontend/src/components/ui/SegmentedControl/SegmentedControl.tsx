@@ -1,9 +1,9 @@
 import { ToggleButton, ToggleButtonGroup } from "react-aria-components";
 
-import { findOption } from "#/components/ui/option/option";
-import { focusRing } from "#/components/ui/styles/styles";
+import { findOption } from "#/components/ui/option/option.ts";
+import { focusRing } from "#/components/ui/styles/styles.ts";
 
-import type { Option } from "#/components/ui/option/option";
+import type { Option } from "#/components/ui/option/option.ts";
 
 type SegmentedControlProps<T extends string> = {
   label: string;

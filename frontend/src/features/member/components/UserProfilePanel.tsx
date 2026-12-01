@@ -5,16 +5,16 @@ import { useAtomValue } from "jotai";
 import { Link } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { Button } from "#/components/ui/Button/Button";
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { focusRing } from "#/components/ui/styles/styles";
-import { useCreateDM } from "#/features/channel/hooks/useDM";
-import { useMembers } from "#/features/member/hooks/useMembers";
-import { workspaceRoleKey } from "#/features/member/utils/workspaceRoleKeys";
-import { usePreferences } from "#/hooks/usePreferences";
-import { toastError } from "#/lib/toastError";
-import { myUserIdAtom } from "#/providers/store/auth";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+import { useCreateDM } from "#/features/channel/hooks/useDM.ts";
+import { useMembers } from "#/features/member/hooks/useMembers.ts";
+import { workspaceRoleKey } from "#/features/member/utils/workspaceRoleKeys.ts";
+import { usePreferences } from "#/hooks/usePreferences.ts";
+import { toastError } from "#/lib/toastError.ts";
+import { myUserIdAtom } from "#/providers/store/auth.ts";
 
 import { useUserNote } from "../hooks/useUserNote";
 import { displayUrl, linkIconOf } from "../utils/linkIcon";

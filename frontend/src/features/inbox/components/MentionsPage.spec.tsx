@@ -4,21 +4,21 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { ChannelSchema, ChannelService } from "#/gen/chat/v1/channel_service_pb";
-import { DirectMessageService } from "#/gen/chat/v1/direct_message_service_pb";
-import { MentionCursorSchema, MentionService } from "#/gen/chat/v1/mention_service_pb";
-import { MessageSchema, ReactionSchema } from "#/gen/chat/v1/message_pb";
-import { MessageService } from "#/gen/chat/v1/message_service_pb";
-import { ReactionService } from "#/gen/chat/v1/reaction_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { ChannelSchema, ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
+import { DirectMessageService } from "#/gen/chat/v1/direct_message_service_pb.ts";
+import { MentionCursorSchema, MentionService } from "#/gen/chat/v1/mention_service_pb.ts";
+import { MessageSchema, ReactionSchema } from "#/gen/chat/v1/message_pb.ts";
+import { MessageService } from "#/gen/chat/v1/message_service_pb.ts";
+import { ReactionService } from "#/gen/chat/v1/reaction_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { MentionsPage } from "./MentionsPage";
 
-import type { ListMentionsRequest } from "#/gen/chat/v1/mention_service_pb";
-import type { CreateMessageRequest } from "#/gen/chat/v1/message_service_pb";
+import type { ListMentionsRequest } from "#/gen/chat/v1/mention_service_pb.ts";
+import type { CreateMessageRequest } from "#/gen/chat/v1/message_service_pb.ts";
 
-vi.mock("#/components/ui/ToastRegion/toast", () => ({ toast: vi.fn() }));
+vi.mock("#/components/ui/ToastRegion/toast.ts", () => ({ toast: vi.fn() }));
 
 // 末尾が見えたときの読み込みをテストから起こせるようにする
 const observers: ((entries: { isIntersecting: boolean }[]) => void)[] = [];

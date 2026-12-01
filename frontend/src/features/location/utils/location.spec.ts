@@ -1,8 +1,8 @@
 import { create } from "@bufbuild/protobuf";
 import { describe, expect, test } from "vite-plus/test";
 
-import { MessageLocationSchema } from "#/gen/chat/v1/message_pb";
-import { i18n } from "#/lib/i18n";
+import { MessageLocationSchema } from "#/gen/chat/v1/message_pb.ts";
+import { i18n } from "#/lib/i18n.ts";
 
 import { externalMapUrl, formatCoordinates } from "./location";
 

@@ -1,10 +1,10 @@
 import { create, fromJsonString, toJsonString } from "@bufbuild/protobuf";
 
-import { ClientEventSchema, ServerEventSchema } from "#/gen/chat/v1/event_pb";
-import { navigateTo } from "#/lib/navigation";
-import { refreshOrSignOut } from "#/lib/session";
+import { ClientEventSchema, ServerEventSchema } from "#/gen/chat/v1/event_pb.ts";
+import { navigateTo } from "#/lib/navigation.ts";
+import { refreshOrSignOut } from "#/lib/session.ts";
 
-import type { ServerEvent } from "#/gen/chat/v1/event_pb";
+import type { ServerEvent } from "#/gen/chat/v1/event_pb.ts";
 
 import type { MessageInitShape } from "@bufbuild/protobuf";
 

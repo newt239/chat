@@ -2,10 +2,10 @@ import type { ComponentProps } from "react";
 
 import { Heading } from "react-aria-components";
 
-import { DialogFrame } from "#/components/ui/Dialog/DialogFrame";
-import { Popover } from "#/components/ui/Popover/Popover";
-import { cn } from "#/components/ui/styles/styles";
-import { useIsMobile } from "#/hooks/useMediaQuery";
+import { DialogFrame } from "#/components/ui/Dialog/DialogFrame.tsx";
+import { Popover } from "#/components/ui/Popover/Popover.tsx";
+import { cn } from "#/components/ui/styles/styles.ts";
+import { useIsMobile } from "#/hooks/useMediaQuery.ts";
 
 type ResponsivePopoverProps = ComponentProps<typeof Popover> & {
   isOpen: boolean;

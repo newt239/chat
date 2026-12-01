@@ -5,20 +5,20 @@ import { useMutation } from "@connectrpc/connect-query";
 import { Form, TextArea, TextField } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { AttachmentListItem } from "#/features/attachment/components/AttachmentListItem";
-import { useFileUpload } from "#/features/attachment/hooks/useFileUpload";
-import { useDraftAutosave } from "#/features/draft/hooks/useDraftAutosave";
-import { LinkPreviewCard } from "#/features/link/components/LinkPreviewCard";
-import { LocationShareDialog } from "#/features/location/components/LocationShareDialog";
-import { PendingLocation } from "#/features/location/components/PendingLocation";
-import { useMentionCodec } from "#/features/mention/hooks/useMentionCodec";
-import { PollComposerDialog } from "#/features/poll/components/PollComposerDialog";
-import { VoiceRecorder } from "#/features/recorder/components/VoiceRecorder";
-import { useScheduleMessage } from "#/features/schedule/hooks/useScheduledMessages";
-import { CommandService } from "#/gen/chat/v1/command_service_pb";
-import { MessageService } from "#/gen/chat/v1/message_service_pb";
-import { useIsMobile } from "#/hooks/useMediaQuery";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { AttachmentListItem } from "#/features/attachment/components/AttachmentListItem.tsx";
+import { useFileUpload } from "#/features/attachment/hooks/useFileUpload.ts";
+import { useDraftAutosave } from "#/features/draft/hooks/useDraftAutosave.ts";
+import { LinkPreviewCard } from "#/features/link/components/LinkPreviewCard.tsx";
+import { LocationShareDialog } from "#/features/location/components/LocationShareDialog.tsx";
+import { PendingLocation } from "#/features/location/components/PendingLocation.tsx";
+import { useMentionCodec } from "#/features/mention/hooks/useMentionCodec.ts";
+import { PollComposerDialog } from "#/features/poll/components/PollComposerDialog.tsx";
+import { VoiceRecorder } from "#/features/recorder/components/VoiceRecorder.tsx";
+import { useScheduleMessage } from "#/features/schedule/hooks/useScheduledMessages.ts";
+import { CommandService } from "#/gen/chat/v1/command_service_pb.ts";
+import { MessageService } from "#/gen/chat/v1/message_service_pb.ts";
+import { useIsMobile } from "#/hooks/useMediaQuery.ts";
 
 import { useComposerTextarea } from "../hooks/useComposerTextarea";
 import { useTypingNotifier } from "../hooks/useTypingNotifier";
@@ -28,7 +28,7 @@ import { MessageInputToolbar } from "./MessageInputToolbar";
 import { MessagePreview } from "./MessagePreview";
 import { SuggestionList } from "./SuggestionList";
 
-import type { Message, MessageLocation, PollInput } from "#/gen/chat/v1/message_pb";
+import type { Message, MessageLocation, PollInput } from "#/gen/chat/v1/message_pb.ts";
 
 type BaseMessageInputProps = {
   placeholder: string;

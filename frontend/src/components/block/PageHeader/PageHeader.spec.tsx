@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vite-plus/test";
 
-import { MobileStackContext } from "#/components/block/BackButton/mobileStack";
+import { MobileStackContext } from "#/components/block/BackButton/mobileStack.ts";
 
 import { PageHeader } from "./PageHeader";
 

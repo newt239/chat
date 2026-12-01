@@ -3,16 +3,16 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { WorkspaceDialogs } from "#/features/layout/components/WorkspaceDialogs";
-import { ChannelLinkSchema, ChannelLinkService } from "#/gen/chat/v1/channel_link_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { WorkspaceDialogs } from "#/features/layout/components/WorkspaceDialogs.tsx";
+import { ChannelLinkSchema, ChannelLinkService } from "#/gen/chat/v1/channel_link_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { ChannelLinksSection } from "./ChannelLinksSection";
 
 import type {
   CreateChannelLinkRequest,
   ReorderChannelLinksRequest,
-} from "#/gen/chat/v1/channel_link_service_pb";
+} from "#/gen/chat/v1/channel_link_service_pb.ts";
 
 const links = [
   create(ChannelLinkSchema, { id: "l1", title: "設計書", url: "https://example.com/spec" }),

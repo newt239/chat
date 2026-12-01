@@ -3,10 +3,10 @@ import { useNavigate } from "@tanstack/react-router";
 import { Link } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { LinkButton } from "#/components/ui/LinkButton/LinkButton";
-import { focusRing } from "#/components/ui/styles/styles";
-import { openDialog } from "#/lib/overlaySearch";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { LinkButton } from "#/components/ui/LinkButton/LinkButton.tsx";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+import { openDialog } from "#/lib/overlaySearch.ts";
 
 import { useChannelLinkActions, useChannelLinks } from "../hooks/useChannelLinks";
 

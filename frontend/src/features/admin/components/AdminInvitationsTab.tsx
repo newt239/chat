@@ -3,21 +3,21 @@ import { useState } from "react";
 import { useQuery } from "@connectrpc/connect-query";
 import { useTranslation } from "react-i18next";
 
-import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog";
-import { Button } from "#/components/ui/Button/Button";
-import { cn } from "#/components/ui/styles/styles";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { AdminSignupSettings } from "#/features/admin/components/AdminSignupSettings";
-import { tableClassNames } from "#/features/admin/utils/tableClassNames";
-import { workspaceRoleKey } from "#/features/member/utils/workspaceRoleKeys";
-import { InvitationService } from "#/gen/chat/v1/invitation_service_pb";
-import { useDateFormat } from "#/hooks/useDateFormat";
-import { toDate } from "#/lib/timestamp";
+import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog.tsx";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { cn } from "#/components/ui/styles/styles.ts";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { AdminSignupSettings } from "#/features/admin/components/AdminSignupSettings.tsx";
+import { tableClassNames } from "#/features/admin/utils/tableClassNames.ts";
+import { workspaceRoleKey } from "#/features/member/utils/workspaceRoleKeys.ts";
+import { InvitationService } from "#/gen/chat/v1/invitation_service_pb.ts";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
+import { toDate } from "#/lib/timestamp.ts";
 
 import { useAdminActions } from "../hooks/useAdminActions";
 import { InviteMemberForm } from "./InviteMemberForm";
 
-import type { Invitation } from "#/gen/chat/v1/invitation_service_pb";
+import type { Invitation } from "#/gen/chat/v1/invitation_service_pb.ts";
 
 const columns = ["email", "role", "invitedBy", "expiresAt"] as const;
 

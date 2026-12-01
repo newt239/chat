@@ -3,13 +3,13 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { AppSchema, AppService } from "#/gen/chat/v1/app_service_pb";
-import { UserSummarySchema } from "#/gen/chat/v1/user_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { AppSchema, AppService } from "#/gen/chat/v1/app_service_pb.ts";
+import { UserSummarySchema } from "#/gen/chat/v1/user_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { ChannelAppsSection } from "./ChannelAppsSection";
 
-import type { AddAppToChannelRequest } from "#/gen/chat/v1/app_service_pb";
+import type { AddAppToChannelRequest } from "#/gen/chat/v1/app_service_pb.ts";
 
 const deploy = create(AppSchema, {
   canManage: true,

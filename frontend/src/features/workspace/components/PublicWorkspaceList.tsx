@@ -1,10 +1,10 @@
 import { useQuery } from "@connectrpc/connect-query";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { useWorkspaceMutation } from "#/features/workspace/hooks/useWorkspace";
-import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
-import { toastError } from "#/lib/toastError";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { useWorkspaceMutation } from "#/features/workspace/hooks/useWorkspace.ts";
+import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { toastError } from "#/lib/toastError.ts";
 
 import { WorkspaceLogo } from "./WorkspaceLogo";
 

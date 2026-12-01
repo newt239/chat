@@ -2,10 +2,10 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { ChannelService } from "#/gen/chat/v1/channel_service_pb";
-import { UserGroupService } from "#/gen/chat/v1/user_group_service_pb";
-import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
+import { UserGroupService } from "#/gen/chat/v1/user_group_service_pb.ts";
+import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { MessageEditor } from "./MessageEditor";
 

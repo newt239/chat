@@ -2,8 +2,8 @@ import { IconHash } from "@tabler/icons-react";
 import { Navigate, useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { EmptyState } from "#/components/ui/EmptyState/EmptyState";
-import { useChannels } from "#/features/channel/hooks/useChannel";
+import { EmptyState } from "#/components/ui/EmptyState/EmptyState.tsx";
+import { useChannels } from "#/features/channel/hooks/useChannel.ts";
 
 // 参加しているチャンネルがあれば先頭を開く
 export const WorkspaceIndexPage = () => {

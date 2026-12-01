@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { IconChevronRight } from "@tabler/icons-react";
 import { MenuItem as AriaMenuItem, Keyboard } from "react-aria-components";
 
-import { cn, overlayStyles } from "#/components/ui/styles/styles";
+import { cn, overlayStyles } from "#/components/ui/styles/styles.ts";
 
 import type { MenuItemProps as AriaMenuItemProps } from "react-aria-components";
 

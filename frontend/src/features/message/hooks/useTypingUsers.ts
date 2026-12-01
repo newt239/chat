@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { useWsClient } from "#/providers/ws/useWsClient";
+import { useWsClient } from "#/providers/ws/useWsClient.ts";
 
 // 送信側は入力中に 2 秒おきに通知し、5 秒止まると終了を送る。終了が届かなくても消えるよう少し長く待つ
 const TYPING_TIMEOUT_MS = 6_000;

@@ -5,17 +5,17 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { IconImageField } from "#/components/block/IconImageField/IconImageField";
-import { Button } from "#/components/ui/Button/Button";
-import { TextArea } from "#/components/ui/TextArea/TextArea";
-import { TextField } from "#/components/ui/TextField/TextField";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { ImagePurpose } from "#/gen/chat/v1/image_service_pb";
-import { UserService } from "#/gen/chat/v1/user_service_pb";
+import { IconImageField } from "#/components/block/IconImageField/IconImageField.tsx";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { TextArea } from "#/components/ui/TextArea/TextArea.tsx";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { ImagePurpose } from "#/gen/chat/v1/image_service_pb.ts";
+import { UserService } from "#/gen/chat/v1/user_service_pb.ts";
 
 import { ProfileLinksField } from "./ProfileLinksField";
 
-import type { User } from "#/gen/chat/v1/user_pb";
+import type { User } from "#/gen/chat/v1/user_pb.ts";
 
 type ProfileFormProps = {
   me: User;

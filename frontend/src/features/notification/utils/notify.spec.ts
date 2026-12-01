@@ -1,6 +1,6 @@
 import { afterEach, expect, test, vi } from "vite-plus/test";
 
-import { showNotification } from "#/features/notification/utils/notify";
+import { showNotification } from "#/features/notification/utils/notify.ts";
 
 afterEach(() => {
   vi.unstubAllGlobals();

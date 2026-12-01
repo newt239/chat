@@ -1,11 +1,11 @@
 import { useTranslation } from "react-i18next";
 
-import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog";
-import { toast } from "#/components/ui/ToastRegion/toast";
+import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
 
 import { useChannelLinkActions } from "../hooks/useChannelLinks";
 
-import type { ChannelLink } from "#/gen/chat/v1/channel_link_service_pb";
+import type { ChannelLink } from "#/gen/chat/v1/channel_link_service_pb.ts";
 
 type ChannelLinkDeleteDialogProps = {
   channelId: string;

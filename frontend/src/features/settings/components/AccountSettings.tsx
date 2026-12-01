@@ -4,18 +4,18 @@ import { useMutation } from "@connectrpc/connect-query";
 import { Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog";
-import { Button } from "#/components/ui/Button/Button";
-import { LinkButton } from "#/components/ui/LinkButton/LinkButton";
-import { TextField } from "#/components/ui/TextField/TextField";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { LogoutConfirmDialog } from "#/features/auth/components/LogoutConfirmDialog";
-import { useDisablePushBeforeSignOut } from "#/features/auth/hooks/useLogout";
-import { UserService } from "#/gen/chat/v1/user_service_pb";
-import { useMe } from "#/hooks/useMe";
-import { openPanel } from "#/lib/overlaySearch";
-import { signOut } from "#/lib/session";
-import { toastError } from "#/lib/toastError";
+import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog.tsx";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { LinkButton } from "#/components/ui/LinkButton/LinkButton.tsx";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { LogoutConfirmDialog } from "#/features/auth/components/LogoutConfirmDialog.tsx";
+import { useDisablePushBeforeSignOut } from "#/features/auth/hooks/useLogout.ts";
+import { UserService } from "#/gen/chat/v1/user_service_pb.ts";
+import { useMe } from "#/hooks/useMe.ts";
+import { openPanel } from "#/lib/overlaySearch.ts";
+import { signOut } from "#/lib/session.ts";
+import { toastError } from "#/lib/toastError.ts";
 
 import { SettingRow } from "./SettingRow";
 

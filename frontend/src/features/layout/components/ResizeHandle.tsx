@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-import { cn } from "#/components/ui/styles/styles";
+import { cn } from "#/components/ui/styles/styles.ts";
 
 type ResizeHandleProps = {
   label: string;

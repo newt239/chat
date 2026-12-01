@@ -1,6 +1,6 @@
 import { buildTokens } from "@chat/design-tokens/theme";
 
-import { useColorMode } from "#/providers/theme/colorMode";
+import { useColorMode } from "#/providers/theme/colorMode.ts";
 
 import type { ThemeInput } from "@chat/design-tokens/theme";
 

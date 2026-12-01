@@ -8,24 +8,24 @@ import { useAtomValue } from "jotai";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog";
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { Badge } from "#/components/ui/Badge/Badge";
-import { cn, focusRing } from "#/components/ui/styles/styles";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { MessageAttachments } from "#/features/attachment/components/MessageAttachments";
-import { MessageLocationCard } from "#/features/location/components/MessageLocationCard";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
-import { MessagePollCard } from "#/features/poll/components/MessagePollCard";
-import { ReactionList } from "#/features/reaction/components/ReactionList";
-import { ReactionsDialog } from "#/features/reaction/components/ReactionsDialog";
-import { useToggleReaction } from "#/features/reaction/hooks/useReactions";
-import { ALL_REACTIONS_TAB } from "#/features/reaction/utils/groupReactions";
-import { MessageService } from "#/gen/chat/v1/message_service_pb";
-import { useIsMobile } from "#/hooks/useMediaQuery";
-import { closeDialog, openDialog, openPanel, workspaceRoute } from "#/lib/overlaySearch";
-import { toDate } from "#/lib/timestamp";
-import { myUserIdAtom } from "#/providers/store/auth";
+import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog.tsx";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { Badge } from "#/components/ui/Badge/Badge.tsx";
+import { cn, focusRing } from "#/components/ui/styles/styles.ts";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { MessageAttachments } from "#/features/attachment/components/MessageAttachments.tsx";
+import { MessageLocationCard } from "#/features/location/components/MessageLocationCard.tsx";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
+import { MessagePollCard } from "#/features/poll/components/MessagePollCard.tsx";
+import { ReactionList } from "#/features/reaction/components/ReactionList.tsx";
+import { ReactionsDialog } from "#/features/reaction/components/ReactionsDialog.tsx";
+import { useToggleReaction } from "#/features/reaction/hooks/useReactions.ts";
+import { ALL_REACTIONS_TAB } from "#/features/reaction/utils/groupReactions.ts";
+import { MessageService } from "#/gen/chat/v1/message_service_pb.ts";
+import { useIsMobile } from "#/hooks/useMediaQuery.ts";
+import { closeDialog, openDialog, openPanel, workspaceRoute } from "#/lib/overlaySearch.ts";
+import { toDate } from "#/lib/timestamp.ts";
+import { myUserIdAtom } from "#/providers/store/auth.ts";
 
 import { useInvalidateMessageLists } from "../hooks/useInvalidateMessageLists";
 import { useLongPress } from "../hooks/useLongPress";
@@ -38,7 +38,7 @@ import { MessageTime } from "./MessageTime";
 import { MessageToolbar } from "./MessageToolbar";
 import { ThreadMetadataPreview } from "./ThreadMetadataPreview";
 
-import type { Message } from "#/gen/chat/v1/message_pb";
+import type { Message } from "#/gen/chat/v1/message_pb.ts";
 
 type MessageItemProps = {
   message: Message;

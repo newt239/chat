@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { SwitchButton, SwitchField } from "react-aria-components";
 
-import { withBaseClassName } from "#/components/ui/styles/styles";
+import { withBaseClassName } from "#/components/ui/styles/styles.ts";
 
 import type { SwitchFieldProps } from "react-aria-components";
 

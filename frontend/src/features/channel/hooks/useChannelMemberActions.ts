@@ -1,10 +1,10 @@
 import { createConnectQueryKey, useMutation } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { channelListKey } from "#/features/channel/hooks/useChannel";
-import { ChannelMemberService } from "#/gen/chat/v1/channel_member_service_pb";
-import { ChannelService } from "#/gen/chat/v1/channel_service_pb";
-import { toastError } from "#/lib/toastError";
+import { channelListKey } from "#/features/channel/hooks/useChannel.ts";
+import { ChannelMemberService } from "#/gen/chat/v1/channel_member_service_pb.ts";
+import { ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
+import { toastError } from "#/lib/toastError.ts";
 
 /** チャンネルメンバーの招待・追放・退出・ロール変更をまとめて提供する */
 export const useChannelMemberActions = (workspaceId: string) => {

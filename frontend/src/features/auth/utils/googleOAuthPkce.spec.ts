@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from "vite-plus/test";
 
-import { startGoogleOAuth, takeGoogleOAuthResult } from "#/features/auth/utils/googleOAuthPkce";
+import { startGoogleOAuth, takeGoogleOAuthResult } from "#/features/auth/utils/googleOAuthPkce.ts";
 
 const CALLBACK = "dev.newt239.chat://auth/callback";
 

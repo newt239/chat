@@ -5,8 +5,8 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vite-plus/test";
 
-import { WorkspaceMemberSchema, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { WorkspaceMemberSchema, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { renderMarkdown } from "../../utils/markdown/renderer";
 import { MarkdownSpan } from "./MarkdownSpan";

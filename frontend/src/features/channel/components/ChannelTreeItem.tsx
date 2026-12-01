@@ -4,9 +4,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { cn, focusRing } from "#/components/ui/styles/styles";
-import { collapsedChannelsAtom } from "#/features/channel/atoms";
-import { transitions } from "#/lib/motion";
+import { cn, focusRing } from "#/components/ui/styles/styles.ts";
+import { collapsedChannelsAtom } from "#/features/channel/atoms.ts";
+import { transitions } from "#/lib/motion.ts";
 
 import { lastSegment } from "../utils/channelPath";
 import { sumUnread } from "../utils/channelTree";

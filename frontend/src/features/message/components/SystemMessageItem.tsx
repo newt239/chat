@@ -4,15 +4,15 @@ import { IconInfoCircle } from "@tabler/icons-react";
 import { useParams } from "@tanstack/react-router";
 import { Trans, useTranslation } from "react-i18next";
 
-import { Link } from "#/components/ui/Link/Link";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
-import { SystemMessageKind } from "#/gen/chat/v1/message_pb";
-import { messageLocation } from "#/lib/messageLocation";
-import { toDate } from "#/lib/timestamp";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
+import { SystemMessageKind } from "#/gen/chat/v1/message_pb.ts";
+import { messageLocation } from "#/lib/messageLocation.ts";
+import { toDate } from "#/lib/timestamp.ts";
 
 import { MessageTime } from "./MessageTime";
 
-import type { SystemMessage } from "#/gen/chat/v1/message_pb";
+import type { SystemMessage } from "#/gen/chat/v1/message_pb.ts";
 
 import type { JsonValue } from "@bufbuild/protobuf";
 

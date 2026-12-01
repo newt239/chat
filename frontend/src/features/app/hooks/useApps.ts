@@ -1,8 +1,8 @@
 import { createConnectQueryKey, skipToken, useMutation, useQuery } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { AppService } from "#/gen/chat/v1/app_service_pb";
-import { toastError } from "#/lib/toastError";
+import { AppService } from "#/gen/chat/v1/app_service_pb.ts";
+import { toastError } from "#/lib/toastError.ts";
 
 export const useApps = (workspaceId: string | null) =>
   useQuery(AppService.method.listApps, workspaceId === null ? skipToken : { workspaceId });

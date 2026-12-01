@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 import { Button as AriaButton } from "react-aria-components";
 
-import { withBaseClassName } from "#/components/ui/styles/styles";
-import { Tooltip } from "#/components/ui/Tooltip/Tooltip";
+import { withBaseClassName } from "#/components/ui/styles/styles.ts";
+import { Tooltip } from "#/components/ui/Tooltip/Tooltip.tsx";
 
 import { iconButtonClassName } from "./iconButtonClassName";
 

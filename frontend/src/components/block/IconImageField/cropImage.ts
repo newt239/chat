@@ -1,4 +1,4 @@
-import { canvasToBlob } from "#/lib/canvasToBlob";
+import { canvasToBlob } from "#/lib/canvasToBlob.ts";
 
 import type { Area } from "react-easy-crop";
 

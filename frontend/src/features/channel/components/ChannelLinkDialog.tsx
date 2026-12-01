@@ -2,15 +2,15 @@ import { useState } from "react";
 
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { Dialog } from "#/components/ui/Dialog/Dialog";
-import { TextField } from "#/components/ui/TextField/TextField";
-import { toast } from "#/components/ui/ToastRegion/toast";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
 
 import { useChannelLinkActions } from "../hooks/useChannelLinks";
 import { ChannelLinkDeleteDialog } from "./ChannelLinkDeleteDialog";
 
-import type { ChannelLink } from "#/gen/chat/v1/channel_link_service_pb";
+import type { ChannelLink } from "#/gen/chat/v1/channel_link_service_pb.ts";
 
 type ChannelLinkDialogProps = {
   channelId: string;

@@ -2,7 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vite-plus/test";
 
-import { listenInstallPrompt } from "#/features/layout/utils/installPrompt";
+import { listenInstallPrompt } from "#/features/layout/utils/installPrompt.ts";
 
 import { InstallAppRow } from "./InstallAppRow";
 

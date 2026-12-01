@@ -1,5 +1,5 @@
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { i18n } from "#/lib/i18n";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { i18n } from "#/lib/i18n.ts";
 
 import type { ConnectError } from "@connectrpc/connect";
 

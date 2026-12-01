@@ -4,20 +4,20 @@ import { useNavigate, useParams } from "@tanstack/react-router";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import { LinkButton } from "#/components/ui/LinkButton/LinkButton";
-import { Tooltip } from "#/components/ui/Tooltip/Tooltip";
-import { ChannelInfoPanel } from "#/features/channel/components/ChannelInfoPanel";
-import { ChannelMemberPanel } from "#/features/channel/components/ChannelMemberPanel";
-import { UserProfilePanel } from "#/features/member/components/UserProfilePanel";
-import { PinnedPanel } from "#/features/pin/components/PinnedPanel";
-import { ProfileEditor } from "#/features/settings/components/ProfileEditor";
-import { ThreadFollowButton } from "#/features/thread/components/ThreadFollowButton";
-import { ThreadPanel } from "#/features/thread/components/ThreadPanel";
-import { UserGroupPanel } from "#/features/userGroup/components/UserGroupPanel";
-import { ThreadService } from "#/gen/chat/v1/thread_service_pb";
-import { closePanel, workspaceRoute } from "#/lib/overlaySearch";
-import { isTauri } from "#/lib/platform/platform";
-import { myUserIdAtom } from "#/providers/store/auth";
+import { LinkButton } from "#/components/ui/LinkButton/LinkButton.tsx";
+import { Tooltip } from "#/components/ui/Tooltip/Tooltip.tsx";
+import { ChannelInfoPanel } from "#/features/channel/components/ChannelInfoPanel.tsx";
+import { ChannelMemberPanel } from "#/features/channel/components/ChannelMemberPanel.tsx";
+import { UserProfilePanel } from "#/features/member/components/UserProfilePanel.tsx";
+import { PinnedPanel } from "#/features/pin/components/PinnedPanel.tsx";
+import { ProfileEditor } from "#/features/settings/components/ProfileEditor.tsx";
+import { ThreadFollowButton } from "#/features/thread/components/ThreadFollowButton.tsx";
+import { ThreadPanel } from "#/features/thread/components/ThreadPanel.tsx";
+import { UserGroupPanel } from "#/features/userGroup/components/UserGroupPanel.tsx";
+import { ThreadService } from "#/gen/chat/v1/thread_service_pb.ts";
+import { closePanel, workspaceRoute } from "#/lib/overlaySearch.ts";
+import { isTauri } from "#/lib/platform/platform.ts";
+import { myUserIdAtom } from "#/providers/store/auth.ts";
 
 /** 右パネル（モバイルでは全画面のページ）に出す内容と閉じる操作。 ?profile= などの search がスレッドのパスより優先する */
 export const useRightPanel = (workspaceId: string) => {

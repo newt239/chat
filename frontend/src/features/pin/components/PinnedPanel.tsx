@@ -1,10 +1,10 @@
 import { IconPin } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { EmptyState } from "#/components/ui/EmptyState/EmptyState";
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { MessageLinkCard } from "#/features/message/components/MessageLinkCard";
-import { usePinnedMessages } from "#/features/pin/hooks/usePinnedMessages";
+import { EmptyState } from "#/components/ui/EmptyState/EmptyState.tsx";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { MessageLinkCard } from "#/features/message/components/MessageLinkCard.tsx";
+import { usePinnedMessages } from "#/features/pin/hooks/usePinnedMessages.ts";
 
 type PinnedPanelProps = {
   workspaceId: string;

@@ -1,18 +1,18 @@
 import { useMutation } from "@connectrpc/connect-query";
 import { useTranslation } from "react-i18next";
 
-import { Badge } from "#/components/ui/Badge/Badge";
-import { Link } from "#/components/ui/Link/Link";
-import { BaseMessageInput } from "#/features/message/components/BaseMessageInput";
-import { MessageItem } from "#/features/message/components/MessageItem";
-import { MessageListCard } from "#/features/message/components/MessageListCard";
-import { useUpdateListedThread } from "#/features/thread/hooks/useParticipatingThreads";
-import { ThreadService } from "#/gen/chat/v1/thread_service_pb";
+import { Badge } from "#/components/ui/Badge/Badge.tsx";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { BaseMessageInput } from "#/features/message/components/BaseMessageInput.tsx";
+import { MessageItem } from "#/features/message/components/MessageItem.tsx";
+import { MessageListCard } from "#/features/message/components/MessageListCard.tsx";
+import { useUpdateListedThread } from "#/features/thread/hooks/useParticipatingThreads.ts";
+import { ThreadService } from "#/gen/chat/v1/thread_service_pb.ts";
 
 import { ThreadFollowButton } from "./ThreadFollowButton";
 
-import type { Message } from "#/gen/chat/v1/message_pb";
-import type { ParticipatingThread } from "#/gen/chat/v1/thread_service_pb";
+import type { Message } from "#/gen/chat/v1/message_pb.ts";
+import type { ParticipatingThread } from "#/gen/chat/v1/thread_service_pb.ts";
 
 type ThreadCardProps = {
   workspaceId: string;

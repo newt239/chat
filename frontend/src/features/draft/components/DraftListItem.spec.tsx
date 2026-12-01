@@ -3,8 +3,8 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { DraftSchema } from "#/gen/chat/v1/draft_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { DraftSchema } from "#/gen/chat/v1/draft_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { DraftListItem } from "./DraftListItem";
 

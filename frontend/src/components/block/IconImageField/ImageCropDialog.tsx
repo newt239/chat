@@ -3,9 +3,9 @@ import { useState } from "react";
 import Cropper from "react-easy-crop";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { Dialog } from "#/components/ui/Dialog/Dialog";
-import { Slider } from "#/components/ui/Slider/Slider";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
+import { Slider } from "#/components/ui/Slider/Slider.tsx";
 
 import { cropImage } from "./cropImage";
 

@@ -1,5 +1,5 @@
-import { AuditAction } from "#/gen/chat/v1/admin_service_pb";
-import { Permission } from "#/gen/chat/v1/permission_service_pb";
+import { AuditAction } from "#/gen/chat/v1/admin_service_pb.ts";
+import { Permission } from "#/gen/chat/v1/permission_service_pb.ts";
 
 // 監査ログの操作と辞書 admin.audit.actions.* のキー。絞り込みの選択肢と URL で受け付ける値もここから作る
 export const auditActions = [

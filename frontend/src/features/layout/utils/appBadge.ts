@@ -1,4 +1,4 @@
-import { isTauri } from "#/lib/platform/platform";
+import { isTauri } from "#/lib/platform/platform.ts";
 
 // Badging API がなければ何もしない
 export const setAppBadge = async (count: number) => {

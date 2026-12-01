@@ -16,16 +16,16 @@ import {
 import { useRouter } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { useToggleBookmark } from "#/features/bookmark/hooks/useBookmarks";
-import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory";
-import { useTogglePin } from "#/features/pin/hooks/useTogglePin";
-import { useToggleThreadFollow } from "#/features/thread/hooks/useToggleThreadFollow";
-import { copyWithToast } from "#/lib/clipboard";
-import { messageLocation } from "#/lib/messageLocation";
-import { workspaceRoute } from "#/lib/overlaySearch";
-import { toShareUrl } from "#/lib/shareUrl";
+import { useToggleBookmark } from "#/features/bookmark/hooks/useBookmarks.ts";
+import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory.ts";
+import { useTogglePin } from "#/features/pin/hooks/useTogglePin.ts";
+import { useToggleThreadFollow } from "#/features/thread/hooks/useToggleThreadFollow.ts";
+import { copyWithToast } from "#/lib/clipboard.ts";
+import { messageLocation } from "#/lib/messageLocation.ts";
+import { workspaceRoute } from "#/lib/overlaySearch.ts";
+import { toShareUrl } from "#/lib/shareUrl.ts";
 
-import type { Message } from "#/gen/chat/v1/message_pb";
+import type { Message } from "#/gen/chat/v1/message_pb.ts";
 
 import type { Icon } from "@tabler/icons-react";
 

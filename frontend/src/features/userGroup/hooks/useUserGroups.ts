@@ -1,8 +1,8 @@
 import { createConnectQueryKey, skipToken, useMutation, useQuery } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { UserGroupService } from "#/gen/chat/v1/user_group_service_pb";
-import { toastError } from "#/lib/toastError";
+import { UserGroupService } from "#/gen/chat/v1/user_group_service_pb.ts";
+import { toastError } from "#/lib/toastError.ts";
 
 /** ワークスペースのユーザーグループ一覧を取得する */
 export const useUserGroups = (workspaceId: string | null) =>

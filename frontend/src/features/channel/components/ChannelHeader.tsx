@@ -14,24 +14,24 @@ import { useNavigate } from "@tanstack/react-router";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { BackButton } from "#/components/block/BackButton/BackButton";
-import { useMobileForward } from "#/components/block/BackButton/mobileStack";
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { IconToggleButton } from "#/components/ui/IconToggleButton/IconToggleButton";
-import { Menu } from "#/components/ui/Menu/Menu";
-import { MenuItemLink } from "#/components/ui/MenuItemLink/MenuItemLink";
-import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator";
-import { focusRing } from "#/components/ui/styles/styles";
-import { Tooltip } from "#/components/ui/Tooltip/Tooltip";
-import { DMAvatar } from "#/features/channel/components/DMAvatar";
-import { dmName } from "#/features/channel/utils/dmName";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
-import { useUserNote } from "#/features/member/hooks/useUserNote";
-import { usePinCount } from "#/features/pin/hooks/usePinnedMessages";
-import { DirectMessageType } from "#/gen/chat/v1/direct_message_service_pb";
-import { useIsMobile } from "#/hooks/useMediaQuery";
-import { openPanel } from "#/lib/overlaySearch";
+import { BackButton } from "#/components/block/BackButton/BackButton.tsx";
+import { useMobileForward } from "#/components/block/BackButton/mobileStack.ts";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { IconToggleButton } from "#/components/ui/IconToggleButton/IconToggleButton.tsx";
+import { Menu } from "#/components/ui/Menu/Menu.tsx";
+import { MenuItemLink } from "#/components/ui/MenuItemLink/MenuItemLink.tsx";
+import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator.tsx";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+import { Tooltip } from "#/components/ui/Tooltip/Tooltip.tsx";
+import { DMAvatar } from "#/features/channel/components/DMAvatar.tsx";
+import { dmName } from "#/features/channel/utils/dmName.ts";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
+import { useUserNote } from "#/features/member/hooks/useUserNote.ts";
+import { usePinCount } from "#/features/pin/hooks/usePinnedMessages.ts";
+import { DirectMessageType } from "#/gen/chat/v1/direct_message_service_pb.ts";
+import { useIsMobile } from "#/hooks/useMediaQuery.ts";
+import { openPanel } from "#/lib/overlaySearch.ts";
 
 import { useChannelAggregation } from "../hooks/useChannelAggregation";
 import { useChannelListActions } from "../hooks/useChannelListActions";
@@ -42,9 +42,9 @@ import { ChannelMenuItems } from "./ChannelMenuItems";
 import { ChannelName } from "./ChannelName";
 import { DescendantsToggle } from "./DescendantsToggle";
 
-import type { Channel } from "#/gen/chat/v1/channel_service_pb";
-import type { DirectMessage } from "#/gen/chat/v1/direct_message_service_pb";
-import type { PanelSearch } from "#/lib/overlaySearch";
+import type { Channel } from "#/gen/chat/v1/channel_service_pb.ts";
+import type { DirectMessage } from "#/gen/chat/v1/direct_message_service_pb.ts";
+import type { PanelSearch } from "#/lib/overlaySearch.ts";
 
 type ChannelHeaderProps = {
   workspaceId: string;

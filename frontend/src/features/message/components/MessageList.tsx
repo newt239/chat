@@ -6,8 +6,8 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { myUserIdAtom } from "#/providers/store/auth";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { myUserIdAtom } from "#/providers/store/auth.ts";
 
 import { useHighlightedMessage } from "../hooks/useHighlightedMessage";
 import { DateDivider } from "./DateDivider";
@@ -15,7 +15,7 @@ import { DateDivider } from "./DateDivider";
 import type { Direction } from "../hooks/useBidirectionalPages";
 import type { TimelineRow } from "../utils/timelineRows";
 
-import type { Message, SystemMessage } from "#/gen/chat/v1/message_pb";
+import type { Message, SystemMessage } from "#/gen/chat/v1/message_pb.ts";
 
 type MessageListProps = {
   rows: TimelineRow[];

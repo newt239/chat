@@ -4,10 +4,10 @@ import { IconLock } from "@tabler/icons-react";
 import { Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { TextArea } from "#/components/ui/TextArea/TextArea";
-import { TextField } from "#/components/ui/TextField/TextField";
-import { toast } from "#/components/ui/ToastRegion/toast";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { TextArea } from "#/components/ui/TextArea/TextArea.tsx";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
 
 import { useUpdateUserNote } from "../hooks/useUserNote";
 

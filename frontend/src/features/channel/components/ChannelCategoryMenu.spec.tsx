@@ -6,15 +6,15 @@ import { describe, expect, test, vi } from "vite-plus/test";
 import {
   ChannelCategorySchema,
   ChannelCategoryService,
-} from "#/gen/chat/v1/channel_category_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+} from "#/gen/chat/v1/channel_category_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { ChannelCategoryMenu } from "./ChannelCategoryMenu";
 
 import type {
   DeleteChannelCategoryRequest,
   ReorderChannelCategoriesRequest,
-} from "#/gen/chat/v1/channel_category_service_pb";
+} from "#/gen/chat/v1/channel_category_service_pb.ts";
 
 const category = create(ChannelCategorySchema, { id: "a", name: "仕事" });
 

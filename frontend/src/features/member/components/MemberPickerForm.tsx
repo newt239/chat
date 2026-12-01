@@ -2,10 +2,10 @@ import { useState } from "react";
 
 import { Form } from "react-aria-components";
 
-import { Button } from "#/components/ui/Button/Button";
-import { ComboBox } from "#/components/ui/ComboBox/ComboBox";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
-import { useMembers } from "#/features/member/hooks/useMembers";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { ComboBox } from "#/components/ui/ComboBox/ComboBox.tsx";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
+import { useMembers } from "#/features/member/hooks/useMembers.ts";
 
 type MemberPickerFormProps = {
   workspaceId: string;

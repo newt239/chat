@@ -4,9 +4,9 @@ import type { ReactElement, ReactNode } from "react";
 import { Menu as AriaMenu, Heading, MenuTrigger, Popover } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { DialogFrame } from "#/components/ui/Dialog/DialogFrame";
-import { cn, overlayStyles } from "#/components/ui/styles/styles";
-import { useIsMobile } from "#/hooks/useMediaQuery";
+import { DialogFrame } from "#/components/ui/Dialog/DialogFrame.tsx";
+import { cn, overlayStyles } from "#/components/ui/styles/styles.ts";
+import { useIsMobile } from "#/hooks/useMediaQuery.ts";
 
 import type { PopoverProps } from "react-aria-components";
 

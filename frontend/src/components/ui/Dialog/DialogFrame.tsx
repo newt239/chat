@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { AnimatePresence, motion, useDragControls } from "motion/react";
 import { Dialog as AriaDialog, Modal, ModalOverlay } from "react-aria-components";
 
-import { cn } from "#/components/ui/styles/styles";
-import { transitions } from "#/lib/motion";
+import { cn } from "#/components/ui/styles/styles.ts";
+import { transitions } from "#/lib/motion.ts";
 
 const MotionModalOverlay = motion.create(ModalOverlay);
 const MotionModal = motion.create(Modal);

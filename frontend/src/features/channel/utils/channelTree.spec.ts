@@ -2,8 +2,8 @@ import { create } from "@bufbuild/protobuf";
 import { timestampFromMs } from "@bufbuild/protobuf/wkt";
 import { describe, expect, test } from "vite-plus/test";
 
-import { ChannelCategorySchema } from "#/gen/chat/v1/channel_category_service_pb";
-import { ChannelSchema } from "#/gen/chat/v1/channel_service_pb";
+import { ChannelCategorySchema } from "#/gen/chat/v1/channel_category_service_pb.ts";
+import { ChannelSchema } from "#/gen/chat/v1/channel_service_pb.ts";
 
 import {
   buildChannelTree,

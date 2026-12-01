@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { Popover as AriaPopover, Dialog } from "react-aria-components";
 
-import { cn, overlayStyles } from "#/components/ui/styles/styles";
+import { cn, overlayStyles } from "#/components/ui/styles/styles.ts";
 
 import type { PopoverProps as AriaPopoverProps } from "react-aria-components";
 

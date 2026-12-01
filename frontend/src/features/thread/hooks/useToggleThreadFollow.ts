@@ -2,18 +2,18 @@ import { createConnectQueryKey, useMutation } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
-import { toast } from "#/components/ui/ToastRegion/toast";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
 import {
   updateMessagePages,
   updateTimelineMessage,
-} from "#/features/message/utils/updateTimelineMessage";
-import { MessageService } from "#/gen/chat/v1/message_service_pb";
-import { ThreadService } from "#/gen/chat/v1/thread_service_pb";
-import { toastError } from "#/lib/toastError";
+} from "#/features/message/utils/updateTimelineMessage.ts";
+import { MessageService } from "#/gen/chat/v1/message_service_pb.ts";
+import { ThreadService } from "#/gen/chat/v1/thread_service_pb.ts";
+import { toastError } from "#/lib/toastError.ts";
 
 import { useUpdateListedThread } from "./useParticipatingThreads";
 
-import type { GetThreadMetadataResponse } from "#/gen/chat/v1/thread_service_pb";
+import type { GetThreadMetadataResponse } from "#/gen/chat/v1/thread_service_pb.ts";
 
 /** スレッドのフォローを切り替え、メタデータ・タイムライン・参加中の一覧のキャッシュに反映する */
 export const useToggleThreadFollow = (threadId: string) => {

@@ -1,4 +1,4 @@
-import { i18n } from "#/lib/i18n";
+import { i18n } from "#/lib/i18n.ts";
 
 /** 署名付き URL へ直接 PUT する。進捗は 0〜100 で知らせ、失敗したら画面に出せる文言で reject する */
 export const putToStorage = (

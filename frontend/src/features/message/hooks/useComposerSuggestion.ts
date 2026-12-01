@@ -1,14 +1,14 @@
 import { useId, useState } from "react";
 
-import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory";
-import { toMentionToken } from "#/features/mention/utils/mentionToken";
-import { commandNames } from "#/features/message/utils/commands";
+import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory.ts";
+import { toMentionToken } from "#/features/mention/utils/mentionToken.ts";
+import { commandNames } from "#/features/message/utils/commands.ts";
 
 import { applySuggestion, findSuggestionQuery, rankByQuery } from "../utils/suggestion";
 
 import type { SuggestionItem } from "../utils/suggestion";
 
-import type { MentionToken } from "#/features/mention/utils/mentionToken";
+import type { MentionToken } from "#/features/mention/utils/mentionToken.ts";
 
 type Options = {
   body: string;

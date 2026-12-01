@@ -3,9 +3,9 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vite-plus/test";
 
-import { AttachmentService } from "#/gen/chat/v1/attachment_service_pb";
-import { MessageAttachmentSchema, MessageSchema } from "#/gen/chat/v1/message_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { AttachmentService } from "#/gen/chat/v1/attachment_service_pb.ts";
+import { MessageAttachmentSchema, MessageSchema } from "#/gen/chat/v1/message_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { ImageGallery } from "./ImageGallery";
 

@@ -1,9 +1,9 @@
-import { SystemMessageKind } from "#/gen/chat/v1/message_pb";
-import { toDate } from "#/lib/timestamp";
+import { SystemMessageKind } from "#/gen/chat/v1/message_pb.ts";
+import { toDate } from "#/lib/timestamp.ts";
 
 import { toDateKey } from "./dateJump";
 
-import type { Message, SystemMessage, TimelineItem } from "#/gen/chat/v1/message_pb";
+import type { Message, SystemMessage, TimelineItem } from "#/gen/chat/v1/message_pb.ts";
 
 export type TimelineRow =
   // スレッドの親メッセージなど、一覧の先頭に置く行

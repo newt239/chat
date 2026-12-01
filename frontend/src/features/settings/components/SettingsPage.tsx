@@ -2,9 +2,9 @@ import { IconSettings } from "@tabler/icons-react";
 import { getRouteApi } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { SettingsLayout } from "#/components/block/SettingsLayout/SettingsLayout";
-import { settingsNavLinkClassName } from "#/components/block/SettingsLayout/settingsNavLinkClassName";
-import { Link } from "#/components/ui/Link/Link";
+import { SettingsLayout } from "#/components/block/SettingsLayout/SettingsLayout.tsx";
+import { settingsNavLinkClassName } from "#/components/block/SettingsLayout/settingsNavLinkClassName.ts";
+import { Link } from "#/components/ui/Link/Link.tsx";
 
 import { findSettingsSection, settingsSections } from "../schemas";
 import { settingsSectionIcons } from "../utils/sectionIcons";

@@ -1,8 +1,8 @@
 import { create } from "@bufbuild/protobuf";
 import { describe, expect, test } from "vite-plus/test";
 
-import { PinEventSchema, ReactionEventSchema } from "#/gen/chat/v1/event_pb";
-import { MessageSchema } from "#/gen/chat/v1/message_pb";
+import { PinEventSchema, ReactionEventSchema } from "#/gen/chat/v1/event_pb.ts";
+import { MessageSchema } from "#/gen/chat/v1/message_pb.ts";
 
 import { addPin, addReaction, removeReaction } from "./updateTimelineMessage";
 

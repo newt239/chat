@@ -3,18 +3,18 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useAtomValue, useSetAtom, useStore } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { UserService } from "#/gen/chat/v1/user_service_pb";
-import { useMe } from "#/hooks/useMe";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { UserService } from "#/gen/chat/v1/user_service_pb.ts";
+import { useMe } from "#/hooks/useMe.ts";
 import {
   preferencesFromProto,
   preferencesToProto,
   storedPreferencesAtom,
-} from "#/providers/store/preferences";
+} from "#/providers/store/preferences.ts";
 
-import type { UserPreferences } from "#/gen/chat/v1/user_pb";
-import type { GetMeResponse } from "#/gen/chat/v1/user_service_pb";
-import type { Preferences } from "#/providers/store/preferences";
+import type { UserPreferences } from "#/gen/chat/v1/user_pb.ts";
+import type { GetMeResponse } from "#/gen/chat/v1/user_service_pb.ts";
+import type { Preferences } from "#/providers/store/preferences.ts";
 
 const getMeKey = createConnectQueryKey({ cardinality: "finite", schema: UserService.method.getMe });
 

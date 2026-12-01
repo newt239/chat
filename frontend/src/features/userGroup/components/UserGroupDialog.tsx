@@ -2,14 +2,14 @@ import { useState } from "react";
 
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { Dialog } from "#/components/ui/Dialog/Dialog";
-import { TextField } from "#/components/ui/TextField/TextField";
-import { toast } from "#/components/ui/ToastRegion/toast";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
 
 import { useUserGroupActions } from "../hooks/useUserGroups";
 
-import type { UserGroup } from "#/gen/chat/v1/user_group_service_pb";
+import type { UserGroup } from "#/gen/chat/v1/user_group_service_pb.ts";
 
 type UserGroupDialogProps = {
   workspaceId: string;

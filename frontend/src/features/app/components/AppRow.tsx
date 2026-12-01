@@ -5,14 +5,14 @@ import { IconEdit } from "@tabler/icons-react";
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { Badge } from "#/components/ui/Badge/Badge";
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { usePreferences } from "#/hooks/usePreferences";
-import { openDialog } from "#/lib/overlaySearch";
-import { toDate } from "#/lib/timestamp";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { Badge } from "#/components/ui/Badge/Badge.tsx";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { usePreferences } from "#/hooks/usePreferences.ts";
+import { openDialog } from "#/lib/overlaySearch.ts";
+import { toDate } from "#/lib/timestamp.ts";
 
-import type { App } from "#/gen/chat/v1/app_service_pb";
+import type { App } from "#/gen/chat/v1/app_service_pb.ts";
 
 type AppRowProps = {
   app: App;

@@ -1,19 +1,19 @@
 import { useNavigate, useParams } from "@tanstack/react-router";
 
-import { AppDialog } from "#/features/app/components/AppDialog";
-import { useApps } from "#/features/app/hooks/useApps";
-import { ChannelCategoryDialog } from "#/features/channel/components/ChannelCategoryDialog";
-import { ChannelLinkDialog } from "#/features/channel/components/ChannelLinkDialog";
-import { CreateChannelModal } from "#/features/channel/components/CreateChannelModal";
-import { CreateDMModal } from "#/features/channel/components/CreateDMModal";
-import { useChannelCategories } from "#/features/channel/hooks/useChannelCategories";
-import { useChannelLinks } from "#/features/channel/hooks/useChannelLinks";
-import { MarkdownHelpModal } from "#/features/message/components/MarkdownHelpModal";
-import { UserGroupDialog } from "#/features/userGroup/components/UserGroupDialog";
-import { useUserGroups } from "#/features/userGroup/hooks/useUserGroups";
-import { CreateWorkspaceModal } from "#/features/workspace/components/CreateWorkspaceModal";
-import { useIsWorkspaceAdmin } from "#/hooks/useIsWorkspaceAdmin";
-import { closeDialog, openPanel, workspaceRoute } from "#/lib/overlaySearch";
+import { AppDialog } from "#/features/app/components/AppDialog.tsx";
+import { useApps } from "#/features/app/hooks/useApps.ts";
+import { ChannelCategoryDialog } from "#/features/channel/components/ChannelCategoryDialog.tsx";
+import { ChannelLinkDialog } from "#/features/channel/components/ChannelLinkDialog.tsx";
+import { CreateChannelModal } from "#/features/channel/components/CreateChannelModal.tsx";
+import { CreateDMModal } from "#/features/channel/components/CreateDMModal.tsx";
+import { useChannelCategories } from "#/features/channel/hooks/useChannelCategories.ts";
+import { useChannelLinks } from "#/features/channel/hooks/useChannelLinks.ts";
+import { MarkdownHelpModal } from "#/features/message/components/MarkdownHelpModal.tsx";
+import { UserGroupDialog } from "#/features/userGroup/components/UserGroupDialog.tsx";
+import { useUserGroups } from "#/features/userGroup/hooks/useUserGroups.ts";
+import { CreateWorkspaceModal } from "#/features/workspace/components/CreateWorkspaceModal.tsx";
+import { useIsWorkspaceAdmin } from "#/hooks/useIsWorkspaceAdmin.ts";
+import { closeDialog, openPanel, workspaceRoute } from "#/lib/overlaySearch.ts";
 
 import { QuickSwitcher } from "./QuickSwitcher";
 

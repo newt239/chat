@@ -8,7 +8,7 @@ import {
   SystemMessageKind,
   SystemMessageSchema,
   TimelineItemSchema,
-} from "#/gen/chat/v1/message_pb";
+} from "#/gen/chat/v1/message_pb.ts";
 
 import { buildTimelineRows } from "./timelineRows";
 

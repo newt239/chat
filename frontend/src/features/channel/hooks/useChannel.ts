@@ -1,7 +1,7 @@
 import { createConnectQueryKey, skipToken, useMutation, useQuery } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { ChannelService } from "#/gen/chat/v1/channel_service_pb";
+import { ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
 
 export const channelListKey = (workspaceId: string) =>
   createConnectQueryKey({

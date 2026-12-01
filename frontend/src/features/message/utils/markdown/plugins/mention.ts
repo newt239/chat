@@ -1,8 +1,8 @@
 import { visit } from "unist-util-visit";
 
-import { splitMentionTokens, toMentionToken } from "#/features/mention/utils/mentionToken";
+import { splitMentionTokens, toMentionToken } from "#/features/mention/utils/mentionToken.ts";
 
-import type { MentionPart } from "#/features/mention/utils/mentionToken";
+import type { MentionPart } from "#/features/mention/utils/mentionToken.ts";
 
 import type { Root, RootContent, Text } from "mdast";
 

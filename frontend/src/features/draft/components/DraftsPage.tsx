@@ -2,13 +2,13 @@ import { IconFilePencil } from "@tabler/icons-react";
 import { getRouteApi } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { PageHeader } from "#/components/block/PageHeader/PageHeader";
-import { Tab } from "#/components/ui/Tab/Tab";
-import { TabList } from "#/components/ui/TabList/TabList";
-import { TabPanel } from "#/components/ui/TabPanel/TabPanel";
-import { Tabs } from "#/components/ui/Tabs/Tabs";
-import { DraftList } from "#/features/draft/components/DraftList";
-import { ScheduledMessageList } from "#/features/schedule/components/ScheduledMessageList";
+import { PageHeader } from "#/components/block/PageHeader/PageHeader.tsx";
+import { Tab } from "#/components/ui/Tab/Tab.tsx";
+import { TabList } from "#/components/ui/TabList/TabList.tsx";
+import { TabPanel } from "#/components/ui/TabPanel/TabPanel.tsx";
+import { Tabs } from "#/components/ui/Tabs/Tabs.tsx";
+import { DraftList } from "#/features/draft/components/DraftList.tsx";
+import { ScheduledMessageList } from "#/features/schedule/components/ScheduledMessageList.tsx";
 
 const routeApi = getRouteApi("/app/$workspaceId/drafts");
 

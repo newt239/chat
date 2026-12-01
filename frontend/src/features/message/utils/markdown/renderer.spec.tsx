@@ -1,10 +1,10 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, test } from "vite-plus/test";
 
-import { ChannelService } from "#/gen/chat/v1/channel_service_pb";
-import { CustomEmojiService } from "#/gen/chat/v1/custom_emoji_service_pb";
-import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
+import { CustomEmojiService } from "#/gen/chat/v1/custom_emoji_service_pb.ts";
+import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { renderMarkdown } from "./renderer";
 

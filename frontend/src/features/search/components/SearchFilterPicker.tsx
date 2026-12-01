@@ -10,11 +10,11 @@ import {
 } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { SearchField } from "#/components/ui/SearchField/SearchField";
-import { cn, overlayStyles } from "#/components/ui/styles/styles";
-import { chipClassName } from "#/features/search/utils/chipClassName";
+import { SearchField } from "#/components/ui/SearchField/SearchField.tsx";
+import { cn, overlayStyles } from "#/components/ui/styles/styles.ts";
+import { chipClassName } from "#/features/search/utils/chipClassName.ts";
 
-import type { Option } from "#/components/ui/option/option";
+import type { Option } from "#/components/ui/option/option.ts";
 
 type SearchFilterPickerProps<T extends string> = {
   label: string;

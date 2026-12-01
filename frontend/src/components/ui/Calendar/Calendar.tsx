@@ -10,8 +10,8 @@ import {
 } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { focusRing } from "#/components/ui/styles/styles";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { focusRing } from "#/components/ui/styles/styles.ts";
 
 type CalendarProps = {
   "aria-label": string;

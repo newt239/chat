@@ -1,6 +1,6 @@
 import { useAttachmentUrl } from "../hooks/useAttachmentUrl";
 
-import type { MessageAttachment } from "#/gen/chat/v1/message_pb";
+import type { MessageAttachment } from "#/gen/chat/v1/message_pb.ts";
 
 type VideoAttachmentProps = {
   attachment: MessageAttachment;

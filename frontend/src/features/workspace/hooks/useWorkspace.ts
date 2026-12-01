@@ -1,7 +1,7 @@
 import { createConnectQueryKey, useMutation, useQuery } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
+import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
 
 import type { DescMessage, DescMethodUnary } from "@bufbuild/protobuf";
 

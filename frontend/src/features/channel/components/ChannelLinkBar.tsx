@@ -5,17 +5,17 @@ import { useNavigate } from "@tanstack/react-router";
 import { Link } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { ContextMenu } from "#/components/ui/ContextMenu/ContextMenu";
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { MenuItem } from "#/components/ui/MenuItem/MenuItem";
-import { MenuItemLink } from "#/components/ui/MenuItemLink/MenuItemLink";
-import { focusRing } from "#/components/ui/styles/styles";
-import { openDialog } from "#/lib/overlaySearch";
+import { ContextMenu } from "#/components/ui/ContextMenu/ContextMenu.tsx";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { MenuItem } from "#/components/ui/MenuItem/MenuItem.tsx";
+import { MenuItemLink } from "#/components/ui/MenuItemLink/MenuItemLink.tsx";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+import { openDialog } from "#/lib/overlaySearch.ts";
 
 import { useChannelLinks } from "../hooks/useChannelLinks";
 import { ChannelLinkDeleteDialog } from "./ChannelLinkDeleteDialog";
 
-import type { ChannelLink } from "#/gen/chat/v1/channel_link_service_pb";
+import type { ChannelLink } from "#/gen/chat/v1/channel_link_service_pb.ts";
 
 type ChannelLinkBarProps = {
   channelId: string;

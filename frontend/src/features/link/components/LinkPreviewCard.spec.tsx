@@ -2,8 +2,8 @@ import { Code, ConnectError } from "@connectrpc/connect";
 import { screen } from "@testing-library/react";
 import { describe, expect, test } from "vite-plus/test";
 
-import { LinkService } from "#/gen/chat/v1/link_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { LinkService } from "#/gen/chat/v1/link_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { LinkPreviewCard } from "./LinkPreviewCard";
 

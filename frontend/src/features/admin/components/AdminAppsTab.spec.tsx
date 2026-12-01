@@ -3,8 +3,8 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vite-plus/test";
 
-import { AppSchema, AppService } from "#/gen/chat/v1/app_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { AppSchema, AppService } from "#/gen/chat/v1/app_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { AdminAppsTab } from "./AdminAppsTab";
 

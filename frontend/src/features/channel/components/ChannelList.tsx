@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { usePreferences } from "#/hooks/usePreferences";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { usePreferences } from "#/hooks/usePreferences.ts";
 
 import { useChannels } from "../hooks/useChannel";
 import { useChannelCategories } from "../hooks/useChannelCategories";

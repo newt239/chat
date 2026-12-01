@@ -3,14 +3,14 @@ import { useState } from "react";
 import { IconLoader2 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { Dialog } from "#/components/ui/Dialog/Dialog";
-import { TextField } from "#/components/ui/TextField/TextField";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
 
 import { useCurrentPosition } from "../hooks/useCurrentPosition";
 import { formatCoordinates } from "../utils/location";
 
-import type { MessageLocation } from "#/gen/chat/v1/message_pb";
+import type { MessageLocation } from "#/gen/chat/v1/message_pb.ts";
 
 type LocationShareDialogProps = {
   onClose: () => void;

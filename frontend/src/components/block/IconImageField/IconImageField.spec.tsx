@@ -2,8 +2,8 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, test, vi } from "vite-plus/test";
 
-import { ImagePurpose } from "#/gen/chat/v1/image_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { ImagePurpose } from "#/gen/chat/v1/image_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { IconImageField } from "./IconImageField";
 

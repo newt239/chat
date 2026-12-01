@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 
-import { navigateTo } from "#/lib/navigation";
-import { ensureSession, refreshOrSignOut, signOut } from "#/lib/session";
-import { queryClient } from "#/providers/query/query";
-import { sessionAtom } from "#/providers/store/auth";
-import { store } from "#/providers/store/store";
+import { navigateTo } from "#/lib/navigation.ts";
+import { ensureSession, refreshOrSignOut, signOut } from "#/lib/session.ts";
+import { queryClient } from "#/providers/query/query.ts";
+import { sessionAtom } from "#/providers/store/auth.ts";
+import { store } from "#/providers/store/store.ts";
 
-vi.mock("#/lib/navigation", () => ({ navigateTo: vi.fn() }));
+vi.mock("#/lib/navigation.ts", () => ({ navigateTo: vi.fn() }));
 
 const respondRefresh = (response: Response) =>
   vi.spyOn(globalThis, "fetch").mockImplementation(() => Promise.resolve(response.clone()));

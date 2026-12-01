@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vite-plus/test";
 
-import { QueryWrapper } from "#/test/QueryWrapper";
+import { QueryWrapper } from "#/test/QueryWrapper.tsx";
 
 import { MessageTime } from "./MessageTime";
 

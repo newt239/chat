@@ -2,10 +2,10 @@ import { IconPlus } from "@tabler/icons-react";
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { AppRow } from "#/features/app/components/AppRow";
-import { useApps } from "#/features/app/hooks/useApps";
-import { openDialog } from "#/lib/overlaySearch";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { AppRow } from "#/features/app/components/AppRow.tsx";
+import { useApps } from "#/features/app/hooks/useApps.ts";
+import { openDialog } from "#/lib/overlaySearch.ts";
 
 type AdminAppsTabProps = {
   workspaceId: string;

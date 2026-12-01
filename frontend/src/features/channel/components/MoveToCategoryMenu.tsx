@@ -2,16 +2,16 @@ import { IconCheck, IconFolder, IconFolderPlus } from "@tabler/icons-react";
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { MenuItem } from "#/components/ui/MenuItem/MenuItem";
-import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator";
-import { Submenu } from "#/components/ui/Submenu/Submenu";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { openDialog } from "#/lib/overlaySearch";
+import { MenuItem } from "#/components/ui/MenuItem/MenuItem.tsx";
+import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator.tsx";
+import { Submenu } from "#/components/ui/Submenu/Submenu.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { openDialog } from "#/lib/overlaySearch.ts";
 
 import { useChannelCategories, useChannelCategoryActions } from "../hooks/useChannelCategories";
 import { categoryOfChannel } from "../utils/channelTree";
 
-import type { Channel } from "#/gen/chat/v1/channel_service_pb";
+import type { Channel } from "#/gen/chat/v1/channel_service_pb.ts";
 
 type MoveToCategoryMenuProps = {
   workspaceId: string;

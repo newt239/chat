@@ -4,18 +4,18 @@ import { IconUserMinus } from "@tabler/icons-react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog";
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { MemberPickerForm } from "#/features/member/components/MemberPickerForm";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
-import { useMembers } from "#/features/member/hooks/useMembers";
+import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog.tsx";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { MemberPickerForm } from "#/features/member/components/MemberPickerForm.tsx";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
+import { useMembers } from "#/features/member/hooks/useMembers.ts";
 import {
   useUserGroupMemberActions,
   useUserGroupMembers,
-} from "#/features/userGroup/hooks/useUserGroupMembers";
-import { useIsWorkspaceAdmin } from "#/hooks/useIsWorkspaceAdmin";
-import { myUserIdAtom } from "#/providers/store/auth";
+} from "#/features/userGroup/hooks/useUserGroupMembers.ts";
+import { useIsWorkspaceAdmin } from "#/hooks/useIsWorkspaceAdmin.ts";
+import { myUserIdAtom } from "#/providers/store/auth.ts";
 
 type UserGroupMembersProps = {
   groupId: string;

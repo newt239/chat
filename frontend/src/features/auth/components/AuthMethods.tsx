@@ -3,10 +3,10 @@ import type { ReactNode } from "react";
 import { useQuery } from "@connectrpc/connect-query";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { AuthService } from "#/gen/chat/v1/auth_service_pb";
-import { isTauri } from "#/lib/platform/platform";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { AuthService } from "#/gen/chat/v1/auth_service_pb.ts";
+import { isTauri } from "#/lib/platform/platform.ts";
 
 import { GoogleSignInButton } from "./GoogleSignInButton";
 import { GoogleSignInButtonNative } from "./GoogleSignInButtonNative";

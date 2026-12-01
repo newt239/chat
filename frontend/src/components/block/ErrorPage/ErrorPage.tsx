@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { LinkButton } from "#/components/ui/LinkButton/LinkButton";
+import { LinkButton } from "#/components/ui/LinkButton/LinkButton.tsx";
 
 import type { ErrorComponentProps, NotFoundRouteProps } from "@tanstack/react-router";
 

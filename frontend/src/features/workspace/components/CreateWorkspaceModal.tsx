@@ -4,11 +4,11 @@ import { useNavigate } from "@tanstack/react-router";
 import { Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { Dialog } from "#/components/ui/Dialog/Dialog";
-import { TextArea } from "#/components/ui/TextArea/TextArea";
-import { TextField } from "#/components/ui/TextField/TextField";
-import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
+import { TextArea } from "#/components/ui/TextArea/TextArea.tsx";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
 
 import { useWorkspaceMutation } from "../hooks/useWorkspace";
 

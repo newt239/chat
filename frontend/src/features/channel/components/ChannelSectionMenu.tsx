@@ -2,16 +2,16 @@ import { IconCheck, IconDots, IconFolderPlus, IconHash } from "@tabler/icons-rea
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { Menu } from "#/components/ui/Menu/Menu";
-import { MenuItem } from "#/components/ui/MenuItem/MenuItem";
-import { MenuItemLink } from "#/components/ui/MenuItemLink/MenuItemLink";
-import { MenuSection } from "#/components/ui/MenuSection/MenuSection";
-import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator";
-import { navIconButtonClassName } from "#/components/ui/styles/navTone";
-import { usePreferences, useUpdatePreferences } from "#/hooks/usePreferences";
-import { openDialog } from "#/lib/overlaySearch";
-import { channelSortOrders } from "#/providers/store/preferences";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { Menu } from "#/components/ui/Menu/Menu.tsx";
+import { MenuItem } from "#/components/ui/MenuItem/MenuItem.tsx";
+import { MenuItemLink } from "#/components/ui/MenuItemLink/MenuItemLink.tsx";
+import { MenuSection } from "#/components/ui/MenuSection/MenuSection.tsx";
+import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator.tsx";
+import { navIconButtonClassName } from "#/components/ui/styles/navTone.ts";
+import { usePreferences, useUpdatePreferences } from "#/hooks/usePreferences.ts";
+import { openDialog } from "#/lib/overlaySearch.ts";
+import { channelSortOrders } from "#/providers/store/preferences.ts";
 
 type ChannelSectionMenuProps = {
   workspaceId: string;

@@ -2,10 +2,10 @@ import { buildChannelTree, categoryOfChannel, sortChannelsByActivity } from "./c
 
 import type { ChannelTreeNode } from "./channelTree";
 
-import type { ChannelCategory } from "#/gen/chat/v1/channel_category_service_pb";
-import type { Channel } from "#/gen/chat/v1/channel_service_pb";
-import type { DirectMessage } from "#/gen/chat/v1/direct_message_service_pb";
-import type { Preferences } from "#/providers/store/preferences";
+import type { ChannelCategory } from "#/gen/chat/v1/channel_category_service_pb.ts";
+import type { Channel } from "#/gen/chat/v1/channel_service_pb.ts";
+import type { DirectMessage } from "#/gen/chat/v1/direct_message_service_pb.ts";
+import type { Preferences } from "#/providers/store/preferences.ts";
 
 const flatten = (nodes: ChannelTreeNode[]): Channel[] =>
   nodes.flatMap((node) => [node.channel, ...flatten(node.children)]);

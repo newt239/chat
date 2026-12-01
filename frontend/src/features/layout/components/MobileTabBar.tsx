@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { Link } from "#/components/ui/Link/Link";
+import { Link } from "#/components/ui/Link/Link.tsx";
 
 import { useUnreadSummary } from "../hooks/useUnreadSummary";
 import { mobileTabs } from "../utils/mobileTabs";

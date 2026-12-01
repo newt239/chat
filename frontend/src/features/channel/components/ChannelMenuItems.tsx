@@ -11,15 +11,15 @@ import {
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { MenuItem } from "#/components/ui/MenuItem/MenuItem";
-import { MenuItemLink } from "#/components/ui/MenuItemLink/MenuItemLink";
-import { useChannels } from "#/features/channel/hooks/useChannel";
-import { useChannelListActions } from "#/features/channel/hooks/useChannelListActions";
-import { canHaveChildChannel } from "#/features/channel/utils/channelPath";
-import { copyWithToast } from "#/lib/clipboard";
-import { openDialog } from "#/lib/overlaySearch";
-import { isTauri } from "#/lib/platform/platform";
-import { toShareUrl } from "#/lib/shareUrl";
+import { MenuItem } from "#/components/ui/MenuItem/MenuItem.tsx";
+import { MenuItemLink } from "#/components/ui/MenuItemLink/MenuItemLink.tsx";
+import { useChannels } from "#/features/channel/hooks/useChannel.ts";
+import { useChannelListActions } from "#/features/channel/hooks/useChannelListActions.ts";
+import { canHaveChildChannel } from "#/features/channel/utils/channelPath.ts";
+import { copyWithToast } from "#/lib/clipboard.ts";
+import { openDialog } from "#/lib/overlaySearch.ts";
+import { isTauri } from "#/lib/platform/platform.ts";
+import { toShareUrl } from "#/lib/shareUrl.ts";
 
 import { MoveToCategoryMenu } from "./MoveToCategoryMenu";
 

@@ -1,11 +1,11 @@
 import { IconMapPin, IconX } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { IconButton } from "#/components/ui/IconButton/IconButton";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
 
 import { formatCoordinates } from "../utils/location";
 
-import type { MessageLocation } from "#/gen/chat/v1/message_pb";
+import type { MessageLocation } from "#/gen/chat/v1/message_pb.ts";
 
 type PendingLocationProps = {
   location: MessageLocation;

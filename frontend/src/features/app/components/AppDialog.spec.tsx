@@ -3,9 +3,9 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { AppPermission, AppSchema, AppService } from "#/gen/chat/v1/app_service_pb";
-import { ChannelService } from "#/gen/chat/v1/channel_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { AppPermission, AppSchema, AppService } from "#/gen/chat/v1/app_service_pb.ts";
+import { ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { AppDialog } from "./AppDialog";
 
@@ -13,7 +13,7 @@ import type {
   CreateAppRequest,
   DeleteAppRequest,
   UpdateAppRequest,
-} from "#/gen/chat/v1/app_service_pb";
+} from "#/gen/chat/v1/app_service_pb.ts";
 
 const app = create(AppSchema, {
   avatarUrl: "https://example.com/icon.png",

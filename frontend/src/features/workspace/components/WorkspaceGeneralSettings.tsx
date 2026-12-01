@@ -3,19 +3,19 @@ import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { IconImageField } from "#/components/block/IconImageField/IconImageField";
-import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog";
-import { Button } from "#/components/ui/Button/Button";
-import { Checkbox } from "#/components/ui/Checkbox/Checkbox";
-import { TextArea } from "#/components/ui/TextArea/TextArea";
-import { TextField } from "#/components/ui/TextField/TextField";
-import { useWorkspaceMutation } from "#/features/workspace/hooks/useWorkspace";
-import { ImagePurpose } from "#/gen/chat/v1/image_service_pb";
-import { WorkspaceRole, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
-import { isAdminRole } from "#/lib/isAdminRole";
-import { toastError } from "#/lib/toastError";
+import { IconImageField } from "#/components/block/IconImageField/IconImageField.tsx";
+import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog.tsx";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Checkbox } from "#/components/ui/Checkbox/Checkbox.tsx";
+import { TextArea } from "#/components/ui/TextArea/TextArea.tsx";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { useWorkspaceMutation } from "#/features/workspace/hooks/useWorkspace.ts";
+import { ImagePurpose } from "#/gen/chat/v1/image_service_pb.ts";
+import { WorkspaceRole, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { isAdminRole } from "#/lib/isAdminRole.ts";
+import { toastError } from "#/lib/toastError.ts";
 
-import type { Workspace as WorkspaceSummary } from "#/gen/chat/v1/workspace_service_pb";
+import type { Workspace as WorkspaceSummary } from "#/gen/chat/v1/workspace_service_pb.ts";
 
 type WorkspaceGeneralSettingsProps = {
   workspace: WorkspaceSummary;

@@ -1,6 +1,6 @@
 import { afterEach, expect, test, vi } from "vite-plus/test";
 
-import { setAppBadge } from "#/features/layout/utils/appBadge";
+import { setAppBadge } from "#/features/layout/utils/appBadge.ts";
 
 afterEach(() => {
   vi.unstubAllGlobals();

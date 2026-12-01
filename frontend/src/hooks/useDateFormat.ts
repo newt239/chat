@@ -6,7 +6,7 @@ import {
 } from "@chat/i18n/format";
 import { getLocalTimeZone } from "@internationalized/date";
 
-import { usePreferences } from "#/hooks/usePreferences";
+import { usePreferences } from "#/hooks/usePreferences.ts";
 
 /** 表示言語と、プロフィールのタイムゾーン（未設定なら端末のタイムゾーン）で日時を書式化する */
 export const useDateFormat = () => {

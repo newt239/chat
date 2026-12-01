@@ -1,11 +1,11 @@
 import { Outlet, useParams } from "@tanstack/react-router";
 
-import { useChannelRealtimeSync } from "#/features/channel/hooks/useChannelRealtimeSync";
-import { useChannelViewersSync } from "#/features/channel/hooks/useChannelViewers";
-import { useCustomEmojiRealtimeSync } from "#/features/customEmoji/hooks/useCustomEmojiRealtimeSync";
-import { useDesktopNotifications } from "#/features/notification/hooks/useDesktopNotifications";
-import { useSyncPushToken } from "#/features/notification/hooks/usePushNotifications";
-import { useIsMobile } from "#/hooks/useMediaQuery";
+import { useChannelRealtimeSync } from "#/features/channel/hooks/useChannelRealtimeSync.ts";
+import { useChannelViewersSync } from "#/features/channel/hooks/useChannelViewers.ts";
+import { useCustomEmojiRealtimeSync } from "#/features/customEmoji/hooks/useCustomEmojiRealtimeSync.ts";
+import { useDesktopNotifications } from "#/features/notification/hooks/useDesktopNotifications.ts";
+import { useSyncPushToken } from "#/features/notification/hooks/usePushNotifications.ts";
+import { useIsMobile } from "#/hooks/useMediaQuery.ts";
 
 import { useAppBadge } from "../hooks/useAppBadge";
 import { useGlobalShortcuts } from "../hooks/useGlobalShortcuts";

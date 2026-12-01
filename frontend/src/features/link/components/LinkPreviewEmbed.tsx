@@ -3,7 +3,7 @@ import { OgpCard } from "./OgpCard";
 import { XPostCard } from "./XPostCard";
 import { YouTubeCard } from "./YouTubeCard";
 
-import type { MessageLink } from "#/gen/chat/v1/message_pb";
+import type { MessageLink } from "#/gen/chat/v1/message_pb.ts";
 
 type LinkPreviewEmbedProps = {
   link: MessageLink;

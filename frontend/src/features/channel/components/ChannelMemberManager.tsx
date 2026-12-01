@@ -3,14 +3,14 @@ import { useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog";
-import { Button } from "#/components/ui/Button/Button";
-import { useChannelMemberActions } from "#/features/channel/hooks/useChannelMemberActions";
-import { MemberPickerForm } from "#/features/member/components/MemberPickerForm";
-import { ChannelRole } from "#/gen/chat/v1/channel_member_service_pb";
-import { myUserIdAtom } from "#/providers/store/auth";
+import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog.tsx";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { useChannelMemberActions } from "#/features/channel/hooks/useChannelMemberActions.ts";
+import { MemberPickerForm } from "#/features/member/components/MemberPickerForm.tsx";
+import { ChannelRole } from "#/gen/chat/v1/channel_member_service_pb.ts";
+import { myUserIdAtom } from "#/providers/store/auth.ts";
 
-import type { ChannelMember } from "#/gen/chat/v1/channel_member_service_pb";
+import type { ChannelMember } from "#/gen/chat/v1/channel_member_service_pb.ts";
 
 type ChannelMemberManagerProps = {
   channelId: string;

@@ -2,11 +2,11 @@ import { IconAdjustments, IconBuilding, IconMoodSmile } from "@tabler/icons-reac
 import { getRouteApi } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { SettingsLayout } from "#/components/block/SettingsLayout/SettingsLayout";
-import { settingsNavLinkClassName } from "#/components/block/SettingsLayout/settingsNavLinkClassName";
-import { Link } from "#/components/ui/Link/Link";
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { CustomEmojiSettings } from "#/features/customEmoji/components/CustomEmojiSettings";
+import { SettingsLayout } from "#/components/block/SettingsLayout/SettingsLayout.tsx";
+import { settingsNavLinkClassName } from "#/components/block/SettingsLayout/settingsNavLinkClassName.ts";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { CustomEmojiSettings } from "#/features/customEmoji/components/CustomEmojiSettings.tsx";
 
 import { useWorkspaces } from "../hooks/useWorkspace";
 import { findWorkspaceSettingsSection, workspaceSettingsSections } from "../schemas";
@@ -14,7 +14,7 @@ import { WorkspaceGeneralSettings } from "./WorkspaceGeneralSettings";
 
 import type { WorkspaceSettingsSection } from "../schemas";
 
-import type { Workspace } from "#/gen/chat/v1/workspace_service_pb";
+import type { Workspace } from "#/gen/chat/v1/workspace_service_pb.ts";
 
 const sectionIcons: Record<WorkspaceSettingsSection, typeof IconBuilding> = {
   emoji: IconMoodSmile,

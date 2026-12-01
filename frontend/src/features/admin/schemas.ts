@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { auditActions } from "#/features/admin/utils/labels";
+import { auditActions } from "#/features/admin/utils/labels.ts";
 
 export const adminTabValues = [
   "overview",

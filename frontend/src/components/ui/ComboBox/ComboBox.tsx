@@ -10,10 +10,10 @@ import {
 } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { findOption } from "#/components/ui/option/option";
-import { cn, fieldStyles, overlayStyles } from "#/components/ui/styles/styles";
+import { findOption } from "#/components/ui/option/option.ts";
+import { cn, fieldStyles, overlayStyles } from "#/components/ui/styles/styles.ts";
 
-import type { Option } from "#/components/ui/option/option";
+import type { Option } from "#/components/ui/option/option.ts";
 
 type ComboBoxProps<T extends string> = {
   label: string;

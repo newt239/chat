@@ -1,9 +1,9 @@
 import { Code, ConnectError } from "@connectrpc/connect";
 
-import { AuthService } from "#/gen/chat/v1/auth_service_pb";
-import { refreshOrSignOut } from "#/lib/session";
-import { sessionAtom } from "#/providers/store/auth";
-import { store } from "#/providers/store/store";
+import { AuthService } from "#/gen/chat/v1/auth_service_pb.ts";
+import { refreshOrSignOut } from "#/lib/session.ts";
+import { sessionAtom } from "#/providers/store/auth.ts";
+import { store } from "#/providers/store/store.ts";
 
 import { createTransport } from "./createTransport";
 

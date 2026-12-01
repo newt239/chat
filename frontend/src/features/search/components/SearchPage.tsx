@@ -5,23 +5,26 @@ import { getRouteApi } from "@tanstack/react-router";
 import { Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { PageHeader } from "#/components/block/PageHeader/PageHeader";
-import { Pagination } from "#/components/block/Pagination/Pagination";
-import { SearchField } from "#/components/ui/SearchField/SearchField";
-import { Select } from "#/components/ui/Select/Select";
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { Tab } from "#/components/ui/Tab/Tab";
-import { TabList } from "#/components/ui/TabList/TabList";
-import { TabPanel } from "#/components/ui/TabPanel/TabPanel";
-import { Tabs } from "#/components/ui/Tabs/Tabs";
-import { RESULTS_PER_PAGE, useWorkspaceSearch } from "#/features/search/hooks/useWorkspaceSearch";
-import { searchFilterValues, searchSortValues } from "#/features/search/schemas";
+import { PageHeader } from "#/components/block/PageHeader/PageHeader.tsx";
+import { Pagination } from "#/components/block/Pagination/Pagination.tsx";
+import { SearchField } from "#/components/ui/SearchField/SearchField.tsx";
+import { Select } from "#/components/ui/Select/Select.tsx";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { Tab } from "#/components/ui/Tab/Tab.tsx";
+import { TabList } from "#/components/ui/TabList/TabList.tsx";
+import { TabPanel } from "#/components/ui/TabPanel/TabPanel.tsx";
+import { Tabs } from "#/components/ui/Tabs/Tabs.tsx";
+import {
+  RESULTS_PER_PAGE,
+  useWorkspaceSearch,
+} from "#/features/search/hooks/useWorkspaceSearch.ts";
+import { searchFilterValues, searchSortValues } from "#/features/search/schemas.ts";
 
 import { SearchFilterBar } from "./SearchFilterBar";
 import { SearchModifierHelp } from "./SearchModifierHelp";
 import { SearchResultList } from "./SearchResultList";
 
-import type { SearchFilter } from "#/features/search/schemas";
+import type { SearchFilter } from "#/features/search/schemas.ts";
 
 const searchRoute = getRouteApi("/app/$workspaceId/search");
 

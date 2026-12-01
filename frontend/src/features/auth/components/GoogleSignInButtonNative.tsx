@@ -4,11 +4,11 @@ import { useMutation } from "@connectrpc/connect-query";
 import { IconBrandGoogle } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { useCompleteLogin } from "#/features/auth/hooks/useCompleteLogin";
-import { startGoogleOAuth, takeGoogleOAuthResult } from "#/features/auth/utils/googleOAuthPkce";
-import { AuthService } from "#/gen/chat/v1/auth_service_pb";
-import { openExternal } from "#/lib/platform/openExternal";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { useCompleteLogin } from "#/features/auth/hooks/useCompleteLogin.ts";
+import { startGoogleOAuth, takeGoogleOAuthResult } from "#/features/auth/utils/googleOAuthPkce.ts";
+import { AuthService } from "#/gen/chat/v1/auth_service_pb.ts";
+import { openExternal } from "#/lib/platform/openExternal.ts";
 
 type GoogleSignInButtonNativeProps = {
   // 参加リンクから来たときのワークスペース
@@ -16,7 +16,7 @@ type GoogleSignInButtonNativeProps = {
 };
 
 // React Compiler はコンポーネント内の動的 import を扱えないため外に出す
-const loadDeepLink = () => import("#/features/auth/utils/deepLink");
+const loadDeepLink = () => import("#/features/auth/utils/deepLink.ts");
 
 // ネイティブアプリでは WebView で Google のボタンを使えないため、システムのブラウザでログインしてディープリンクで戻る
 export const GoogleSignInButtonNative = ({ workspaceId }: GoogleSignInButtonNativeProps) => {

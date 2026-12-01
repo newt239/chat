@@ -6,21 +6,21 @@ import { IconChartBar, IconCheck } from "@tabler/icons-react";
 import { Button as AriaButton } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { Badge } from "#/components/ui/Badge/Badge";
-import { Button } from "#/components/ui/Button/Button";
-import { cn, focusRing } from "#/components/ui/styles/styles";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
-import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory";
-import { useInvalidateMessageLists } from "#/features/message/hooks/useInvalidateMessageLists";
-import { PollMode } from "#/gen/chat/v1/message_pb";
-import { PollService } from "#/gen/chat/v1/poll_service_pb";
-import { useDateFormat } from "#/hooks/useDateFormat";
-import { toDate } from "#/lib/timestamp";
-import { toastError } from "#/lib/toastError";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { Badge } from "#/components/ui/Badge/Badge.tsx";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { cn, focusRing } from "#/components/ui/styles/styles.ts";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
+import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory.ts";
+import { useInvalidateMessageLists } from "#/features/message/hooks/useInvalidateMessageLists.ts";
+import { PollMode } from "#/gen/chat/v1/message_pb.ts";
+import { PollService } from "#/gen/chat/v1/poll_service_pb.ts";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
+import { toDate } from "#/lib/timestamp.ts";
+import { toastError } from "#/lib/toastError.ts";
 
-import type { Poll, PollOption } from "#/gen/chat/v1/message_pb";
+import type { Poll, PollOption } from "#/gen/chat/v1/message_pb.ts";
 
 type MessagePollCardProps = {
   poll: Poll;

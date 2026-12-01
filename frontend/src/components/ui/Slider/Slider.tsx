@@ -6,7 +6,7 @@ import {
   SliderTrack,
 } from "react-aria-components";
 
-import { fieldStyles } from "#/components/ui/styles/styles";
+import { fieldStyles } from "#/components/ui/styles/styles.ts";
 
 type SliderProps = {
   label: string;

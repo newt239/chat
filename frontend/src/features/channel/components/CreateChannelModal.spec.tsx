@@ -3,12 +3,12 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { ChannelSchema, ChannelService } from "#/gen/chat/v1/channel_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { ChannelSchema, ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { CreateChannelModal } from "./CreateChannelModal";
 
-import type { CreateChannelRequest } from "#/gen/chat/v1/channel_service_pb";
+import type { CreateChannelRequest } from "#/gen/chat/v1/channel_service_pb.ts";
 
 const setup = async (parentId: string | null = null) => {
   const createChannel = vi.fn<(req: CreateChannelRequest) => void>();

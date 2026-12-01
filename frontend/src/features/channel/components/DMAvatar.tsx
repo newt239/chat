@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { DirectMessageType } from "#/gen/chat/v1/direct_message_service_pb";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { DirectMessageType } from "#/gen/chat/v1/direct_message_service_pb.ts";
 
-import type { DirectMessage } from "#/gen/chat/v1/direct_message_service_pb";
+import type { DirectMessage } from "#/gen/chat/v1/direct_message_service_pb.ts";
 
 type DMAvatarProps = {
   dm: DirectMessage;

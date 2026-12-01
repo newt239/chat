@@ -1,8 +1,8 @@
 import { useMutation } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { channelListKey } from "#/features/channel/hooks/useChannel";
-import { ReadStateService } from "#/gen/chat/v1/read_state_service_pb";
+import { channelListKey } from "#/features/channel/hooks/useChannel.ts";
+import { ReadStateService } from "#/gen/chat/v1/read_state_service_pb.ts";
 
 export const useUpdateReadState = (workspaceId: string) => {
   const queryClient = useQueryClient();

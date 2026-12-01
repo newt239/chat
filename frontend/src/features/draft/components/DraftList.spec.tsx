@@ -3,13 +3,13 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { ChannelSchema, ChannelService } from "#/gen/chat/v1/channel_service_pb";
-import { DraftSchema, DraftService } from "#/gen/chat/v1/draft_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { ChannelSchema, ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
+import { DraftSchema, DraftService } from "#/gen/chat/v1/draft_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { DraftList } from "./DraftList";
 
-import type { DeleteDraftRequest, Draft } from "#/gen/chat/v1/draft_service_pb";
+import type { DeleteDraftRequest, Draft } from "#/gen/chat/v1/draft_service_pb.ts";
 
 const render = (drafts: Draft[], deleteDraft: (req: DeleteDraftRequest) => void) =>
   renderWithProviders(<DraftList workspaceId="ws1" />, "/app/ws1/drafts", (routes) => {

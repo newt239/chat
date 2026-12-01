@@ -1,6 +1,6 @@
 import { oklchToHex } from "@chat/design-tokens/color";
 
-import { useColorMode } from "#/providers/theme/colorMode";
+import { useColorMode } from "#/providers/theme/colorMode.ts";
 
 type AvatarProps = {
   name: string;

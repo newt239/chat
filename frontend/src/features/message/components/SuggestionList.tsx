@@ -1,9 +1,9 @@
 import { IconHash, IconSlash, IconSpeakerphone, IconUsersGroup } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { cn } from "#/components/ui/styles/styles";
-import { commandNames } from "#/features/message/utils/commands";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { cn } from "#/components/ui/styles/styles.ts";
+import { commandNames } from "#/features/message/utils/commands.ts";
 
 import type { SuggestionItem } from "../utils/suggestion";
 

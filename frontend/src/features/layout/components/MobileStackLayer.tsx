@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 
 import { animate, motion, useDragControls, useMotionValue } from "motion/react";
 
-import { MobileStackContext } from "#/components/block/BackButton/mobileStack";
-import { transitions } from "#/lib/motion";
+import { MobileStackContext } from "#/components/block/BackButton/mobileStack.ts";
+import { transitions } from "#/lib/motion.ts";
 
 import { isSwipeBlocked } from "../utils/swipe";
 

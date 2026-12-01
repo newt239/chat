@@ -4,8 +4,8 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { MessageSchema, ReactionSchema } from "#/gen/chat/v1/message_pb";
-import { currentUser, renderWithProviders } from "#/test/renderWithProviders";
+import { MessageSchema, ReactionSchema } from "#/gen/chat/v1/message_pb.ts";
+import { currentUser, renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { ReactionsDialog } from "./ReactionsDialog";
 

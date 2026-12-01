@@ -2,7 +2,7 @@ import { useRef } from "react";
 
 import { timestampNow } from "@bufbuild/protobuf/wkt";
 
-import { useUpdateReadState } from "#/features/channel/hooks/useUpdateReadState";
+import { useUpdateReadState } from "#/features/channel/hooks/useUpdateReadState.ts";
 
 type UseMessageViewportDetectionArgs = {
   channelId: string;

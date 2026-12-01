@@ -2,8 +2,8 @@ import { create } from "@bufbuild/protobuf";
 import { screen } from "@testing-library/react";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { ChannelLinkSchema } from "#/gen/chat/v1/channel_link_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { ChannelLinkSchema } from "#/gen/chat/v1/channel_link_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { ChannelLinkDialog } from "./ChannelLinkDialog";
 

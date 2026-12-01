@@ -1,10 +1,10 @@
 import { IconClock, IconSend } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { EmptyState } from "#/components/ui/EmptyState/EmptyState";
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { useConversationLabel } from "#/features/channel/hooks/useConversationLabel";
-import { ScheduledMessageStatus } from "#/gen/chat/v1/scheduled_message_service_pb";
+import { EmptyState } from "#/components/ui/EmptyState/EmptyState.tsx";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { useConversationLabel } from "#/features/channel/hooks/useConversationLabel.ts";
+import { ScheduledMessageStatus } from "#/gen/chat/v1/scheduled_message_service_pb.ts";
 
 import { useScheduledMessages } from "../hooks/useScheduledMessages";
 import { ScheduledMessageItem } from "./ScheduledMessageItem";

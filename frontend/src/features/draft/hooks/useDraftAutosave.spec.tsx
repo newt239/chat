@@ -3,12 +3,12 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { DraftSchema, DraftService } from "#/gen/chat/v1/draft_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { DraftSchema, DraftService } from "#/gen/chat/v1/draft_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { useDraftAutosave } from "./useDraftAutosave";
 
-import type { DeleteDraftRequest, SaveDraftRequest } from "#/gen/chat/v1/draft_service_pb";
+import type { DeleteDraftRequest, SaveDraftRequest } from "#/gen/chat/v1/draft_service_pb.ts";
 
 const Harness = () => {
   const { discard, initialBody, save } = useDraftAutosave("ch1", "m1");

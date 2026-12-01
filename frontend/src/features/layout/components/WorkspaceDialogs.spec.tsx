@@ -3,9 +3,9 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vite-plus/test";
 
-import { UserGroupSchema, UserGroupService } from "#/gen/chat/v1/user_group_service_pb";
-import { WorkspaceRole, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { UserGroupSchema, UserGroupService } from "#/gen/chat/v1/user_group_service_pb.ts";
+import { WorkspaceRole, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { WorkspaceDialogs } from "./WorkspaceDialogs";
 

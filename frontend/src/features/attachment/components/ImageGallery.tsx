@@ -3,14 +3,14 @@ import { useNavigate } from "@tanstack/react-router";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { cn, focusRing } from "#/components/ui/styles/styles";
-import { closeDialog, openDialog, workspaceRoute } from "#/lib/overlaySearch";
+import { cn, focusRing } from "#/components/ui/styles/styles.ts";
+import { closeDialog, openDialog, workspaceRoute } from "#/lib/overlaySearch.ts";
 
 import { imageBox } from "../utils/imageBox";
 import { AttachmentImage } from "./AttachmentImage";
 import { Lightbox } from "./Lightbox";
 
-import type { Message, MessageAttachment } from "#/gen/chat/v1/message_pb";
+import type { Message, MessageAttachment } from "#/gen/chat/v1/message_pb.ts";
 
 type ImageGalleryProps = {
   images: MessageAttachment[];

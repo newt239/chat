@@ -3,15 +3,15 @@ import { useMutation } from "@connectrpc/connect-query";
 import { IconDownload, IconLoader2 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { AttachmentService } from "#/gen/chat/v1/attachment_service_pb";
-import { usePreferences } from "#/hooks/usePreferences";
-import { openExternal } from "#/lib/platform/openExternal";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { AttachmentService } from "#/gen/chat/v1/attachment_service_pb.ts";
+import { usePreferences } from "#/hooks/usePreferences.ts";
+import { openExternal } from "#/lib/platform/openExternal.ts";
 
 import { FileIcon } from "./FileIcon";
 
-import type { MessageAttachment } from "#/gen/chat/v1/message_pb";
+import type { MessageAttachment } from "#/gen/chat/v1/message_pb.ts";
 
 type FileAttachmentProps = {
   attachment: MessageAttachment;

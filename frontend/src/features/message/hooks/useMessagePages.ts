@@ -1,13 +1,13 @@
 import { timestampFromDate } from "@bufbuild/protobuf/wkt";
 import { callUnaryMethod, createConnectQueryKey, useTransport } from "@connectrpc/connect-query";
 
-import { MessageService } from "#/gen/chat/v1/message_service_pb";
+import { MessageService } from "#/gen/chat/v1/message_service_pb.ts";
 
 import { toRange, useBidirectionalPages } from "./useBidirectionalPages";
 
 import type { PageCursor } from "./useBidirectionalPages";
 
-import type { ListMessagesResponse } from "#/gen/chat/v1/message_service_pb";
+import type { ListMessagesResponse } from "#/gen/chat/v1/message_service_pb.ts";
 
 const MESSAGES_PAGE_SIZE = 50;
 

@@ -4,16 +4,16 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { ChannelSchema, ChannelService } from "#/gen/chat/v1/channel_service_pb";
-import { DirectMessageService } from "#/gen/chat/v1/direct_message_service_pb";
-import { MessageSchema } from "#/gen/chat/v1/message_pb";
-import { MessageService } from "#/gen/chat/v1/message_service_pb";
-import { ParticipatingThreadSchema, ThreadService } from "#/gen/chat/v1/thread_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { ChannelSchema, ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
+import { DirectMessageService } from "#/gen/chat/v1/direct_message_service_pb.ts";
+import { MessageSchema } from "#/gen/chat/v1/message_pb.ts";
+import { MessageService } from "#/gen/chat/v1/message_service_pb.ts";
+import { ParticipatingThreadSchema, ThreadService } from "#/gen/chat/v1/thread_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { ThreadListPage } from "./ThreadListPage";
 
-import type { CreateMessageRequest } from "#/gen/chat/v1/message_service_pb";
+import type { CreateMessageRequest } from "#/gen/chat/v1/message_service_pb.ts";
 
 vi.stubGlobal(
   "IntersectionObserver",

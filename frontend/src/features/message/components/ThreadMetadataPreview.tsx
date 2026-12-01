@@ -2,12 +2,12 @@ import { formatRelativeTime } from "@chat/i18n/format";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { focusRing } from "#/components/ui/styles/styles";
-import { usePreferences } from "#/hooks/usePreferences";
-import { toDate } from "#/lib/timestamp";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+import { usePreferences } from "#/hooks/usePreferences.ts";
+import { toDate } from "#/lib/timestamp.ts";
 
-import type { ThreadMetadata } from "#/gen/chat/v1/message_pb";
+import type { ThreadMetadata } from "#/gen/chat/v1/message_pb.ts";
 
 type ThreadMetadataPreviewProps = {
   metadata: ThreadMetadata;

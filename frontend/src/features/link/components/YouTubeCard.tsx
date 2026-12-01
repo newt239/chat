@@ -2,10 +2,10 @@ import { IconPlayerPlayFilled } from "@tabler/icons-react";
 import { Link } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { focusRing } from "#/components/ui/styles/styles";
-import { formatDuration } from "#/lib/formatDuration";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+import { formatDuration } from "#/lib/formatDuration.ts";
 
-import type { OgpData, YouTubeVideo } from "#/gen/chat/v1/message_pb";
+import type { OgpData, YouTubeVideo } from "#/gen/chat/v1/message_pb.ts";
 
 type YouTubeCardProps = {
   url: string;

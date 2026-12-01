@@ -3,17 +3,17 @@ import { useEffect, useEffectEvent } from "react";
 import { useMutation } from "@connectrpc/connect-query";
 import { useAtom } from "jotai";
 
-import { notificationPreferencesAtom } from "#/features/notification/atoms";
+import { notificationPreferencesAtom } from "#/features/notification/atoms.ts";
 import {
   isNotificationGranted,
   requestNotificationPermission,
-} from "#/features/notification/utils/notify";
+} from "#/features/notification/utils/notify.ts";
 import {
   isPushSupported,
   registerPush,
   unregisterPush,
-} from "#/features/notification/utils/pushMessaging";
-import { NotificationService, PushPlatform } from "#/gen/chat/v1/notification_service_pb";
+} from "#/features/notification/utils/pushMessaging.ts";
+import { NotificationService, PushPlatform } from "#/gen/chat/v1/notification_service_pb.ts";
 
 /** この端末へのプッシュ通知の登録と解除。トークンはサーバーと端末の両方に持つ */
 export const usePushNotifications = () => {

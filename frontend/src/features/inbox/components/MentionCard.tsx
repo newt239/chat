@@ -1,14 +1,14 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
-import { BaseMessageInput } from "#/features/message/components/BaseMessageInput";
-import { MessageItem } from "#/features/message/components/MessageItem";
-import { MessageListCard } from "#/features/message/components/MessageListCard";
-import { messageLocation } from "#/lib/messageLocation";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
+import { BaseMessageInput } from "#/features/message/components/BaseMessageInput.tsx";
+import { MessageItem } from "#/features/message/components/MessageItem.tsx";
+import { MessageListCard } from "#/features/message/components/MessageListCard.tsx";
+import { messageLocation } from "#/lib/messageLocation.ts";
 
-import type { Message } from "#/gen/chat/v1/message_pb";
+import type { Message } from "#/gen/chat/v1/message_pb.ts";
 
 type MentionCardProps = {
   workspaceId: string;

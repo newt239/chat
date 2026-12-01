@@ -1,8 +1,8 @@
 import { createConnectQueryKey } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { MentionService } from "#/gen/chat/v1/mention_service_pb";
-import { ThreadService } from "#/gen/chat/v1/thread_service_pb";
+import { MentionService } from "#/gen/chat/v1/mention_service_pb.ts";
+import { ThreadService } from "#/gen/chat/v1/thread_service_pb.ts";
 
 const listKeys = [
   createConnectQueryKey({ cardinality: "infinite", schema: MentionService.method.listMentions }),

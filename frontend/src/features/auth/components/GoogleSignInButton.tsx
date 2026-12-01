@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import { useMutation } from "@connectrpc/connect-query";
 import { useTranslation } from "react-i18next";
 
-import { useCompleteLogin } from "#/features/auth/hooks/useCompleteLogin";
-import { loadGoogleIdentity } from "#/features/auth/utils/googleIdentity";
-import { AuthService } from "#/gen/chat/v1/auth_service_pb";
-import { usePreferences } from "#/hooks/usePreferences";
+import { useCompleteLogin } from "#/features/auth/hooks/useCompleteLogin.ts";
+import { loadGoogleIdentity } from "#/features/auth/utils/googleIdentity.ts";
+import { AuthService } from "#/gen/chat/v1/auth_service_pb.ts";
+import { usePreferences } from "#/hooks/usePreferences.ts";
 
 type GoogleSignInButtonProps = {
   clientId: string;

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { setAppBadge } from "#/features/layout/utils/appBadge";
+import { setAppBadge } from "#/features/layout/utils/appBadge.ts";
 
 import { useUnreadSummary } from "./useUnreadSummary";
 

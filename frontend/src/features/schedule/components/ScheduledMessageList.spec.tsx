@@ -7,8 +7,8 @@ import {
   ScheduledMessageSchema,
   ScheduledMessageService,
   ScheduledMessageStatus,
-} from "#/gen/chat/v1/scheduled_message_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+} from "#/gen/chat/v1/scheduled_message_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { ScheduledMessageList } from "./ScheduledMessageList";
 

@@ -1,9 +1,9 @@
 import { createMemoryHistory, createRouter } from "@tanstack/react-router";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 
-import { sessionAtom } from "#/providers/store/auth";
-import { store } from "#/providers/store/store";
-import { routeTree } from "#/routeTree.gen";
+import { sessionAtom } from "#/providers/store/auth.ts";
+import { store } from "#/providers/store/store.ts";
+import { routeTree } from "#/routeTree.gen.ts";
 
 const createTestRouter = (path: string) =>
   createRouter({ history: createMemoryHistory({ initialEntries: [path] }), routeTree });

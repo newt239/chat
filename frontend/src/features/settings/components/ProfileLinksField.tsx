@@ -1,10 +1,10 @@
 import { IconPlus, IconX } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { TextField } from "#/components/ui/TextField/TextField";
-import { linkIconOf } from "#/features/member/utils/linkIcon";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { linkIconOf } from "#/features/member/utils/linkIcon.ts";
 
 import { MAX_PROFILE_LINKS } from "../utils/profileLinks";
 

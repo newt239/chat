@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 import { useMutation, useQuery } from "@connectrpc/connect-query";
 
-import { DraftService } from "#/gen/chat/v1/draft_service_pb";
+import { DraftService } from "#/gen/chat/v1/draft_service_pb.ts";
 
 import { useDeleteDraft, useInvalidateDrafts } from "./useDrafts";
 

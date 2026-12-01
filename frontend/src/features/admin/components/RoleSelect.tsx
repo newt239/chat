@@ -1,12 +1,12 @@
 import { useTranslation } from "react-i18next";
 
-import { Select } from "#/components/ui/Select/Select";
+import { Select } from "#/components/ui/Select/Select.tsx";
 import {
   assignableWorkspaceRoles,
   workspaceRoleKey,
-} from "#/features/member/utils/workspaceRoleKeys";
+} from "#/features/member/utils/workspaceRoleKeys.ts";
 
-import type { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb";
+import type { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb.ts";
 
 type RoleSelectProps = {
   ariaLabel: string;

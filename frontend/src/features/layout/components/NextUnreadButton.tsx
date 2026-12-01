@@ -1,9 +1,9 @@
 import { IconChevronsDown } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { Tooltip } from "#/components/ui/Tooltip/Tooltip";
-import { useNextUnreadChannel } from "#/features/channel/hooks/useNextUnreadChannel";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Tooltip } from "#/components/ui/Tooltip/Tooltip.tsx";
+import { useNextUnreadChannel } from "#/features/channel/hooks/useNextUnreadChannel.ts";
 
 type NextUnreadButtonProps = {
   workspaceId: string;

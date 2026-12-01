@@ -1,7 +1,7 @@
 import { fromDate } from "@internationalized/date";
 import { DateField, DateInput, DateSegment, FieldError, Label } from "react-aria-components";
 
-import { cn, fieldStyles } from "#/components/ui/styles/styles";
+import { cn, fieldStyles } from "#/components/ui/styles/styles.ts";
 
 type DateTimeFieldProps = {
   label: string;

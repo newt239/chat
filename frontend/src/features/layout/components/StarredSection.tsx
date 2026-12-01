@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 
-import { ChannelRow } from "#/features/channel/components/ChannelRow";
-import { DMRow } from "#/features/channel/components/DMRow";
-import { useChannels } from "#/features/channel/hooks/useChannel";
-import { useDMs } from "#/features/channel/hooks/useDM";
+import { ChannelRow } from "#/features/channel/components/ChannelRow.tsx";
+import { DMRow } from "#/features/channel/components/DMRow.tsx";
+import { useChannels } from "#/features/channel/hooks/useChannel.ts";
+import { useDMs } from "#/features/channel/hooks/useDM.ts";
 
 import { SidebarSection } from "./SidebarSection";
 

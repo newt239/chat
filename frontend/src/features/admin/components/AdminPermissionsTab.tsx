@@ -1,16 +1,16 @@
 import { IconShieldCheck } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { cn } from "#/components/ui/styles/styles";
-import { Switch } from "#/components/ui/Switch/Switch";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { useAdminActions } from "#/features/admin/hooks/useAdminActions";
-import { permissions } from "#/features/admin/utils/labels";
-import { tableClassNames } from "#/features/admin/utils/tableClassNames";
-import { workspaceRoles } from "#/features/member/utils/workspaceRoleKeys";
-import { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb";
+import { cn } from "#/components/ui/styles/styles.ts";
+import { Switch } from "#/components/ui/Switch/Switch.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { useAdminActions } from "#/features/admin/hooks/useAdminActions.ts";
+import { permissions } from "#/features/admin/utils/labels.ts";
+import { tableClassNames } from "#/features/admin/utils/tableClassNames.ts";
+import { workspaceRoles } from "#/features/member/utils/workspaceRoleKeys.ts";
+import { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb.ts";
 
-import type { Permission, PermissionGrant } from "#/gen/chat/v1/permission_service_pb";
+import type { Permission, PermissionGrant } from "#/gen/chat/v1/permission_service_pb.ts";
 
 type AdminPermissionsTabProps = {
   workspaceId: string;

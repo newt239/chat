@@ -4,17 +4,17 @@ import { useRouter } from "@tanstack/react-router";
 import { Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { CopyableUrl } from "#/components/block/CopyableUrl/CopyableUrl";
-import { Button } from "#/components/ui/Button/Button";
-import { Select } from "#/components/ui/Select/Select";
-import { TextField } from "#/components/ui/TextField/TextField";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { assignableWorkspaceRoles } from "#/features/member/utils/workspaceRoleKeys";
-import { toShareUrl } from "#/lib/shareUrl";
+import { CopyableUrl } from "#/components/block/CopyableUrl/CopyableUrl.tsx";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Select } from "#/components/ui/Select/Select.tsx";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { assignableWorkspaceRoles } from "#/features/member/utils/workspaceRoleKeys.ts";
+import { toShareUrl } from "#/lib/shareUrl.ts";
 
 import { useAdminActions } from "../hooks/useAdminActions";
 
-import type { WorkspaceRoleKey } from "#/features/member/utils/workspaceRoleKeys";
+import type { WorkspaceRoleKey } from "#/features/member/utils/workspaceRoleKeys.ts";
 
 type IssuedInvitation = {
   email: string;

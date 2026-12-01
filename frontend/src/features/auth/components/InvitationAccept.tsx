@@ -4,11 +4,11 @@ import { useMutation, useQuery } from "@connectrpc/connect-query";
 import { getRouteApi } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { Link } from "#/components/ui/Link/Link";
-import { TextField } from "#/components/ui/TextField/TextField";
-import { useCompleteLogin } from "#/features/auth/hooks/useCompleteLogin";
-import { AuthService } from "#/gen/chat/v1/auth_service_pb";
-import { InvitationService } from "#/gen/chat/v1/invitation_service_pb";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { useCompleteLogin } from "#/features/auth/hooks/useCompleteLogin.ts";
+import { AuthService } from "#/gen/chat/v1/auth_service_pb.ts";
+import { InvitationService } from "#/gen/chat/v1/invitation_service_pb.ts";
 
 import { AuthCard } from "./AuthCard";
 import { AuthMethods } from "./AuthMethods";

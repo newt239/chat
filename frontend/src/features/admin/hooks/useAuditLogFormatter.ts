@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
 
-import { permissions } from "#/features/admin/utils/labels";
-import { workspaceRoles } from "#/features/member/utils/workspaceRoleKeys";
-import { AuditAction } from "#/gen/chat/v1/admin_service_pb";
+import { permissions } from "#/features/admin/utils/labels.ts";
+import { workspaceRoles } from "#/features/member/utils/workspaceRoleKeys.ts";
+import { AuditAction } from "#/gen/chat/v1/admin_service_pb.ts";
 
-import type { AuditLog } from "#/gen/chat/v1/admin_service_pb";
+import type { AuditLog } from "#/gen/chat/v1/admin_service_pb.ts";
 
 type Metadata = AuditLog["metadata"];
 

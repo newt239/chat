@@ -5,18 +5,18 @@ import { createStore, Provider } from "jotai";
 import { useTranslation } from "react-i18next";
 import { afterEach, describe, expect, test } from "vite-plus/test";
 
-import { UserPreferencesSchema } from "#/gen/chat/v1/user_pb";
+import { UserPreferencesSchema } from "#/gen/chat/v1/user_pb.ts";
 import {
   preferencesFromProto,
   preferencesToProto,
   storedPreferencesAtom,
-} from "#/providers/store/preferences";
-import { QueryWrapper } from "#/test/QueryWrapper";
+} from "#/providers/store/preferences.ts";
+import { QueryWrapper } from "#/test/QueryWrapper.tsx";
 
 import { useColorMode } from "./colorMode";
 import { ThemeProvider } from "./ThemeProvider";
 
-import type { Preferences } from "#/providers/store/preferences";
+import type { Preferences } from "#/providers/store/preferences.ts";
 
 const Probe = () => {
   const { t } = useTranslation();

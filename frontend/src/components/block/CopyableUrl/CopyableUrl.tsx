@@ -1,8 +1,8 @@
 import { IconCopy } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { copyWithToast } from "#/lib/clipboard";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { copyWithToast } from "#/lib/clipboard.ts";
 
 type CopyableUrlProps = {
   url: string;

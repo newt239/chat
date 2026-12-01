@@ -5,13 +5,13 @@ import { useNavigate } from "@tanstack/react-router";
 import { Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { Dialog } from "#/components/ui/Dialog/Dialog";
-import { Switch } from "#/components/ui/Switch/Switch";
-import { TextArea } from "#/components/ui/TextArea/TextArea";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { useChannels, useCreateChannel } from "#/features/channel/hooks/useChannel";
-import { ancestorPaths, validateChannelPath } from "#/features/channel/utils/channelPath";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
+import { Switch } from "#/components/ui/Switch/Switch.tsx";
+import { TextArea } from "#/components/ui/TextArea/TextArea.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { useChannels, useCreateChannel } from "#/features/channel/hooks/useChannel.ts";
+import { ancestorPaths, validateChannelPath } from "#/features/channel/utils/channelPath.ts";
 
 import { ChannelNameField } from "./ChannelNameField";
 

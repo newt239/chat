@@ -3,12 +3,12 @@ import { AnimatePresence, motion } from "motion/react";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { cn, focusRing } from "#/components/ui/styles/styles";
-import { Tooltip } from "#/components/ui/Tooltip/Tooltip";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
-import { usePreferences } from "#/hooks/usePreferences";
-import { transitions } from "#/lib/motion";
-import { myUserIdAtom } from "#/providers/store/auth";
+import { cn, focusRing } from "#/components/ui/styles/styles.ts";
+import { Tooltip } from "#/components/ui/Tooltip/Tooltip.tsx";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
+import { usePreferences } from "#/hooks/usePreferences.ts";
+import { transitions } from "#/lib/motion.ts";
+import { myUserIdAtom } from "#/providers/store/auth.ts";
 
 import { reactionPillClassName } from "../utils/reactionPillClassName";
 import { ReactionEmoji } from "./ReactionEmoji";

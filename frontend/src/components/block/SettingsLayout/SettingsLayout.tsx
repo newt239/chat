@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-import { PageHeader } from "#/components/block/PageHeader/PageHeader";
-import { useIsMobile } from "#/hooks/useMediaQuery";
+import { PageHeader } from "#/components/block/PageHeader/PageHeader.tsx";
+import { useIsMobile } from "#/hooks/useMediaQuery.ts";
 
 type SettingsLayoutProps = {
   icon: ReactNode;

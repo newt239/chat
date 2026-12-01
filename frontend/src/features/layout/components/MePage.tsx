@@ -5,18 +5,18 @@ import { useParams } from "@tanstack/react-router";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { PageHeader } from "#/components/block/PageHeader/PageHeader";
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { Link } from "#/components/ui/Link/Link";
-import { mobileNavTone, navItemClassName } from "#/components/ui/styles/navTone";
-import { cn, focusRing } from "#/components/ui/styles/styles";
-import { LogoutConfirmDialog } from "#/features/auth/components/LogoutConfirmDialog";
-import { InstallAppRow } from "#/features/layout/components/InstallAppRow";
-import { settingsSections } from "#/features/settings/schemas";
-import { settingsSectionIcons } from "#/features/settings/utils/sectionIcons";
-import { useMe } from "#/hooks/useMe";
-import { openPanel } from "#/lib/overlaySearch";
-import { isTauri } from "#/lib/platform/platform";
+import { PageHeader } from "#/components/block/PageHeader/PageHeader.tsx";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { mobileNavTone, navItemClassName } from "#/components/ui/styles/navTone.ts";
+import { cn, focusRing } from "#/components/ui/styles/styles.ts";
+import { LogoutConfirmDialog } from "#/features/auth/components/LogoutConfirmDialog.tsx";
+import { InstallAppRow } from "#/features/layout/components/InstallAppRow.tsx";
+import { settingsSections } from "#/features/settings/schemas.ts";
+import { settingsSectionIcons } from "#/features/settings/utils/sectionIcons.ts";
+import { useMe } from "#/hooks/useMe.ts";
+import { openPanel } from "#/lib/overlaySearch.ts";
+import { isTauri } from "#/lib/platform/platform.ts";
 
 const mobileSettingsSections = settingsSections.filter((section) => section !== "shortcuts");
 

@@ -3,9 +3,9 @@ import { useState } from "react";
 import { useMutation } from "@connectrpc/connect-query";
 import { useTranslation } from "react-i18next";
 
-import { TextField } from "#/components/ui/TextField/TextField";
-import { useCompleteLogin } from "#/features/auth/hooks/useCompleteLogin";
-import { AuthService } from "#/gen/chat/v1/auth_service_pb";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { useCompleteLogin } from "#/features/auth/hooks/useCompleteLogin.ts";
+import { AuthService } from "#/gen/chat/v1/auth_service_pb.ts";
 
 import { AuthCard } from "./AuthCard";
 import { AuthMethods } from "./AuthMethods";

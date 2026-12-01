@@ -1,7 +1,7 @@
 import { IconPhotoOff } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { cn } from "#/components/ui/styles/styles";
+import { cn } from "#/components/ui/styles/styles.ts";
 
 import { useAttachmentUrl } from "../hooks/useAttachmentUrl";
 

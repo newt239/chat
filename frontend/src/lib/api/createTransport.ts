@@ -1,6 +1,6 @@
 import { createConnectTransport } from "@connectrpc/connect-web";
 
-import { isTauri } from "#/lib/platform/platform";
+import { isTauri } from "#/lib/platform/platform.ts";
 
 import type { Interceptor } from "@connectrpc/connect";
 

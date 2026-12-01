@@ -2,13 +2,13 @@ import { IconPlus, IconX } from "@tabler/icons-react";
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { Menu } from "#/components/ui/Menu/Menu";
-import { MenuItem } from "#/components/ui/MenuItem/MenuItem";
-import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { openDialog } from "#/lib/overlaySearch";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { Menu } from "#/components/ui/Menu/Menu.tsx";
+import { MenuItem } from "#/components/ui/MenuItem/MenuItem.tsx";
+import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { openDialog } from "#/lib/overlaySearch.ts";
 
 import { useAppActions, useApps, useChannelApps } from "../hooks/useApps";
 import { AppRow } from "./AppRow";

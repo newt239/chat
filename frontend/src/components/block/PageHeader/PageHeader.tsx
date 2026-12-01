@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { BackButton } from "#/components/block/BackButton/BackButton";
+import { BackButton } from "#/components/block/BackButton/BackButton.tsx";
 
 type PageHeaderProps = {
   icon: ReactNode;

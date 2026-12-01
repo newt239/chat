@@ -1,13 +1,13 @@
 import { callUnaryMethod, createConnectQueryKey, useTransport } from "@connectrpc/connect-query";
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 
-import { ThreadService } from "#/gen/chat/v1/thread_service_pb";
+import { ThreadService } from "#/gen/chat/v1/thread_service_pb.ts";
 
 import type {
   ListParticipatingThreadsResponse,
   ParticipatingThread,
   ThreadCursor,
-} from "#/gen/chat/v1/thread_service_pb";
+} from "#/gen/chat/v1/thread_service_pb.ts";
 
 import type { InfiniteData } from "@tanstack/react-query";
 

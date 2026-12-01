@@ -3,16 +3,20 @@ import { useState } from "react";
 import { Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { Switch } from "#/components/ui/Switch/Switch";
-import { TextArea } from "#/components/ui/TextArea/TextArea";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { lastSegment, parentPath, validateChannelPath } from "#/features/channel/utils/channelPath";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Switch } from "#/components/ui/Switch/Switch.tsx";
+import { TextArea } from "#/components/ui/TextArea/TextArea.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import {
+  lastSegment,
+  parentPath,
+  validateChannelPath,
+} from "#/features/channel/utils/channelPath.ts";
 
 import { useUpdateChannel } from "../hooks/useChannel";
 import { ChannelNameField } from "./ChannelNameField";
 
-import type { Channel } from "#/gen/chat/v1/channel_service_pb";
+import type { Channel } from "#/gen/chat/v1/channel_service_pb.ts";
 
 type ChannelSettingsPanelProps = {
   workspaceId: string;

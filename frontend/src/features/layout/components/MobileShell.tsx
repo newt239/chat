@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 
 import { Outlet, useLocation, useMatches, useNavigate, useRouter } from "@tanstack/react-router";
 
-import { BackButton } from "#/components/block/BackButton/BackButton";
-import { DMsPage } from "#/features/channel/components/DMsPage";
-import { MentionsPage } from "#/features/inbox/components/MentionsPage";
-import { useVisualViewport } from "#/features/layout/hooks/useVisualViewport";
+import { BackButton } from "#/components/block/BackButton/BackButton.tsx";
+import { DMsPage } from "#/features/channel/components/DMsPage.tsx";
+import { MentionsPage } from "#/features/inbox/components/MentionsPage.tsx";
+import { useVisualViewport } from "#/features/layout/hooks/useVisualViewport.ts";
 
 import { useRightPanel } from "../hooks/useRightPanel";
 import { mobileTabs } from "../utils/mobileTabs";

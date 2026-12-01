@@ -1,4 +1,4 @@
-import { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb";
+import { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb.ts";
 
 // key は辞書 member.role.* のキーで、監査ログに載るロールの内部名でもある
 export const workspaceRoles = [

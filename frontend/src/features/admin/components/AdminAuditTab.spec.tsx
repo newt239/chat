@@ -9,12 +9,15 @@ import {
   AdminService,
   AuditAction,
   AuditLogSchema,
-} from "#/gen/chat/v1/admin_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+} from "#/gen/chat/v1/admin_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { AdminAuditTab } from "./AdminAuditTab";
 
-import type { ExportAuditLogsRequest, ListAuditLogsRequest } from "#/gen/chat/v1/admin_service_pb";
+import type {
+  ExportAuditLogsRequest,
+  ListAuditLogsRequest,
+} from "#/gen/chat/v1/admin_service_pb.ts";
 
 const createObjectURL = vi.fn((_blob: Blob) => "blob:audit");
 URL.createObjectURL = createObjectURL;

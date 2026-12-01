@@ -1,6 +1,6 @@
 import { fromDate, getDayOfWeek, toCalendarDate } from "@internationalized/date";
 
-import { atHourDaysLater } from "#/lib/zonedDate";
+import { atHourDaysLater } from "#/lib/zonedDate.ts";
 
 // 送信メニューの選択肢。日付はプロフィールのタイムゾーンで数え、月曜は今日が月曜でも翌週にする
 export const schedulePresets = (now: Date, timeZone: string) => {

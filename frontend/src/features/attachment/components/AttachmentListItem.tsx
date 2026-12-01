@@ -3,8 +3,8 @@ import { IconX } from "@tabler/icons-react";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { focusRing } from "#/components/ui/styles/styles";
-import { usePreferences } from "#/hooks/usePreferences";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+import { usePreferences } from "#/hooks/usePreferences.ts";
 
 import { FileIcon } from "./FileIcon";
 

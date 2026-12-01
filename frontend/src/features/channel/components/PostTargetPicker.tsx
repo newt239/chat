@@ -2,14 +2,14 @@ import { IconCheck, IconChevronDown, IconHash, IconLock } from "@tabler/icons-re
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Menu } from "#/components/ui/Menu/Menu";
-import { MenuItem } from "#/components/ui/MenuItem/MenuItem";
-import { focusRing } from "#/components/ui/styles/styles";
+import { Menu } from "#/components/ui/Menu/Menu.tsx";
+import { MenuItem } from "#/components/ui/MenuItem/MenuItem.tsx";
+import { focusRing } from "#/components/ui/styles/styles.ts";
 
 import { lastSegment } from "../utils/channelPath";
 import { relativePath } from "../utils/channelTree";
 
-import type { Channel } from "#/gen/chat/v1/channel_service_pb";
+import type { Channel } from "#/gen/chat/v1/channel_service_pb.ts";
 
 type PostTargetPickerProps = {
   parent: Channel;

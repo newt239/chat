@@ -1,8 +1,8 @@
 import { skipToken, useQuery } from "@connectrpc/connect-query";
 import { useAtomValue } from "jotai";
 
-import { UserService } from "#/gen/chat/v1/user_service_pb";
-import { sessionAtom } from "#/providers/store/auth";
+import { UserService } from "#/gen/chat/v1/user_service_pb.ts";
+import { sessionAtom } from "#/providers/store/auth.ts";
 
 /** ログイン中ユーザーのプロフィール。ログイン前に呼んでも取得しない */
 export const useMe = () => {

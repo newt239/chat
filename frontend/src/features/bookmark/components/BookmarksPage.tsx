@@ -2,10 +2,10 @@ import { IconBookmark } from "@tabler/icons-react";
 import { useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { PageHeader } from "#/components/block/PageHeader/PageHeader";
-import { EmptyState } from "#/components/ui/EmptyState/EmptyState";
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { MessageLinkCard } from "#/features/message/components/MessageLinkCard";
+import { PageHeader } from "#/components/block/PageHeader/PageHeader.tsx";
+import { EmptyState } from "#/components/ui/EmptyState/EmptyState.tsx";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { MessageLinkCard } from "#/features/message/components/MessageLinkCard.tsx";
 
 import { useBookmarks } from "../hooks/useBookmarks";
 

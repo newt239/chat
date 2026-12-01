@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { apiBaseUrl } from "#/lib/api/createTransport";
+import { apiBaseUrl } from "#/lib/api/createTransport.ts";
 
 const STORAGE_KEY = "google-oauth-pending";
 // ブラウザでの操作に時間がかかっても間に合い、古い要求は使わせない長さ

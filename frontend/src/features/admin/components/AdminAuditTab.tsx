@@ -8,21 +8,21 @@ import { keepPreviousData } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { Select } from "#/components/ui/Select/Select";
-import { cn } from "#/components/ui/styles/styles";
-import { TextField } from "#/components/ui/TextField/TextField";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { useAdminActions } from "#/features/admin/hooks/useAdminActions";
-import { auditPeriodValues } from "#/features/admin/schemas";
-import { auditActions } from "#/features/admin/utils/labels";
-import { AdminService } from "#/gen/chat/v1/admin_service_pb";
-import { usePreferences } from "#/hooks/usePreferences";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { Select } from "#/components/ui/Select/Select.tsx";
+import { cn } from "#/components/ui/styles/styles.ts";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { useAdminActions } from "#/features/admin/hooks/useAdminActions.ts";
+import { auditPeriodValues } from "#/features/admin/schemas.ts";
+import { auditActions } from "#/features/admin/utils/labels.ts";
+import { AdminService } from "#/gen/chat/v1/admin_service_pb.ts";
+import { usePreferences } from "#/hooks/usePreferences.ts";
 
 import { AuditLogTable } from "./AuditLogTable";
 
-import type { adminSearchSchema } from "#/features/admin/schemas";
-import type { AdminMember } from "#/gen/chat/v1/admin_service_pb";
+import type { adminSearchSchema } from "#/features/admin/schemas.ts";
+import type { AdminMember } from "#/gen/chat/v1/admin_service_pb.ts";
 
 import type { z } from "zod";
 

@@ -4,12 +4,12 @@ import { IconAt, IconEdit, IconTrash } from "@tabler/icons-react";
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog";
-import { Button } from "#/components/ui/Button/Button";
-import { LinkButton } from "#/components/ui/LinkButton/LinkButton";
-import { useIsWorkspaceAdmin } from "#/hooks/useIsWorkspaceAdmin";
-import { copyWithToast } from "#/lib/clipboard";
-import { closePanel, openDialog } from "#/lib/overlaySearch";
+import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog.tsx";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { LinkButton } from "#/components/ui/LinkButton/LinkButton.tsx";
+import { useIsWorkspaceAdmin } from "#/hooks/useIsWorkspaceAdmin.ts";
+import { copyWithToast } from "#/lib/clipboard.ts";
+import { closePanel, openDialog } from "#/lib/overlaySearch.ts";
 
 import { useUserGroupActions, useUserGroups } from "../hooks/useUserGroups";
 import { UserGroupMembers } from "./UserGroupMembers";

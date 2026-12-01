@@ -1,13 +1,13 @@
 import { useParams } from "@tanstack/react-router";
 
-import { ChannelHeader } from "#/features/channel/components/ChannelHeader";
-import { JoinChannelBar } from "#/features/channel/components/JoinChannelBar";
-import { useChannelById } from "#/features/channel/hooks/useChannelById";
-import { useViewChannel } from "#/features/channel/hooks/useChannelViewers";
-import { useDMs } from "#/features/channel/hooks/useDM";
-import { MessageInput } from "#/features/message/components/MessageInput";
-import { MessagePanel } from "#/features/message/components/MessagePanel";
-import { TypingIndicator } from "#/features/message/components/TypingIndicator";
+import { ChannelHeader } from "#/features/channel/components/ChannelHeader.tsx";
+import { JoinChannelBar } from "#/features/channel/components/JoinChannelBar.tsx";
+import { useChannelById } from "#/features/channel/hooks/useChannelById.ts";
+import { useViewChannel } from "#/features/channel/hooks/useChannelViewers.ts";
+import { useDMs } from "#/features/channel/hooks/useDM.ts";
+import { MessageInput } from "#/features/message/components/MessageInput.tsx";
+import { MessagePanel } from "#/features/message/components/MessagePanel.tsx";
+import { TypingIndicator } from "#/features/message/components/TypingIndicator.tsx";
 
 export const ChannelPage = () => {
   const { workspaceId, channelId } = useParams({ from: "/app/$workspaceId/$channelId" });

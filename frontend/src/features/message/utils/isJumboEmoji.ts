@@ -1,4 +1,4 @@
-import { CUSTOM_EMOJI_IN_TEXT } from "#/features/customEmoji/utils/customEmoji";
+import { CUSTOM_EMOJI_IN_TEXT } from "#/features/customEmoji/utils/customEmoji.ts";
 
 const MAX_EMOJI = 8;
 // 絵文字・肌の色・国旗・異体字セレクタ・ZWJ・キーキャップと空白だけの文字列

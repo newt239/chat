@@ -5,11 +5,11 @@ import { useAtom } from "jotai";
 import { AnimatePresence, motion } from "motion/react";
 import { Button } from "react-aria-components";
 
-import { IconButton } from "#/components/ui/IconButton/IconButton";
-import { navIconButtonClassName } from "#/components/ui/styles/navTone";
-import { focusRing } from "#/components/ui/styles/styles";
-import { collapsedSidebarSectionsAtom } from "#/features/layout/atoms";
-import { transitions } from "#/lib/motion";
+import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { navIconButtonClassName } from "#/components/ui/styles/navTone.ts";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+import { collapsedSidebarSectionsAtom } from "#/features/layout/atoms.ts";
+import { transitions } from "#/lib/motion.ts";
 
 type SidebarSectionProps = {
   id: string;

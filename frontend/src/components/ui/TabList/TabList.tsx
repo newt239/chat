@@ -1,6 +1,6 @@
 import { TabList as AriaTabList } from "react-aria-components";
 
-import { withBaseClassName } from "#/components/ui/styles/styles";
+import { withBaseClassName } from "#/components/ui/styles/styles.ts";
 
 import type { TabListProps } from "react-aria-components";
 

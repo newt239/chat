@@ -2,9 +2,9 @@ import { createConnectQueryKey, useMutation, useQuery } from "@connectrpc/connec
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { BookmarkService } from "#/gen/chat/v1/bookmark_service_pb";
-import { toastError } from "#/lib/toastError";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { BookmarkService } from "#/gen/chat/v1/bookmark_service_pb.ts";
+import { toastError } from "#/lib/toastError.ts";
 
 export const useBookmarks = (workspaceId: string) =>
   useQuery(

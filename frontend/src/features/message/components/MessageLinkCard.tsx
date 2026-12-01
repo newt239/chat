@@ -1,12 +1,12 @@
-import { Avatar } from "#/components/ui/Avatar/Avatar";
-import { Link } from "#/components/ui/Link/Link";
-import { useDisplayName } from "#/features/member/hooks/useDisplayName";
-import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory";
-import { useDateFormat } from "#/hooks/useDateFormat";
-import { messageLocation } from "#/lib/messageLocation";
-import { toDate } from "#/lib/timestamp";
+import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
+import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory.ts";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
+import { messageLocation } from "#/lib/messageLocation.ts";
+import { toDate } from "#/lib/timestamp.ts";
 
-import type { Message } from "#/gen/chat/v1/message_pb";
+import type { Message } from "#/gen/chat/v1/message_pb.ts";
 
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 

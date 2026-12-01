@@ -2,24 +2,24 @@ import { IconHash } from "@tabler/icons-react";
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { Skeleton } from "#/components/ui/Skeleton/Skeleton";
-import { ChannelChip } from "#/features/channel/components/ChannelChip";
-import { useChannelAggregation } from "#/features/channel/hooks/useChannelAggregation";
-import { useChannelTimeline } from "#/features/message/hooks/useChannelTimeline";
-import { useMessagePages } from "#/features/message/hooks/useMessagePages";
-import { useMessageViewportDetection } from "#/features/message/hooks/useMessageViewportDetection";
-import { startOfDateKey } from "#/features/message/utils/dateJump";
-import { buildTimelineRows } from "#/features/message/utils/timelineRows";
-import { useDateFormat } from "#/hooks/useDateFormat";
-import { usePreferences } from "#/hooks/usePreferences";
-import { toDate } from "#/lib/timestamp";
+import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
+import { ChannelChip } from "#/features/channel/components/ChannelChip.tsx";
+import { useChannelAggregation } from "#/features/channel/hooks/useChannelAggregation.ts";
+import { useChannelTimeline } from "#/features/message/hooks/useChannelTimeline.ts";
+import { useMessagePages } from "#/features/message/hooks/useMessagePages.ts";
+import { useMessageViewportDetection } from "#/features/message/hooks/useMessageViewportDetection.ts";
+import { startOfDateKey } from "#/features/message/utils/dateJump.ts";
+import { buildTimelineRows } from "#/features/message/utils/timelineRows.ts";
+import { useDateFormat } from "#/hooks/useDateFormat.ts";
+import { usePreferences } from "#/hooks/usePreferences.ts";
+import { toDate } from "#/lib/timestamp.ts";
 
 import { AggregatedSystemMessageItem } from "./AggregatedSystemMessageItem";
 import { MessageItem } from "./MessageItem";
 import { MessageList } from "./MessageList";
 import { SystemMessageItem } from "./SystemMessageItem";
 
-import type { Message, SystemMessage } from "#/gen/chat/v1/message_pb";
+import type { Message, SystemMessage } from "#/gen/chat/v1/message_pb.ts";
 
 type MessagePanelProps = {
   workspaceId: string;

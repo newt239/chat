@@ -1,7 +1,7 @@
 import { IconBell } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { IconToggleButton } from "#/components/ui/IconToggleButton/IconToggleButton";
+import { IconToggleButton } from "#/components/ui/IconToggleButton/IconToggleButton.tsx";
 
 import { useToggleThreadFollow } from "../hooks/useToggleThreadFollow";
 

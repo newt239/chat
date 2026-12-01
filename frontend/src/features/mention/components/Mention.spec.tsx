@@ -2,9 +2,9 @@ import { create } from "@bufbuild/protobuf";
 import { screen } from "@testing-library/react";
 import { describe, expect, test } from "vite-plus/test";
 
-import { UserGroupSchema, UserGroupService } from "#/gen/chat/v1/user_group_service_pb";
-import { WorkspaceMemberSchema, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { UserGroupSchema, UserGroupService } from "#/gen/chat/v1/user_group_service_pb.ts";
+import { WorkspaceMemberSchema, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { Mention } from "./Mention";
 

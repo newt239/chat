@@ -4,16 +4,16 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
 
-import { AdminMemberSchema } from "#/gen/chat/v1/admin_service_pb";
-import { WorkspaceRole, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
-import { currentUser, renderWithProviders } from "#/test/renderWithProviders";
+import { AdminMemberSchema } from "#/gen/chat/v1/admin_service_pb.ts";
+import { WorkspaceRole, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { currentUser, renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { AdminMembersTab } from "./AdminMembersTab";
 
 import type {
   RemoveMemberRequest,
   UpdateMemberRoleRequest,
-} from "#/gen/chat/v1/workspace_service_pb";
+} from "#/gen/chat/v1/workspace_service_pb.ts";
 
 const members = [
   create(AdminMemberSchema, {

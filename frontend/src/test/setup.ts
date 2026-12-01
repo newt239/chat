@@ -2,7 +2,7 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import { afterEach, vi } from "vite-plus/test";
 
-import "#/lib/i18n";
+import "#/lib/i18n.ts";
 
 // jsdom は matchMedia を実装していないため、どのメディアクエリにも一致しない実装で置き換える
 vi.stubGlobal("matchMedia", (query: string) => ({

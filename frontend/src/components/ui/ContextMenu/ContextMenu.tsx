@@ -3,7 +3,7 @@ import type { MouseEvent, ReactNode } from "react";
 
 import { Menu as AriaMenu, Popover } from "react-aria-components";
 
-import { cn, overlayStyles } from "#/components/ui/styles/styles";
+import { cn, overlayStyles } from "#/components/ui/styles/styles.ts";
 
 type Point = { x: number; y: number };
 

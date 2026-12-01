@@ -8,9 +8,9 @@ import {
   ColorMode,
   NotificationLevel,
   UserPreferencesSchema,
-} from "#/gen/chat/v1/user_pb";
+} from "#/gen/chat/v1/user_pb.ts";
 
-import type { UserPreferences } from "#/gen/chat/v1/user_pb";
+import type { UserPreferences } from "#/gen/chat/v1/user_pb.ts";
 
 import type { ColorModePreference } from "@chat/design-tokens/theme";
 

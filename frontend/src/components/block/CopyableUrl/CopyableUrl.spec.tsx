@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vite-plus/test";
 
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { CopyableUrl } from "./CopyableUrl";
 

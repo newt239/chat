@@ -1,6 +1,6 @@
 import { useQuery } from "@connectrpc/connect-query";
 
-import { PinService } from "#/gen/chat/v1/pin_service_pb";
+import { PinService } from "#/gen/chat/v1/pin_service_pb.ts";
 
 /** ヘッダーのバッジに出す件数。ピンの操作や WebSocket のイベントで一覧ごと invalidate して更新する */
 export const usePinCount = (channelId: string) =>

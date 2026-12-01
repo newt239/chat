@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
-import { Link } from "#/components/ui/Link/Link";
-import { Tooltip } from "#/components/ui/Tooltip/Tooltip";
+import { Link } from "#/components/ui/Link/Link.tsx";
+import { Tooltip } from "#/components/ui/Tooltip/Tooltip.tsx";
 
 import { navShortcuts } from "../utils/navShortcuts";
 

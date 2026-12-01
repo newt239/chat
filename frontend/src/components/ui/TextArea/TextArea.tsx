@@ -1,6 +1,6 @@
 import { TextArea as AriaTextArea, TextField as AriaTextField, Label } from "react-aria-components";
 
-import { cn, fieldStyles, withBaseClassName } from "#/components/ui/styles/styles";
+import { cn, fieldStyles, withBaseClassName } from "#/components/ui/styles/styles.ts";
 
 import type { TextFieldProps as AriaTextFieldProps } from "react-aria-components";
 

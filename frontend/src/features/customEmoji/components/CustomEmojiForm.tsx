@@ -5,9 +5,9 @@ import { IconPhoto } from "@tabler/icons-react";
 import { FileTrigger, Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { TextField } from "#/components/ui/TextField/TextField";
-import { toast } from "#/components/ui/ToastRegion/toast";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
 
 import { useCustomEmojiActions } from "../hooks/useCustomEmojiActions";
 import { toCustomEmojiValue } from "../utils/customEmoji";

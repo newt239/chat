@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { Menu as AriaMenu, Popover, SubmenuTrigger } from "react-aria-components";
 
-import { cn, overlayStyles } from "#/components/ui/styles/styles";
+import { cn, overlayStyles } from "#/components/ui/styles/styles.ts";
 
 import { MenuItem } from "../MenuItem/MenuItem";
 

@@ -1,11 +1,11 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "#/components/ui/Button/Button";
-import { LinkButton } from "#/components/ui/LinkButton/LinkButton";
-import { useWorkspaceMutation, useWorkspaces } from "#/features/workspace/hooks/useWorkspace";
-import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb";
-import { useMe } from "#/hooks/useMe";
+import { Button } from "#/components/ui/Button/Button.tsx";
+import { LinkButton } from "#/components/ui/LinkButton/LinkButton.tsx";
+import { useWorkspaceMutation, useWorkspaces } from "#/features/workspace/hooks/useWorkspace.ts";
+import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { useMe } from "#/hooks/useMe.ts";
 
 type JoinAsMemberProps = {
   workspaceId: string;

@@ -1,17 +1,17 @@
 import { useAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 
-import { SegmentedControl } from "#/components/ui/SegmentedControl/SegmentedControl";
-import { Switch } from "#/components/ui/Switch/Switch";
-import { toast } from "#/components/ui/ToastRegion/toast";
-import { notificationPreferencesAtom } from "#/features/notification/atoms";
-import { usePushNotifications } from "#/features/notification/hooks/usePushNotifications";
+import { SegmentedControl } from "#/components/ui/SegmentedControl/SegmentedControl.tsx";
+import { Switch } from "#/components/ui/Switch/Switch.tsx";
+import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { notificationPreferencesAtom } from "#/features/notification/atoms.ts";
+import { usePushNotifications } from "#/features/notification/hooks/usePushNotifications.ts";
 import {
   isNotificationSupported,
   requestNotificationPermission,
-} from "#/features/notification/utils/notify";
-import { usePreferences, useUpdatePreferences } from "#/hooks/usePreferences";
-import { notificationLevels } from "#/providers/store/preferences";
+} from "#/features/notification/utils/notify.ts";
+import { usePreferences, useUpdatePreferences } from "#/hooks/usePreferences.ts";
+import { notificationLevels } from "#/providers/store/preferences.ts";
 
 import { SettingRow } from "./SettingRow";
 

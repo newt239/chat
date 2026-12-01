@@ -1,6 +1,6 @@
 import { FieldError, Group, Input, Label, Text, TextField } from "react-aria-components";
 
-import { cn, fieldStyles } from "#/components/ui/styles/styles";
+import { cn, fieldStyles } from "#/components/ui/styles/styles.ts";
 
 type ChannelNameFieldProps = {
   label: string;

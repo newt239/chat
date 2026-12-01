@@ -1,9 +1,9 @@
-import { useChannelById } from "#/features/channel/hooks/useChannelById";
-import { relativePath } from "#/features/channel/utils/channelTree";
+import { useChannelById } from "#/features/channel/hooks/useChannelById.ts";
+import { relativePath } from "#/features/channel/utils/channelTree.ts";
 
 import { SystemMessageItem } from "./SystemMessageItem";
 
-import type { SystemMessage } from "#/gen/chat/v1/message_pb";
+import type { SystemMessage } from "#/gen/chat/v1/message_pb.ts";
 
 type AggregatedSystemMessageItemProps = {
   workspaceId: string;

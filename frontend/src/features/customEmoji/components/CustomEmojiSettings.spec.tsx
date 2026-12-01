@@ -2,13 +2,13 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vite-plus/test";
 
-import { CustomEmojiService } from "#/gen/chat/v1/custom_emoji_service_pb";
-import { Permission, PermissionService } from "#/gen/chat/v1/permission_service_pb";
-import { renderWithProviders } from "#/test/renderWithProviders";
+import { CustomEmojiService } from "#/gen/chat/v1/custom_emoji_service_pb.ts";
+import { Permission, PermissionService } from "#/gen/chat/v1/permission_service_pb.ts";
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { CustomEmojiSettings } from "./CustomEmojiSettings";
 
-import type { DeleteCustomEmojiRequest } from "#/gen/chat/v1/custom_emoji_service_pb";
+import type { DeleteCustomEmojiRequest } from "#/gen/chat/v1/custom_emoji_service_pb.ts";
 
 const setup = (myPermissions: Permission[]) => {
   const deleted: DeleteCustomEmojiRequest[] = [];
