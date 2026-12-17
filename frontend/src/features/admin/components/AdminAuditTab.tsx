@@ -46,7 +46,11 @@ const toLocalDateTime = (date: Date) =>
 const parseLocalDateTime = (value: string | undefined) =>
   value === undefined ? undefined : new Date(value);
 
-// 終了は含まない（until 未満）。プリセットの起点は選んだときに since へ保存し、URL にないときだけ分単位に丸めた現在から求める
+// 既定の起点を安定させるため、現在を時間単位に丸めてから期間を引く
+const presetStart = (duration: number) =>
+  new Date(Math.floor(Date.now() / 3_600_000) * 3_600_000 - duration);
+
+// 終了は含まない（until 未満）。プリセットの起点は選んだときに since へ保存し、URL にないときだけ presetStart で求める
 const auditRange = (search: AdminSearch) => {
   const period = search.period ?? "month";
   if (period === "custom") {
@@ -56,10 +60,7 @@ const auditRange = (search: AdminSearch) => {
   if (duration === null) {
     return { since: undefined, until: undefined };
   }
-  const since =
-    parseLocalDateTime(search.since) ??
-    new Date(Math.floor(Date.now() / 60_000) * 60_000 - duration);
-  return { since, until: undefined };
+  return { since: parseLocalDateTime(search.since) ?? presetStart(duration), until: undefined };
 };
 
 type AdminAuditTabProps = {
@@ -140,22 +141,17 @@ export const AdminAuditTab = ({ workspaceId, members }: AdminAuditTabProps) => {
             value={period}
             onChange={(value) => {
               // 日時の指定に切り替えたときは、それまでの期間を初期値にする
-              updateSearch(
-                value === "custom"
-                  ? {
-                      period: value,
-                      since: toLocalDateTime(since ?? new Date(Date.now() - presetDurations.month)),
-                      until: undefined,
-                    }
-                  : {
-                      period: value,
-                      since:
-                        presetDurations[value] === null
-                          ? undefined
-                          : toLocalDateTime(new Date(Date.now() - presetDurations[value])),
-                      until: undefined,
-                    },
-              );
+              const duration = value === "custom" ? null : presetDurations[value];
+              updateSearch({
+                period: value,
+                since:
+                  value === "custom"
+                    ? toLocalDateTime(since ?? presetStart(presetDurations.month))
+                    : duration === null
+                      ? undefined
+                      : toLocalDateTime(presetStart(duration)),
+                until: undefined,
+              });
             }}
             options={auditPeriodValues.map((value) => ({
               label: t(`admin.audit.periods.${value}`),

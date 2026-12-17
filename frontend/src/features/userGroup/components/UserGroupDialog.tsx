@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
+import { Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "#/components/ui/Button/Button.tsx";
 import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
 import { TextField } from "#/components/ui/TextField/TextField.tsx";
 import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { formField } from "#/lib/formField.ts";
 
 import { useUserGroupActions } from "../hooks/useUserGroups";
 
@@ -22,34 +24,10 @@ type UserGroupDialogProps = {
 export const UserGroupDialog = ({ workspaceId, group, onClose }: UserGroupDialogProps) => {
   const { t } = useTranslation();
   const { create, update } = useUserGroupActions();
+  const formId = useId();
+  // 名前の入力例を入力中の名前で出す
   const [name, setName] = useState(group?.name ?? "");
-  const [description, setDescription] = useState(group?.description ?? "");
   const failed = [create, update].find((mutation) => mutation.isError);
-
-  const save = () => {
-    const input = { description: description.trim(), name: name.trim() };
-    if (group) {
-      update.mutate(
-        { ...input, groupId: group.id },
-        {
-          onSuccess: () => {
-            toast(t("userGroup.updated", { name: input.name }));
-            onClose(group.id);
-          },
-        },
-      );
-      return;
-    }
-    create.mutate(
-      { ...input, workspaceId },
-      {
-        onSuccess: ({ userGroup }) => {
-          toast(t("userGroup.created", { name: input.name }));
-          onClose(userGroup?.id ?? null);
-        },
-      },
-    );
-  };
 
   return (
     <Dialog
@@ -68,25 +46,63 @@ export const UserGroupDialog = ({ workspaceId, group, onClose }: UserGroupDialog
           >
             {t("common.cancel")}
           </Button>
-          <Button
-            isDisabled={name.trim().length === 0}
-            isPending={create.isPending || update.isPending}
-            onPress={save}
-          >
+          <Button type="submit" form={formId} isPending={create.isPending || update.isPending}>
             {t(group ? "common.save" : "userGroup.create")}
           </Button>
         </>
       }
     >
-      <TextField
-        label={t("userGroup.name")}
-        placeholder={t("userGroup.createPlaceholder")}
-        description={t("userGroup.nameHint", { name: name.trim() || "group" })}
-        value={name}
-        onChange={setName}
-        isRequired
-      />
-      <TextField label={t("userGroup.description")} value={description} onChange={setDescription} />
+      <Form
+        id={formId}
+        className="flex flex-col gap-3"
+        onSubmit={(event) => {
+          event.preventDefault();
+          const data = new FormData(event.currentTarget);
+          const input = {
+            description: formField(data, "description").trim(),
+            name: formField(data, "name").trim(),
+          };
+          if (input.name === "") {
+            return;
+          }
+          if (group) {
+            update.mutate(
+              { ...input, groupId: group.id },
+              {
+                onSuccess: () => {
+                  toast(t("userGroup.updated", { name: input.name }));
+                  onClose(group.id);
+                },
+              },
+            );
+            return;
+          }
+          create.mutate(
+            { ...input, workspaceId },
+            {
+              onSuccess: ({ userGroup }) => {
+                toast(t("userGroup.created", { name: input.name }));
+                onClose(userGroup?.id ?? null);
+              },
+            },
+          );
+        }}
+      >
+        <TextField
+          name="name"
+          label={t("userGroup.name")}
+          placeholder={t("userGroup.createPlaceholder")}
+          description={t("userGroup.nameHint", { name: name.trim() || "group" })}
+          defaultValue={group?.name}
+          onChange={setName}
+          isRequired
+        />
+        <TextField
+          name="description"
+          label={t("userGroup.description")}
+          defaultValue={group?.description}
+        />
+      </Form>
       {failed && <p className="m-0 text-caption text-danger">{failed.error.message}</p>}
     </Dialog>
   );

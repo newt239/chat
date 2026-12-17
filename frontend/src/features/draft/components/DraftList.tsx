@@ -9,7 +9,7 @@ import { useConversationLabel } from "#/features/channel/hooks/useConversationLa
 import { DraftService } from "#/gen/chat/v1/draft_service_pb.ts";
 import { toastError } from "#/lib/toastError.ts";
 
-import { useDeleteDraft } from "../hooks/useDeleteDraft";
+import { useDraftMutation } from "../hooks/useDraftMutation";
 import { DraftListItem } from "./DraftListItem";
 
 type DraftListProps = {
@@ -24,7 +24,7 @@ export const DraftList = ({ workspaceId }: DraftListProps) => {
     { select: (res) => res.drafts },
   );
   const labelOf = useConversationLabel(workspaceId);
-  const deleteDraft = useDeleteDraft();
+  const deleteDraft = useDraftMutation(DraftService.method.deleteDraft);
 
   if (isLoading) {
     return (

@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 
+import { Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
 import { CopyableUrl } from "#/components/block/CopyableUrl/CopyableUrl.tsx";
@@ -15,6 +16,7 @@ import { useChannels } from "#/features/channel/hooks/useChannel.ts";
 import { AppPermission } from "#/gen/chat/v1/app_service_pb.ts";
 import { ImagePurpose } from "#/gen/chat/v1/image_service_pb.ts";
 import { apiBaseUrl } from "#/lib/api/createTransport.ts";
+import { formField } from "#/lib/formField.ts";
 
 import { useAppActions } from "../hooks/useApps";
 
@@ -45,8 +47,9 @@ const appWebhookUrl = (appId: string, token: string) =>
 export const AppDialog = ({ workspaceId, app, initialChannelId, onClose }: AppDialogProps) => {
   const { t } = useTranslation();
   const { data: channels = [] } = useChannels(workspaceId);
+  const formId = useId();
+  // アイコンの頭文字に使うため、名前だけは入力中の値を持つ
   const [name, setName] = useState(app?.name ?? "");
-  const [description, setDescription] = useState(app?.description ?? "");
   const [avatarUrl, setAvatarUrl] = useState(app?.avatarUrl ?? "");
   const [permissions, setPermissions] = useState<AppPermission[]>(
     app?.permissions ?? [AppPermission.POST_JOINED_CHANNELS],
@@ -54,15 +57,11 @@ export const AppDialog = ({ workspaceId, app, initialChannelId, onClose }: AppDi
   const [defaultChannelId, setDefaultChannelId] = useState(
     app ? (app.defaultChannelId ?? NO_CHANNEL) : (initialChannelId ?? NO_CHANNEL),
   );
-  const [outgoingUrl, setOutgoingUrl] = useState(app?.outgoingUrl ?? "");
-  const [isSubmitted, setIsSubmitted] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   // 発行・再発行した直後だけ URL を表示する。サーバーはトークンをハッシュでしか持たないため再表示できない
   const [revealedUrl, setRevealedUrl] = useState<string | null>(null);
   const { create, regenerate, remove, update } = useAppActions();
-  const trimmedName = name.trim();
   const hasOutgoing = permissions.includes(AppPermission.OUTGOING_WEBHOOK);
-  const isOutgoingMissing = hasOutgoing && outgoingUrl.trim() === "";
   const failed = [create, update, regenerate, remove].find((mutation) => mutation.isError);
   // DM には参加できないため、投稿先には公開・非公開チャンネルだけを出す
   const channelOptions = [
@@ -76,17 +75,13 @@ export const AppDialog = ({ workspaceId, app, initialChannelId, onClose }: AppDi
     );
   };
 
-  const save = () => {
-    setIsSubmitted(true);
-    if (trimmedName === "" || isOutgoingMissing) {
-      return;
-    }
+  const save = (data: FormData) => {
     const settings = {
       avatarUrl: avatarUrl || undefined,
       defaultChannelId: defaultChannelId || undefined,
-      description: description.trim() || undefined,
-      name: trimmedName,
-      outgoingUrl: hasOutgoing ? outgoingUrl.trim() : undefined,
+      description: formField(data, "description").trim() || undefined,
+      name: formField(data, "name").trim(),
+      outgoingUrl: hasOutgoing ? formField(data, "outgoingUrl").trim() : undefined,
       permissions,
     };
     if (app) {
@@ -158,80 +153,90 @@ export const AppDialog = ({ workspaceId, app, initialChannelId, onClose }: AppDi
           <Button variant="secondary" onPress={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button isPending={create.isPending || update.isPending} onPress={save}>
+          <Button type="submit" form={formId} isPending={create.isPending || update.isPending}>
             {app ? t("common.save") : t("app.submit")}
           </Button>
         </>
       }
     >
       <p className="m-0 text-caption text-muted">{t("app.hint")}</p>
-      <TextField
-        label={t("app.name")}
-        placeholder={t("app.namePlaceholder")}
-        value={name}
-        onChange={setName}
-        isRequired
-        maxLength={80}
-        errorMessage={isSubmitted && trimmedName === "" ? t("app.nameRequired") : undefined}
-      />
-      <TextField
-        label={t("app.description")}
-        value={description}
-        onChange={setDescription}
-        maxLength={500}
-      />
-      <IconImageField
-        label={t("app.avatar")}
-        name={trimmedName || t("app.namePlaceholder")}
-        value={avatarUrl}
-        onChange={setAvatarUrl}
-        purpose={ImagePurpose.APP_ICON}
-        workspaceId={workspaceId}
-      />
-      <fieldset className="m-0 flex flex-col gap-1.5 border-0 p-0">
-        <legend className="mb-1 text-xs font-semibold text-muted">
-          {t("app.permissions.label")}
-        </legend>
-        {appPermissionKeys.map(([permission, key]) => (
-          <Checkbox
-            key={key}
-            isSelected={permissions.includes(permission)}
-            onChange={(isSelected) => {
-              togglePermission(permission, isSelected);
-            }}
-          >
-            <span className="flex flex-col">
-              {t(`app.permissions.${key}`)}
-              <small className="text-caption text-muted">{t(`app.permissions.${key}Hint`)}</small>
-            </span>
-          </Checkbox>
-        ))}
-      </fieldset>
-      {hasOutgoing && (
+      <Form
+        id={formId}
+        className="flex flex-col gap-3"
+        onSubmit={(event) => {
+          event.preventDefault();
+          save(new FormData(event.currentTarget));
+        }}
+      >
         <TextField
-          label={t("app.outgoingUrl")}
-          placeholder="https://example.com/webhook"
-          type="url"
-          value={outgoingUrl}
-          onChange={setOutgoingUrl}
+          name="name"
+          label={t("app.name")}
+          placeholder={t("app.namePlaceholder")}
+          defaultValue={app?.name}
+          onChange={setName}
           isRequired
-          errorMessage={isSubmitted && isOutgoingMissing ? t("app.outgoingUrlRequired") : undefined}
+          maxLength={80}
+          validate={(value) => (value.trim() === "" ? t("app.nameRequired") : null)}
         />
-      )}
-      {app?.outgoingSecret && (
-        <div className="flex flex-col gap-1">
-          <span className="text-xs font-semibold text-muted">{t("app.outgoingSecret")}</span>
-          <CopyableUrl url={app.outgoingSecret} />
-          <small className="text-caption text-muted">{t("app.outgoingSecretHint")}</small>
-        </div>
-      )}
-      <Select
-        label={t("app.defaultChannel")}
-        description={t("app.defaultChannelHint")}
-        options={channelOptions}
-        value={defaultChannelId}
-        onChange={setDefaultChannelId}
-      />
+        <TextField
+          name="description"
+          label={t("app.description")}
+          defaultValue={app?.description}
+          maxLength={500}
+        />
+        <IconImageField
+          label={t("app.avatar")}
+          name={name.trim() || t("app.namePlaceholder")}
+          value={avatarUrl}
+          onChange={setAvatarUrl}
+          purpose={ImagePurpose.APP_ICON}
+          workspaceId={workspaceId}
+        />
+        <fieldset className="m-0 flex flex-col gap-1.5 border-0 p-0">
+          <legend className="mb-1 text-xs font-semibold text-muted">
+            {t("app.permissions.label")}
+          </legend>
+          {appPermissionKeys.map(([permission, key]) => (
+            <Checkbox
+              key={key}
+              isSelected={permissions.includes(permission)}
+              onChange={(isSelected) => {
+                togglePermission(permission, isSelected);
+              }}
+            >
+              <span className="flex flex-col">
+                {t(`app.permissions.${key}`)}
+                <small className="text-caption text-muted">{t(`app.permissions.${key}Hint`)}</small>
+              </span>
+            </Checkbox>
+          ))}
+        </fieldset>
+        {hasOutgoing && (
+          <TextField
+            name="outgoingUrl"
+            label={t("app.outgoingUrl")}
+            placeholder="https://example.com/webhook"
+            type="url"
+            defaultValue={app?.outgoingUrl}
+            isRequired
+            validate={(value) => (value.trim() === "" ? t("app.outgoingUrlRequired") : null)}
+          />
+        )}
+        {app?.outgoingSecret && (
+          <div className="flex flex-col gap-1">
+            <span className="text-xs font-semibold text-muted">{t("app.outgoingSecret")}</span>
+            <CopyableUrl url={app.outgoingSecret} />
+            <small className="text-caption text-muted">{t("app.outgoingSecretHint")}</small>
+          </div>
+        )}
+        <Select
+          label={t("app.defaultChannel")}
+          description={t("app.defaultChannelHint")}
+          options={channelOptions}
+          value={defaultChannelId}
+          onChange={setDefaultChannelId}
+        />
+      </Form>
       {app && (
         <Button
           variant="secondary"

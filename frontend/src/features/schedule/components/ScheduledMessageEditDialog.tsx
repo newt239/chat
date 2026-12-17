@@ -1,10 +1,9 @@
-import { useState } from "react";
-
 import { timestampFromDate } from "@bufbuild/protobuf/wkt";
 import { useTranslation } from "react-i18next";
 
 import { TextArea } from "#/components/ui/TextArea/TextArea.tsx";
 import { useMentionCodec } from "#/features/mention/hooks/useMentionCodec.ts";
+import { formField } from "#/lib/formField.ts";
 import { toDate } from "#/lib/timestamp.ts";
 
 import { useScheduledMessageActions } from "../hooks/useScheduledMessages";
@@ -25,7 +24,6 @@ export const ScheduledMessageEditDialog = ({
   const { t } = useTranslation();
   const { decode, encode } = useMentionCodec();
   const { update } = useScheduledMessageActions();
-  const [body, setBody] = useState(() => decode(message.body));
 
   return (
     <ScheduleDialog
@@ -33,14 +31,23 @@ export const ScheduledMessageEditDialog = ({
       title={t("schedule.list.editTitle")}
       initialDate={toDate(message.scheduledAt)}
       isPending={update.isPending}
-      onConfirm={(scheduledAt) => {
+      onConfirm={(scheduledAt, formData) => {
         update.mutate(
-          { body: encode(body), id: message.id, scheduledAt: timestampFromDate(scheduledAt) },
+          {
+            body: encode(formField(formData, "body")),
+            id: message.id,
+            scheduledAt: timestampFromDate(scheduledAt),
+          },
           { onSuccess: onClose },
         );
       }}
     >
-      <TextArea label={t("schedule.list.body")} value={body} onChange={setBody} rows={4} />
+      <TextArea
+        name="body"
+        label={t("schedule.list.body")}
+        defaultValue={decode(message.body)}
+        rows={4}
+      />
     </ScheduleDialog>
   );
 };

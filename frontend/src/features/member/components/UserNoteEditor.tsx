@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import { IconLock } from "@tabler/icons-react";
 import { Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
@@ -8,6 +6,7 @@ import { Button } from "#/components/ui/Button/Button.tsx";
 import { TextArea } from "#/components/ui/TextArea/TextArea.tsx";
 import { TextField } from "#/components/ui/TextField/TextField.tsx";
 import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { formField } from "#/lib/formField.ts";
 
 import { useUpdateUserNote } from "../hooks/useUserNote";
 
@@ -27,18 +26,20 @@ export const UserNoteEditor = ({
   initialMemo,
 }: UserNoteEditorProps) => {
   const { t } = useTranslation();
-  const [nickname, setNickname] = useState(initialNickname);
-  const [memo, setMemo] = useState(initialMemo);
   const update = useUpdateUserNote();
-  const isDirty = nickname !== initialNickname || memo !== initialMemo;
 
   return (
     <Form
       className="flex flex-col gap-2.5 border-b border-border px-4 py-3"
       onSubmit={(event) => {
         event.preventDefault();
+        const data = new FormData(event.currentTarget);
         update.mutate(
-          { memo: memo.trim(), nickname: nickname.trim(), targetUserId },
+          {
+            memo: formField(data, "memo").trim(),
+            nickname: formField(data, "nickname").trim(),
+            targetUserId,
+          },
           {
             onSuccess: () => {
               toast(t("member.note.saved"));
@@ -52,22 +53,22 @@ export const UserNoteEditor = ({
         {t("member.note.title")}
       </h4>
       <TextField
+        name="nickname"
         label={t("member.note.nickname")}
         placeholder={displayName}
-        value={nickname}
-        onChange={setNickname}
+        defaultValue={initialNickname}
         maxLength={50}
       />
       <TextArea
+        name="memo"
         label={t("member.note.memo")}
         placeholder={t("member.note.memoPlaceholder")}
-        value={memo}
-        onChange={setMemo}
+        defaultValue={initialMemo}
         rows={4}
         maxLength={2000}
       />
       <div className="flex justify-end">
-        <Button type="submit" size="sm" isDisabled={!isDirty} isPending={update.isPending}>
+        <Button type="submit" size="sm" isPending={update.isPending}>
           {t("common.save")}
         </Button>
       </div>

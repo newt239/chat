@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { useNavigate } from "@tanstack/react-router";
+import { Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
 import { IconImageField } from "#/components/block/IconImageField/IconImageField.tsx";
@@ -13,6 +14,7 @@ import { isAdminRole } from "#/features/workspace/hooks/useIsWorkspaceAdmin.ts";
 import { useWorkspaceMutation } from "#/features/workspace/hooks/useWorkspace.ts";
 import { ImagePurpose } from "#/gen/chat/v1/image_service_pb.ts";
 import { WorkspaceRole, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { formField } from "#/lib/formField.ts";
 import { toastError } from "#/lib/toastError.ts";
 
 import type { Workspace as WorkspaceSummary } from "#/gen/chat/v1/workspace_service_pb.ts";
@@ -30,15 +32,27 @@ export const WorkspaceGeneralSettings = ({ workspace }: WorkspaceGeneralSettings
   const isOwner = workspace.role === WorkspaceRole.OWNER;
   const canEdit = isAdminRole(workspace.role);
 
+  // アイコンの頭文字に使うため、名前だけは入力中の値を持つ
   const [name, setName] = useState(workspace.name);
-  const [description, setDescription] = useState(workspace.description ?? "");
-  const [isPublic, setIsPublic] = useState(workspace.isPublic);
   const [iconUrl, setIconUrl] = useState(workspace.iconUrl ?? "");
   const [isDeleteConfirming, setIsDeleteConfirming] = useState(false);
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-3">
+      <Form
+        className="flex flex-col gap-3"
+        onSubmit={(event) => {
+          event.preventDefault();
+          const data = new FormData(event.currentTarget);
+          update.mutate({
+            description: formField(data, "description"),
+            iconUrl,
+            isPublic: data.has("isPublic"),
+            name,
+            workspaceId: workspace.id,
+          });
+        }}
+      >
         {canEdit && (
           <IconImageField
             label={t("workspace.settings.icon")}
@@ -50,20 +64,21 @@ export const WorkspaceGeneralSettings = ({ workspace }: WorkspaceGeneralSettings
           />
         )}
         <TextField
+          name="name"
           label={t("workspace.settings.name")}
-          value={name}
+          defaultValue={workspace.name}
           onChange={setName}
           isRequired
           isDisabled={!canEdit}
         />
         <TextArea
+          name="description"
           label={t("workspace.settings.description")}
-          value={description}
-          onChange={setDescription}
+          defaultValue={workspace.description}
           rows={2}
           isDisabled={!canEdit}
         />
-        <Checkbox isSelected={isPublic} onChange={setIsPublic} isDisabled={!canEdit}>
+        <Checkbox name="isPublic" defaultSelected={workspace.isPublic} isDisabled={!canEdit}>
           {t("workspace.settings.isPublic")}
         </Checkbox>
         {canEdit ? (
@@ -71,19 +86,14 @@ export const WorkspaceGeneralSettings = ({ workspace }: WorkspaceGeneralSettings
             {update.isError && (
               <p className="m-0 flex-1 text-caption text-danger">{update.error.message}</p>
             )}
-            <Button
-              isPending={update.isPending}
-              onPress={() => {
-                update.mutate({ description, iconUrl, isPublic, name, workspaceId: workspace.id });
-              }}
-            >
+            <Button type="submit" isPending={update.isPending}>
               {t("common.save")}
             </Button>
           </div>
         ) : (
           <p className="m-0 text-caption text-muted">{t("workspace.settings.adminOnly")}</p>
         )}
-      </section>
+      </Form>
 
       {isOwner && (
         <section className="flex flex-wrap items-center gap-3 rounded-lg border border-danger p-3">

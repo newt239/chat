@@ -1,11 +1,10 @@
 import { useEffect, useRef } from "react";
 
-import { createConnectQueryKey, useMutation, useQuery } from "@connectrpc/connect-query";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@connectrpc/connect-query";
 
 import { DraftService } from "#/gen/chat/v1/draft_service_pb.ts";
 
-import { useDeleteDraft } from "./useDeleteDraft";
+import { useDraftMutation } from "./useDraftMutation";
 
 type Pending = { body: string; channelId: string; parentId: string | undefined };
 type Autosave = { pending: Pending | null; timer: ReturnType<typeof setTimeout> | undefined };
@@ -21,18 +20,12 @@ const flush = (autosave: Autosave, saveDraft: (pending: Pending) => void) => {
 
 // 入力欄の本文を少し待ってからサーバーの下書きに保存する。チャンネルを離れるときは待たずに保存する
 export const useDraftAutosave = (channelId: string, parentId: string | null) => {
-  const queryClient = useQueryClient();
   const target = { channelId, parentId: parentId ?? undefined };
   const { data, isFetching } = useQuery(DraftService.method.getDraft, target, {
     refetchOnWindowFocus: false,
   });
-  const { mutate: saveDraft } = useMutation(DraftService.method.saveDraft, {
-    onSuccess: () =>
-      queryClient.invalidateQueries({
-        queryKey: createConnectQueryKey({ cardinality: "finite", schema: DraftService }),
-      }),
-  });
-  const { mutate: deleteDraft } = useDeleteDraft();
+  const { mutate: saveDraft } = useDraftMutation(DraftService.method.saveDraft);
+  const { mutate: deleteDraft } = useDraftMutation(DraftService.method.deleteDraft);
   const autosaveRef = useRef<Autosave>({ pending: null, timer: undefined });
 
   useEffect(() => {

@@ -8,6 +8,7 @@ import { Button } from "#/components/ui/Button/Button.tsx";
 import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
 import { TextField } from "#/components/ui/TextField/TextField.tsx";
 import { MessageLocationSchema } from "#/gen/chat/v1/message_pb.ts";
+import { formField } from "#/lib/formField.ts";
 
 import { formatCoordinates } from "../utils/location";
 
@@ -26,7 +27,7 @@ export const LocationShareDialog = ({ onClose, onConfirm }: LocationShareDialogP
     queryFn: () =>
       new Promise<MessageLocation>((resolve, reject) => {
         if (!("geolocation" in navigator)) {
-          reject(new Error("unavailable"));
+          reject(new Error("geolocation unavailable"));
           return;
         }
         navigator.geolocation.getCurrentPosition(
@@ -40,7 +41,8 @@ export const LocationShareDialog = ({ onClose, onConfirm }: LocationShareDialogP
             );
           },
           (error) => {
-            reject(new Error(error.code === error.PERMISSION_DENIED ? "denied" : "unavailable"));
+            // cause に、許可されなかったかどうかを入れる
+            reject(new Error(error.message, { cause: error.code === error.PERMISSION_DENIED }));
           },
           { enableHighAccuracy: true, maximumAge: 30_000, timeout: 15_000 },
         );
@@ -79,10 +81,9 @@ export const LocationShareDialog = ({ onClose, onConfirm }: LocationShareDialogP
           if (location === undefined) {
             return;
           }
-          const label = new FormData(event.currentTarget).get("label");
           onConfirm({
             ...location,
-            label: (typeof label === "string" ? label.trim() : "") || undefined,
+            label: formField(new FormData(event.currentTarget), "label").trim() || undefined,
           });
           onClose();
         }}
@@ -96,7 +97,7 @@ export const LocationShareDialog = ({ onClose, onConfirm }: LocationShareDialogP
           <span className="flex flex-wrap items-center gap-2 text-caption">
             <span role="alert" className="text-danger">
               {t(
-                position.error?.message === "denied"
+                position.error?.cause === true
                   ? "location.share.denied"
                   : "location.share.unavailable",
               )}

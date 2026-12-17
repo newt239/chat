@@ -12,6 +12,7 @@ import { TextField } from "#/components/ui/TextField/TextField.tsx";
 import { toast } from "#/components/ui/ToastRegion/toast.ts";
 import { ImagePurpose } from "#/gen/chat/v1/image_service_pb.ts";
 import { UserService } from "#/gen/chat/v1/user_service_pb.ts";
+import { formField } from "#/lib/formField.ts";
 
 import { ProfileLinksField } from "./ProfileLinksField";
 
@@ -34,24 +35,22 @@ export const ProfileForm = ({ me }: ProfileFormProps) => {
       }),
   });
   const [displayName, setDisplayName] = useState(me.displayName);
-  const [bio, setBio] = useState(me.bio ?? "");
   const [avatarUrl, setAvatarUrl] = useState(me.avatarUrl ?? "");
   const [links, setLinks] = useState(me.links);
-  // 空の行は保存しない
-  const filledLinks = links.map((link) => link.trim()).filter((link) => link !== "");
-  const isDirty =
-    displayName !== me.displayName ||
-    bio !== (me.bio ?? "") ||
-    avatarUrl !== (me.avatarUrl ?? "") ||
-    filledLinks.join("\n") !== me.links.join("\n");
-
   return (
     <Form
       className="flex flex-col gap-3.5 p-4"
       onSubmit={(event) => {
         event.preventDefault();
+        // 空の行は保存しない
+        const filledLinks = links.map((link) => link.trim()).filter((link) => link !== "");
         mutation.mutate(
-          { avatarUrl, bio, displayName, links: { urls: filledLinks } },
+          {
+            avatarUrl,
+            bio: formField(new FormData(event.currentTarget), "bio"),
+            displayName,
+            links: { urls: filledLinks },
+          },
           {
             onSuccess: () => {
               toast(t("settings.profile.saved"), { tone: "success" });
@@ -80,19 +79,14 @@ export const ProfileForm = ({ me }: ProfileFormProps) => {
         onChange={setDisplayName}
         isRequired
       />
-      <TextArea label={t("settings.profile.bio")} value={bio} onChange={setBio} />
+      <TextArea label={t("settings.profile.bio")} name="bio" defaultValue={me.bio} />
       <ProfileLinksField value={links} onChange={setLinks} />
       {mutation.isError && (
         <p role="alert" className="m-0 text-caption text-danger">
           {mutation.error.message}
         </p>
       )}
-      <Button
-        type="submit"
-        className="self-start"
-        isDisabled={!isDirty}
-        isPending={mutation.isPending}
-      >
+      <Button type="submit" className="self-start" isPending={mutation.isPending}>
         {t("common.save")}
       </Button>
     </Form>

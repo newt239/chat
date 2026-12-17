@@ -7,12 +7,12 @@ import { BaseMessageInput } from "#/features/message/components/BaseMessageInput
 import { MessageItem } from "#/features/message/components/MessageItem.tsx";
 import { MessageList } from "#/features/message/components/MessageList.tsx";
 import { SystemMessageItem } from "#/features/message/components/SystemMessageItem.tsx";
+import { ThreadPanelContext } from "#/features/message/utils/threadPanelContext.ts";
 import { buildTimelineRows } from "#/features/message/utils/timelineRows.ts";
 import { TimelineItemSchema } from "#/gen/chat/v1/message_pb.ts";
 import { useDateFormat } from "#/hooks/useDateFormat.ts";
 
 import { useThreadReplies } from "../hooks/useThreadReplies";
-import { ThreadPanelContext } from "../utils/threadPanelContext";
 
 import type { TimelineRow } from "#/features/message/utils/timelineRows.ts";
 import type { Message, SystemMessage } from "#/gen/chat/v1/message_pb.ts";
