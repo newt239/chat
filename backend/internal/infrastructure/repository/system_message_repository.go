@@ -9,6 +9,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type systemMessageRepository struct {
@@ -61,7 +62,7 @@ func (r *systemMessageRepository) FindByChannelIDs(ctx context.Context, channelI
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(rows, func(sm *ent.SystemMessage) *entity.SystemMessage {
+	return slicex.Map(rows, func(sm *ent.SystemMessage) *entity.SystemMessage {
 		return &entity.SystemMessage{
 			ID:        sm.ID.String(),
 			ChannelID: sm.ChannelID.String(),

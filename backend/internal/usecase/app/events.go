@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/newt239/chat/internal/domain/entity"
+	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	domainservice "github.com/newt239/chat/internal/domain/service"
 	messageuc "github.com/newt239/chat/internal/usecase/message"
@@ -26,11 +27,12 @@ type EventSender interface {
 type EventDispatcher struct {
 	appRepo    domainrepository.AppRepository
 	mentionSvc domainservice.MentionService
+	access     domainservice.ChannelAccessService
 	sender     EventSender
 }
 
-func NewEventDispatcher(appRepo domainrepository.AppRepository, mentionSvc domainservice.MentionService, sender EventSender) *EventDispatcher {
-	return &EventDispatcher{appRepo: appRepo, mentionSvc: mentionSvc, sender: sender}
+func NewEventDispatcher(appRepo domainrepository.AppRepository, mentionSvc domainservice.MentionService, access domainservice.ChannelAccessService, sender EventSender) *EventDispatcher {
+	return &EventDispatcher{appRepo: appRepo, mentionSvc: mentionSvc, access: access, sender: sender}
 }
 
 type eventPayload struct {
@@ -68,21 +70,31 @@ func (d *EventDispatcher) NotifyNewMessage(ctx context.Context, channel *entity.
 		return fmt.Errorf("failed to load apps: %w", err)
 	}
 	var targets []*entity.App
+	var errs []error
 	for _, a := range apps {
 		// 自分の投稿を受け取って投稿し返すループを避ける
-		if a.Has(entity.AppPermissionOutgoingWebhook) && a.OutgoingURL != nil && a.OutgoingSecret != nil && a.BotUserID != message.UserID {
-			targets = append(targets, a)
+		if !a.Has(entity.AppPermissionOutgoingWebhook) || a.OutgoingURL == nil || a.OutgoingSecret == nil || a.BotUserID == message.UserID {
+			continue
 		}
+		// 作成者が退会・停止・チャンネルから退出した後に、見られないはずの投稿を外部へ送り続けない
+		_, err := d.access.EnsureChannelAccess(ctx, channel.ID, a.CreatedBy)
+		if errors.Is(err, domerr.ErrUnauthorized) || errors.Is(err, domerr.ErrChannelNotFound) {
+			continue
+		}
+		if err != nil {
+			errs = append(errs, fmt.Errorf("app %s: %w", a.ID, err))
+			continue
+		}
+		targets = append(targets, a)
 	}
 	if len(targets) == 0 {
-		return nil
+		return errors.Join(errs...)
 	}
 	text, err := d.mentionSvc.RenderPlain(ctx, message.Body)
 	if err != nil {
 		return fmt.Errorf("failed to render message body: %w", err)
 	}
 
-	var errs []error
 	for _, a := range targets {
 		body, err := json.Marshal(eventPayload{
 			Type:        "message.created",

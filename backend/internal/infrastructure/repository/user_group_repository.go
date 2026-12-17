@@ -12,6 +12,7 @@ import (
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type userGroupRepository struct {
@@ -47,7 +48,7 @@ func (r *userGroupRepository) FindByIDs(ctx context.Context, ids []string) ([]*e
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(groups, userGroupToEntity), nil
+	return slicex.Map(groups, userGroupToEntity), nil
 }
 
 func (r *userGroupRepository) FindByWorkspaceID(ctx context.Context, workspaceID string) ([]*entity.UserGroup, error) {
@@ -55,7 +56,7 @@ func (r *userGroupRepository) FindByWorkspaceID(ctx context.Context, workspaceID
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(groups, userGroupToEntity), nil
+	return slicex.Map(groups, userGroupToEntity), nil
 }
 
 func (r *userGroupRepository) FindByName(ctx context.Context, workspaceID string, name string) (*entity.UserGroup, error) {
@@ -160,7 +161,7 @@ func (r *userGroupRepository) FindMembersByGroupIDs(ctx context.Context, groupID
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(members, func(m *ent.UserGroupMember) *entity.UserGroupMember {
+	return slicex.Map(members, func(m *ent.UserGroupMember) *entity.UserGroupMember {
 		return &entity.UserGroupMember{GroupID: m.GroupID.String(), UserID: m.UserID.String()}
 	}), nil
 }

@@ -7,7 +7,7 @@ type AudioAttachmentProps = {
 };
 
 export const AudioAttachment = ({ attachment }: AudioAttachmentProps) => {
-  const { data: url, isStale, refetch } = useAttachmentUrl(attachment.id, false);
+  const { url, onMediaError } = useAttachmentUrl(attachment.id, false);
 
   return (
     <div className="flex w-100 max-w-full flex-col gap-1.5 rounded-xl border border-border bg-surface p-2 font-sans">
@@ -18,12 +18,7 @@ export const AudioAttachment = ({ attachment }: AudioAttachmentProps) => {
         preload="none"
         src={url}
         aria-label={attachment.fileName}
-        // 署名付き URL の期限が切れて読めなかったら取り直す
-        onError={() => {
-          if (isStale) {
-            void refetch();
-          }
-        }}
+        onError={onMediaError}
         className="w-full"
       />
     </div>

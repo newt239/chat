@@ -24,9 +24,6 @@ type PollComposerDialogProps = {
   onConfirm: (poll: PollInput) => void;
 };
 
-type DateOption = { at: Date; allDay: boolean };
-
-const MAX_OPTIONS = 20;
 const modes = ["text", "date"] as const;
 
 /** 投票を組み立てる。日程調整では日時の候補を並べる */
@@ -37,10 +34,10 @@ export const PollComposerDialog = ({ onClose, onConfirm }: PollComposerDialogPro
     atHourDaysLater(new Date(), timeZone, { days, hour });
   const [mode, setMode] = useState<(typeof modes)[number]>("text");
   const [question, setQuestion] = useState("");
-  const [labels, setLabels] = useState(["", ""]);
-  const [dates, setDates] = useState<DateOption[]>([
-    { allDay: false, at: daysLater(1, 19) },
-    { allDay: false, at: daysLater(2, 19) },
+  // 文字の候補と日時の候補は同じ位置に持ち、モードに応じて片方だけを使う
+  const [options, setOptions] = useState([
+    { allDay: false, at: daysLater(1, 19), label: "" },
+    { allDay: false, at: daysLater(2, 19), label: "" },
   ]);
   const [allowMultiple, setAllowMultiple] = useState(false);
   const [anonymous, setAnonymous] = useState(false);
@@ -48,11 +45,15 @@ export const PollComposerDialog = ({ onClose, onConfirm }: PollComposerDialogPro
   const [deadline, setDeadline] = useState(() => daysLater(1, 18));
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const filledLabels = labels.map((label) => label.trim()).filter((label) => label !== "");
-  const optionCount = mode === "text" ? labels.length : dates.length;
+  const filledLabels = options.map(({ label }) => label.trim()).filter((label) => label !== "");
   const isQuestionMissing = question.trim() === "";
   const isOptionsShort = mode === "text" && filledLabels.length < 2;
   const isDeadlinePast = hasDeadline && deadline <= new Date();
+  const updateOption = (index: number, patch: Partial<(typeof options)[number]>) => {
+    setOptions((current) =>
+      current.map((option, i) => (i === index ? { ...option, ...patch } : option)),
+    );
+  };
 
   const submit = () => {
     setIsSubmitted(true);
@@ -68,35 +69,12 @@ export const PollComposerDialog = ({ onClose, onConfirm }: PollComposerDialogPro
         options:
           mode === "text"
             ? filledLabels.map((label) => ({ label }))
-            : dates.map(({ at, allDay }) => ({ allDay, startsAt: timestampFromDate(at) })),
+            : options.map(({ at, allDay }) => ({ allDay, startsAt: timestampFromDate(at) })),
         question: question.trim(),
       }),
     );
     onClose();
   };
-
-  const addOption = () => {
-    if (mode === "text") {
-      setLabels((current) => [...current, ""]);
-    } else {
-      setDates((current) => [...current, { allDay: false, at: daysLater(current.length + 1, 19) }]);
-    }
-  };
-  const removeButton = (index: number) =>
-    optionCount > 2 && (
-      <IconButton
-        label={t("poll.removeOption", { number: index + 1 })}
-        onPress={() => {
-          if (mode === "text") {
-            setLabels((current) => current.filter((_, i) => i !== index));
-          } else {
-            setDates((current) => current.filter((_, i) => i !== index));
-          }
-        }}
-      >
-        <IconX />
-      </IconButton>
-    );
 
   return (
     <Dialog
@@ -131,55 +109,68 @@ export const PollComposerDialog = ({ onClose, onConfirm }: PollComposerDialogPro
         errorMessage={isSubmitted && isQuestionMissing ? t("poll.questionRequired") : undefined}
       />
       <div className="flex flex-col gap-2">
-        {mode === "text"
-          ? labels.map((label, index) => (
-              // 選択肢は並び替えないため、位置を key にする
-              // oxlint-disable-next-line react/no-array-index-key
-              <div key={index} className="flex items-end gap-1.5">
-                <TextField
-                  className="flex-1"
-                  label={t("poll.option", { number: index + 1 })}
-                  value={label}
-                  maxLength={100}
-                  onChange={(next) => {
-                    setLabels((current) => current.map((value, i) => (i === index ? next : value)));
-                  }}
-                />
-                {removeButton(index)}
-              </div>
-            ))
-          : dates.map((option, index) => (
-              // oxlint-disable-next-line react/no-array-index-key
-              <div key={index} className="flex items-end gap-2">
+        {options.map((option, index) => (
+          // 選択肢は並び替えないため、位置を key にする
+          // oxlint-disable-next-line react/no-array-index-key
+          <div key={index} className="flex items-end gap-2">
+            {mode === "text" ? (
+              <TextField
+                className="flex-1"
+                label={t("poll.option", { number: index + 1 })}
+                value={option.label}
+                maxLength={100}
+                onChange={(label) => {
+                  updateOption(index, { label });
+                }}
+              />
+            ) : (
+              <>
                 <DateTimeField
                   label={t("poll.optionDate", { number: index + 1 })}
                   timeZone={timeZone}
                   value={option.at}
                   onChange={(at) => {
-                    setDates((current) =>
-                      current.map((value, i) => (i === index ? { ...value, at } : value)),
-                    );
+                    updateOption(index, { at });
                   }}
                 />
                 <Checkbox
                   className="mb-2"
                   isSelected={option.allDay}
                   onChange={(allDay) => {
-                    setDates((current) =>
-                      current.map((value, i) => (i === index ? { ...value, allDay } : value)),
-                    );
+                    updateOption(index, { allDay });
                   }}
                 >
                   {t("poll.allDay")}
                 </Checkbox>
-                {removeButton(index)}
-              </div>
-            ))}
+              </>
+            )}
+            {options.length > 2 && (
+              <IconButton
+                label={t("poll.removeOption", { number: index + 1 })}
+                onPress={() => {
+                  setOptions((current) => current.filter((_, i) => i !== index));
+                }}
+              >
+                <IconX />
+              </IconButton>
+            )}
+          </div>
+        ))}
         {isSubmitted && isOptionsShort && (
           <p className="m-0 text-caption text-danger">{t("poll.optionsRequired")}</p>
         )}
-        {optionCount < MAX_OPTIONS && (
-          <Button variant="ghost" size="sm" className="self-start" onPress={addOption}>
+        {options.length < 20 && (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="self-start"
+            onPress={() => {
+              setOptions((current) => [
+                ...current,
+                { allDay: false, at: daysLater(current.length + 1, 19), label: "" },
+              ]);
+            }}
+          >
             <IconPlus aria-hidden />
             {t("poll.addOption")}
           </Button>

@@ -12,11 +12,8 @@ type ServerEventOneof = Exclude<ServerEvent["event"], { case: undefined }>;
 type WsEventType = ServerEventOneof["case"];
 type WsEventPayload<K extends WsEventType> = Extract<ServerEventOneof, { case: K }>["value"];
 
-const WS_BC_NAME = "ws-control";
 const WS_RECONNECT_DELAY = 2_000;
 const WS_MAX_RECONNECT_ATTEMPTS = 5;
-// サーバーの停止（1001 Going Away）では他のレプリカへすぐつなぎ直す。一斉に来ないよう散らす
-const WS_GOING_AWAY_DELAY_MAX = 1_000;
 // サーバーが閉じるときのコード。4401 は認証の失効、4403 はワークスペースから外されたとき
 const WS_CLOSE_UNAUTHENTICATED = 4401;
 const WS_CLOSE_FORBIDDEN = 4403;
@@ -41,7 +38,7 @@ export class WsClient {
   private connectionId = 0;
   private isActiveLeader = false;
   private isClosed = false;
-  private readonly bc = new BroadcastChannel(WS_BC_NAME);
+  private readonly bc = new BroadcastChannel("ws-control");
   // 同じチャンネルを複数の画面が購読するため参照数で持ち、再接続時に送り直す
   private readonly joinedChannels = new Map<string, number>();
   private viewingChannelId = "";
@@ -197,9 +194,8 @@ export class WsClient {
         this.reconnectTimeoutId = null;
         void this.connect();
       },
-      isGoingAway
-        ? Math.random() * WS_GOING_AWAY_DELAY_MAX
-        : WS_RECONNECT_DELAY * 2 ** (this.reconnectAttempts - 1),
+      // サーバーの停止（1001 Going Away）では他のレプリカへすぐつなぎ直す。一斉に来ないよう散らす
+      isGoingAway ? Math.random() * 1_000 : WS_RECONNECT_DELAY * 2 ** (this.reconnectAttempts - 1),
     );
   }
 

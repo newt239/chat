@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { cn } from "#/components/ui/styles/styles.ts";
 import { useAuditLogFormatter } from "#/features/admin/hooks/useAuditLogFormatter.ts";
-import { auditActionKey, sensitiveAuditActions } from "#/features/admin/utils/labels.ts";
+import { auditActions, sensitiveAuditActions } from "#/features/admin/utils/labels.ts";
 import { tableClassNames } from "#/features/admin/utils/tableClassNames.ts";
 import { summarizeUserAgent } from "#/features/admin/utils/userAgent.ts";
 import { useDateFormat } from "#/hooks/useDateFormat.ts";
@@ -60,7 +60,9 @@ export const AuditLogTable = ({ logs }: AuditLogTableProps) => {
                       sensitiveAuditActions.has(log.action) && "border-danger/40 text-danger",
                     )}
                   >
-                    {t(`admin.audit.actions.${auditActionKey(log.action)}`)}
+                    {t(
+                      `admin.audit.actions.${auditActions.find((entry) => entry.action === log.action)?.key ?? "unspecified"}`,
+                    )}
                   </span>
                 </td>
                 <td className={cn(tableClassNames.cell, "max-w-56 truncate")}>{target(log)}</td>

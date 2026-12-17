@@ -1,6 +1,8 @@
+import { use } from "react";
+
 import { buildTokens } from "@chat/design-tokens/theme";
 
-import { useColorMode } from "#/providers/theme/colorMode.ts";
+import { ColorModeContext } from "#/providers/theme/colorMode.ts";
 
 import type { ThemeInput } from "@chat/design-tokens/theme";
 
@@ -10,7 +12,7 @@ type ThemePreviewProps = {
 
 // 地色の上にパネルが並ぶ配色を縮小して見せる。色はテーマから計算した値をそのまま使う
 export const ThemePreview = ({ theme }: ThemePreviewProps) => {
-  const tokens = buildTokens(theme, useColorMode());
+  const tokens = buildTokens(theme, use(ColorModeContext));
   return (
     <span
       aria-hidden

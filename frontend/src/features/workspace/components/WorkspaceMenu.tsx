@@ -7,7 +7,7 @@ import { MenuItemLink } from "#/components/ui/MenuItemLink/MenuItemLink.tsx";
 import { MenuSection } from "#/components/ui/MenuSection/MenuSection.tsx";
 import { MenuSeparator } from "#/components/ui/MenuSeparator/MenuSeparator.tsx";
 import { focusRing } from "#/components/ui/styles/styles.ts";
-import { useIsWorkspaceAdmin } from "#/hooks/useIsWorkspaceAdmin.ts";
+import { useIsWorkspaceAdmin } from "#/features/workspace/hooks/useIsWorkspaceAdmin.ts";
 import { openDialog } from "#/lib/overlaySearch.ts";
 
 import { useWorkspaces } from "../hooks/useWorkspace";

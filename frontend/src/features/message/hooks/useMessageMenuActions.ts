@@ -39,9 +39,6 @@ export type MessageMenuAction = {
   onAction?: () => void;
 };
 
-// ツールバーは先頭の 3 つ、モバイルのシートはすべてを並べる
-export const quickReactions = ["👍", "✅", "👀", "🎉", "🙏"] as const;
-
 type Options = {
   message: Message;
   isAuthor: boolean;

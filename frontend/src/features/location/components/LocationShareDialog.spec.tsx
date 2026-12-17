@@ -1,6 +1,8 @@
-import { render, screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vite-plus/test";
+
+import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { LocationShareDialog } from "./LocationShareDialog";
 
@@ -27,10 +29,14 @@ describe("LocationShareDialog", () => {
     });
     const onConfirm = vi.fn<(location: MessageLocation) => void>();
     const onClose = vi.fn<() => void>();
-    render(<LocationShareDialog onConfirm={onConfirm} onClose={onClose} />);
+    await renderWithProviders(
+      <LocationShareDialog onConfirm={onConfirm} onClose={onClose} />,
+      "/app/ws1",
+      () => {},
+    );
 
-    expect(screen.getByRole("dialog", { name: "現在地を共有" })).toBeInTheDocument();
-    expect(screen.getByText("35.68000, 139.76000 · 誤差 約 20 m")).toBeInTheDocument();
+    expect(await screen.findByRole("dialog", { name: "現在地を共有" })).toBeInTheDocument();
+    expect(await screen.findByText("35.68000, 139.76000 · 誤差 約 20 m")).toBeInTheDocument();
     await userEvent.type(screen.getByLabelText("ラベル（任意）"), " 正面入口 ");
     await userEvent.click(screen.getByRole("button", { name: "共有する" }));
 
@@ -49,17 +55,23 @@ describe("LocationShareDialog", () => {
     const getCurrentPosition = stubGeolocation((_, failure) => {
       failure({ PERMISSION_DENIED: 1, code: 1 });
     });
-    render(
+    await renderWithProviders(
       <LocationShareDialog
         onConfirm={vi.fn<(location: MessageLocation) => void>()}
         onClose={vi.fn<() => void>()}
       />,
+      "/app/ws1",
+      () => {},
     );
 
-    expect(screen.getByRole("alert")).toHaveTextContent("位置情報の利用が許可されていません");
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "位置情報の利用が許可されていません",
+    );
     expect(screen.getByRole("button", { name: "共有する" })).toBeDisabled();
 
     await userEvent.click(screen.getByRole("button", { name: "もう一度取得" }));
-    expect(getCurrentPosition).toHaveBeenCalledTimes(2);
+    await waitFor(() => {
+      expect(getCurrentPosition).toHaveBeenCalledTimes(2);
+    });
   });
 });

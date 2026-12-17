@@ -17,6 +17,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 // 検索用文書は関連テーブルを配列やフラグにまとめて 1 本の SQL で読む。WHERE 句は呼び出し側で足す
@@ -183,7 +184,7 @@ func (r *messageRepository) FindMentions(ctx context.Context, input domainreposi
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(messages, messageToEntity), nil
+	return slicex.Map(messages, messageToEntity), nil
 }
 
 // viewableChannel はワークスペース内の公開チャンネルと、参加している非公開チャンネル（DM を含む）に一致します

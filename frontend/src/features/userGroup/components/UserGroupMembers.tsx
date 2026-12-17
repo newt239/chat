@@ -14,8 +14,8 @@ import {
   useUserGroupMemberActions,
   useUserGroupMembers,
 } from "#/features/userGroup/hooks/useUserGroupMembers.ts";
-import { useIsWorkspaceAdmin } from "#/hooks/useIsWorkspaceAdmin.ts";
-import { myUserIdAtom } from "#/providers/store/auth.ts";
+import { useIsWorkspaceAdmin } from "#/features/workspace/hooks/useIsWorkspaceAdmin.ts";
+import { myUserIdAtom } from "#/providers/store/store.ts";
 
 type UserGroupMembersProps = {
   groupId: string;

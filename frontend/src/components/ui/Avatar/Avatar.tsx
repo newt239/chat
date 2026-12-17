@@ -1,6 +1,8 @@
+import { use } from "react";
+
 import { oklchToHex } from "@chat/design-tokens/color";
 
-import { useColorMode } from "#/providers/theme/colorMode.ts";
+import { ColorModeContext } from "#/providers/theme/colorMode.ts";
 
 type AvatarProps = {
   name: string;
@@ -25,7 +27,7 @@ const initialOf = (name: string) => {
 
 // 画像がなければ名前の頭文字を名前から決めた色相の背景に出す。在席の点の縁は --dot-ring で背景色に合わせる
 export const Avatar = ({ name, src, size = 32, isOnline }: AvatarProps) => {
-  const isDark = useColorMode() === "dark";
+  const isDark = use(ColorModeContext) === "dark";
   const hue = hueOf(name);
   const isFill = size === "fill";
   const dotSize = isFill ? 0 : Math.max(9, Math.round(size * 0.28));

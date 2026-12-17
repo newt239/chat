@@ -10,7 +10,17 @@ service LinkService {
 }
 
 message FetchOgpRequest {
-  string url = 1 [(buf.validate.field).string.uri = true];
+  string url = 1 [
+    (buf.validate.field).string = {
+      uri: true
+      max_len: 2048
+    },
+    (buf.validate.field).cel = {
+      id: "http_url"
+      message: "http(s) の URL を指定してください"
+      expression: "this.matches('^https?://[^/?#]')"
+    }
+  ];
 }
 
 message FetchOgpResponse {

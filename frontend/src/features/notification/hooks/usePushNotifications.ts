@@ -40,11 +40,16 @@ export const usePushNotifications = () => {
     return true;
   };
 
+  // ログアウトで別のユーザーに通知が届かないよう、解除に失敗しても呼び出し側は止めない
   const disable = async () => {
     const token = preferences.pushToken;
     setToken(null);
     if (token !== null) {
-      await Promise.all([unregister({ token }), unregisterPush()]);
+      try {
+        await Promise.all([unregister({ token }), unregisterPush()]);
+      } catch (error) {
+        console.warn("プッシュ通知の登録を解除できませんでした", error);
+      }
     }
   };
 

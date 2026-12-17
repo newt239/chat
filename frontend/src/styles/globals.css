@@ -96,6 +96,7 @@
   --animate-fade-out: fade-out 90ms var(--ease-standard) forwards;
   --animate-pop-in: pop-in 90ms var(--ease-standard);
   --animate-pop-out: fade-out 90ms var(--ease-standard) forwards;
+  --animate-highlight: highlight 3s var(--ease-standard);
 
   @keyframes fade-in {
     from {
@@ -105,6 +106,11 @@
   @keyframes fade-out {
     to {
       opacity: 0;
+    }
+  }
+  @keyframes highlight {
+    from {
+      background-color: var(--color-accent-soft);
     }
   }
   @keyframes pop-in {

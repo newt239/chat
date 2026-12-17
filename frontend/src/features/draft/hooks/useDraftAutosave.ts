@@ -1,12 +1,10 @@
 import { useEffect, useRef } from "react";
 
-import { useMutation, useQuery } from "@connectrpc/connect-query";
+import { useQuery } from "@connectrpc/connect-query";
 
 import { DraftService } from "#/gen/chat/v1/draft_service_pb.ts";
 
-import { useDeleteDraft, useInvalidateDrafts } from "./useDrafts";
-
-const SAVE_DELAY_MS = 800;
+import { useDraftMutation } from "./useDraftMutation";
 
 type Pending = { body: string; channelId: string; parentId: string | undefined };
 type Autosave = { pending: Pending | null; timer: ReturnType<typeof setTimeout> | undefined };
@@ -22,15 +20,12 @@ const flush = (autosave: Autosave, saveDraft: (pending: Pending) => void) => {
 
 // 入力欄の本文を少し待ってからサーバーの下書きに保存する。チャンネルを離れるときは待たずに保存する
 export const useDraftAutosave = (channelId: string, parentId: string | null) => {
-  const invalidateDrafts = useInvalidateDrafts();
   const target = { channelId, parentId: parentId ?? undefined };
   const { data, isFetching } = useQuery(DraftService.method.getDraft, target, {
     refetchOnWindowFocus: false,
   });
-  const { mutate: saveDraft } = useMutation(DraftService.method.saveDraft, {
-    onSuccess: invalidateDrafts,
-  });
-  const { mutate: deleteDraft } = useDeleteDraft();
+  const { mutate: saveDraft } = useDraftMutation(DraftService.method.saveDraft);
+  const { mutate: deleteDraft } = useDraftMutation(DraftService.method.deleteDraft);
   const autosaveRef = useRef<Autosave>({ pending: null, timer: undefined });
 
   useEffect(() => {
@@ -46,7 +41,7 @@ export const useDraftAutosave = (channelId: string, parentId: string | null) => 
     autosave.pending = { ...target, body };
     autosave.timer = setTimeout(() => {
       flush(autosave, saveDraft);
-    }, SAVE_DELAY_MS);
+    }, 800);
   };
 
   // 送信したら書きかけを消す

@@ -1,6 +1,7 @@
 import type { Messages } from "../../messages";
 
 export const userGroup: Messages["userGroup"] = {
+  nameRequired: "Enter a name",
   add: "Add",
   addMember: "Add a member",
   addMemberPlaceholder: "Choose a user",

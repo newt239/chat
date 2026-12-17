@@ -4,8 +4,7 @@ import { AuthService } from "#/gen/chat/v1/auth_service_pb.ts";
 import { createTransport } from "#/lib/api/createTransport.ts";
 import { navigateTo } from "#/lib/navigation.ts";
 import { queryClient } from "#/providers/query/query.ts";
-import { sessionAtom } from "#/providers/store/auth.ts";
-import { store } from "#/providers/store/store.ts";
+import { lastWorkspaceIdAtom, sessionAtom, store } from "#/providers/store/store.ts";
 
 import type { User } from "#/gen/chat/v1/user_pb.ts";
 
@@ -59,6 +58,8 @@ const clearSession = () => {
     return;
   }
   store.set(sessionAtom, null);
+  // 共有端末で次にログインした人へ前の人のワークスペースを開かせない
+  store.set(lastWorkspaceIdAtom, null);
   queryClient.clear();
   navigateTo({ to: "/login" });
 };

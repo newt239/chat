@@ -557,7 +557,7 @@ func TestUpdateChannelPermissionAndPrivacy(t *testing.T) {
 		{name: "作成者は非公開にでき、参加していない接続の配信を止める", userID: memberID, wantRevoked: true},
 		{name: "管理者は非公開にできる", userID: adminID, wantRevoked: true},
 		{name: "作成者以外のメンバーは変更できない", userID: guestID, wantErr: domerr.ErrUnauthorized},
-		{name: "DM は変更できない", userID: memberID, dm: true, wantErr: ErrCannotModifyDM},
+		{name: "DM は変更できない", userID: memberID, dm: true, wantErr: domerr.ErrCannotModifyDM},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -578,5 +578,16 @@ func TestUpdateChannelPermissionAndPrivacy(t *testing.T) {
 				t.Errorf("非公開になっていません: %s", f.channels.channels[ch.ID].Type)
 			}
 		})
+	}
+}
+
+func TestUpdateChannelRequiresAccessToPrivateChannel(t *testing.T) {
+	f := newFixture()
+	ch := f.create(t, memberID, "secret", true)
+
+	name := "renamed"
+	_, err := f.uc.UpdateChannel(context.Background(), UpdateChannelInput{ChannelID: ch.ID, UserID: adminID, Name: &name})
+	if !errors.Is(err, domerr.ErrUnauthorized) {
+		t.Fatalf("参加していない非公開チャンネルは変更できないはず: %v", err)
 	}
 }

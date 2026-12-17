@@ -11,7 +11,6 @@ import { MessageToolbar } from "./MessageToolbar";
 const renderToolbar = async () => {
   const handlers = {
     handleCopyLink: vi.fn<() => void>(),
-    handleOverlayOpenChange: vi.fn<(isOpen: boolean) => void>(),
     handleReact: vi.fn<(emoji: string) => void>(),
     handleReplyInThread: vi.fn<() => void>(),
     handleToggleBookmark: vi.fn<() => void>(),
@@ -38,7 +37,6 @@ const renderToolbar = async () => {
       onToggleBookmark={handlers.handleToggleBookmark}
       onReplyInThread={handlers.handleReplyInThread}
       onReact={handlers.handleReact}
-      onOverlayOpenChange={handlers.handleOverlayOpenChange}
     />,
     "/app/ws1",
     (routes) => {
@@ -62,11 +60,10 @@ describe("MessageToolbar", () => {
     expect(handlers.handleToggleBookmark).toHaveBeenCalledOnce();
   });
 
-  test("その他メニューを開いている間はそれを伝え、新しいタブで開く項目はリンクになる", async () => {
+  test("その他メニューの、新しいタブで開く項目はリンクになる", async () => {
     const handlers = await renderToolbar();
 
     await userEvent.click(screen.getByRole("button", { name: "その他" }));
-    expect(handlers.handleOverlayOpenChange).toHaveBeenLastCalledWith(true);
 
     const newTab = screen.getByRole("menuitem", { name: /スレッドを新しいタブで開く/ });
     expect(newTab).toHaveAttribute("href", "/app/w/c?message=m");
@@ -74,6 +71,5 @@ describe("MessageToolbar", () => {
 
     await userEvent.click(screen.getByRole("menuitem", { name: /リンクをコピー/ }));
     expect(handlers.handleCopyLink).toHaveBeenCalledOnce();
-    expect(handlers.handleOverlayOpenChange).toHaveBeenLastCalledWith(false);
   });
 });

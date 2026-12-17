@@ -36,14 +36,6 @@ func (r *fakePollRepo) Close(_ context.Context, _ string, at time.Time) error {
 	return nil
 }
 
-type stubMessageRepo struct {
-	domainrepository.MessageRepository
-}
-
-func (stubMessageRepo) FindByID(context.Context, string) (*entity.Message, error) {
-	return &entity.Message{ID: messageID, ChannelID: "channel", UserID: authorID}, nil
-}
-
 type stubWorkspaceRepo struct {
 	domainrepository.WorkspaceRepository
 }
@@ -54,6 +46,10 @@ func (stubWorkspaceRepo) FindMember(_ context.Context, _ string, userID string) 
 
 type stubAccess struct {
 	domainservice.ChannelAccessService
+}
+
+func (stubAccess) EnsureMessageAccess(context.Context, string, string) (*entity.Message, *entity.Channel, error) {
+	return &entity.Message{ID: messageID, ChannelID: "channel", UserID: authorID}, nil, nil
 }
 
 func (stubAccess) EnsureChannelMember(_ context.Context, id string, _ string) (*entity.Channel, error) {
@@ -72,7 +68,7 @@ func (n *stubNotifier) NotifyUpdatedMessage(string, string, messageuc.MessageOut
 // 出力の組み立て役は渡さず、組み立ての前に失敗する場合だけを確かめる
 func newInteractor(poll *entity.Poll) (*Interactor, *fakePollRepo) {
 	repo := &fakePollRepo{poll: poll}
-	return New(repo, stubMessageRepo{}, stubWorkspaceRepo{}, stubAccess{}, nil, &stubNotifier{}), repo
+	return New(repo, stubWorkspaceRepo{}, stubAccess{}, nil, &stubNotifier{}), repo
 }
 
 func TestVoteValidates(t *testing.T) {

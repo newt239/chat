@@ -14,6 +14,7 @@ import (
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type channelMemberRepository struct {
@@ -152,5 +153,5 @@ func (r *channelMemberRepository) FindMembersByChannelIDs(ctx context.Context, c
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(members, channelMemberToEntity), nil
+	return slicex.Map(members, channelMemberToEntity), nil
 }

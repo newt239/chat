@@ -7,12 +7,6 @@ import { toRange, useBidirectionalPages } from "./useBidirectionalPages";
 
 import type { PageCursor } from "./useBidirectionalPages";
 
-import type { ListMessagesResponse } from "#/gen/chat/v1/message_service_pb.ts";
-
-const MESSAGES_PAGE_SIZE = 50;
-
-const getMessages = (page: ListMessagesResponse) => page.messages;
-
 /** WebSocket の差分をこのチャンネルのタイムラインのキャッシュに当てるためのキー */
 export const messagePagesKey = (channelId: string, includeDescendants: boolean) =>
   createConnectQueryKey({
@@ -36,7 +30,7 @@ export const useMessagePages = ({ channelId, includeDescendants, around }: UseMe
     around: around === null ? undefined : timestampFromDate(around),
     channelId: channelId ?? "",
     includeDescendants,
-    limit: MESSAGES_PAGE_SIZE,
+    limit: 50,
   };
 
   return useBidirectionalPages({
@@ -48,7 +42,7 @@ export const useMessagePages = ({ channelId, includeDescendants, around }: UseMe
         cursor === null ? input : { ...input, around: undefined, ...toRange(cursor) },
         { signal },
       ),
-    getItems: getMessages,
+    getItems: (page) => page.messages,
     newestFirst: true,
     queryKey: createConnectQueryKey({
       cardinality: "infinite",

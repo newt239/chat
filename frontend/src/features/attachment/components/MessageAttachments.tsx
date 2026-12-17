@@ -1,4 +1,4 @@
-import { mediaKindOf } from "../utils/mediaKind";
+import { mediaKindOf } from "../utils/measureMedia";
 import { AudioAttachment } from "./AudioAttachment";
 import { FileAttachment } from "./FileAttachment";
 import { ImageGallery } from "./ImageGallery";

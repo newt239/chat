@@ -1,30 +1,15 @@
-import { useEffect, useRef } from "react";
-import type { RefObject } from "react";
+import { useRef } from "react";
 
 import { useWsClient } from "#/providers/ws/useWsClient.ts";
 
 const TYPING_THROTTLE_MS = 2_000;
 const TYPING_IDLE_MS = 5_000;
 
-const clearTimer = (timerRef: RefObject<ReturnType<typeof setTimeout> | null>) => {
-  if (timerRef.current !== null) {
-    clearTimeout(timerRef.current);
-    timerRef.current = null;
-  }
-};
-
 /** 入力中であることを WebSocket で通知する。連投を抑えるため間引いて送信する */
 export const useTypingNotifier = (channelId: string) => {
   const wsClient = useWsClient();
   const lastSentAtRef = useRef(0);
-  const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(
-    () => () => {
-      clearTimer(idleTimerRef);
-    },
-    [],
-  );
+  const idleTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const notifyTyping = () => {
     if (!wsClient) {
@@ -37,7 +22,7 @@ export const useTypingNotifier = (channelId: string) => {
       wsClient.typing(channelId);
     }
 
-    clearTimer(idleTimerRef);
+    clearTimeout(idleTimerRef.current);
     idleTimerRef.current = setTimeout(() => {
       lastSentAtRef.current = 0;
       wsClient.stopTyping(channelId);
@@ -45,7 +30,7 @@ export const useTypingNotifier = (channelId: string) => {
   };
 
   const notifyStopTyping = () => {
-    clearTimer(idleTimerRef);
+    clearTimeout(idleTimerRef.current);
     lastSentAtRef.current = 0;
     wsClient?.stopTyping(channelId);
   };

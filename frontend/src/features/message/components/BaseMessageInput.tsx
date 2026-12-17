@@ -22,8 +22,8 @@ import { useIsMobile } from "#/hooks/useMediaQuery.ts";
 
 import { useComposerTextarea } from "../hooks/useComposerTextarea";
 import { useTypingNotifier } from "../hooks/useTypingNotifier";
-import { findCommand, unescapeCommand } from "../utils/commands";
 import { detectActiveFormats, insertEmoji, toggleFormat } from "../utils/format";
+import { findCommand, unescapeCommand } from "../utils/suggestion";
 import { MessageInputToolbar } from "./MessageInputToolbar";
 import { MessagePreview } from "./MessagePreview";
 import { SuggestionList } from "./SuggestionList";
@@ -55,9 +55,8 @@ export const BaseMessageInput = ({
   const [typedBody, setTypedBody] = useState<string | null>(null);
   const [isPreview, setIsPreview] = useState(false);
   const [location, setLocation] = useState<MessageLocation | undefined>(undefined);
-  const [isLocationOpen, setIsLocationOpen] = useState(false);
-  const [isPollOpen, setIsPollOpen] = useState(false);
-  const [isRecorderOpen, setIsRecorderOpen] = useState(false);
+  // 録音欄・投票・位置情報の共有は同時に開かない
+  const [tool, setTool] = useState<"location" | "poll" | "recorder" | null>(null);
   const { notifyTyping, notifyStopTyping } = useTypingNotifier(channelId);
   const {
     discard: discardDraft,
@@ -237,14 +236,14 @@ export const BaseMessageInput = ({
             ))}
           </div>
         )}
-        {isRecorderOpen && (
+        {tool === "recorder" && (
           <VoiceRecorder
             onAttach={(file, durationSeconds) => {
-              setIsRecorderOpen(false);
+              setTool(null);
               void uploadFile(file, { channelId, durationSeconds });
             }}
             onDiscard={() => {
-              setIsRecorderOpen(false);
+              setTool(null);
             }}
           />
         )}
@@ -302,21 +301,21 @@ export const BaseMessageInput = ({
             void handleFileSelect(files);
           }}
           onShareLocation={() => {
-            setIsLocationOpen(true);
+            setTool("location");
           }}
           onRecord={() => {
-            setIsRecorderOpen(true);
+            setTool("recorder");
           }}
           onCreatePoll={() => {
-            setIsPollOpen(true);
+            setTool("poll");
           }}
           onSchedule={handleSchedule}
         />
       </div>
-      {isPollOpen && (
+      {tool === "poll" && (
         <PollComposerDialog
           onClose={() => {
-            setIsPollOpen(false);
+            setTool(null);
           }}
           onConfirm={(poll) => {
             // 書きかけの本文は投票の説明として一緒に投稿する
@@ -324,10 +323,10 @@ export const BaseMessageInput = ({
           }}
         />
       )}
-      {isLocationOpen && (
+      {tool === "location" && (
         <LocationShareDialog
           onClose={() => {
-            setIsLocationOpen(false);
+            setTool(null);
           }}
           onConfirm={setLocation}
         />

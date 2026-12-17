@@ -1,15 +1,18 @@
 import { useId, useState } from "react";
 
+import { callUnaryMethod, useTransport } from "@connectrpc/connect-query";
 import { IconPhoto } from "@tabler/icons-react";
+import { useMutation } from "@tanstack/react-query";
 import { FileTrigger } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
 import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
 import { Button } from "#/components/ui/Button/Button.tsx";
 import { fieldStyles } from "#/components/ui/styles/styles.ts";
+import { ImageService } from "#/gen/chat/v1/image_service_pb.ts";
+import { putToStorage } from "#/lib/upload.ts";
 
 import { ImageCropDialog } from "./ImageCropDialog";
-import { useImageUpload } from "./useImageUpload";
 
 import type { ImagePurpose } from "#/gen/chat/v1/image_service_pb.ts";
 
@@ -40,7 +43,23 @@ export const IconImageField = ({
 }: IconImageFieldProps) => {
   const { t } = useTranslation();
   const [cropSrc, setCropSrc] = useState<string | null>(null);
-  const upload = useImageUpload(purpose, workspaceId);
+  const transport = useTransport();
+  const upload = useMutation({
+    mutationFn: async (image: Blob) => {
+      const { uploadUrl, imageUrl } = await callUnaryMethod(
+        transport,
+        ImageService.method.presignImageUpload,
+        {
+          contentType: image.type,
+          purpose,
+          sizeBytes: BigInt(image.size),
+          workspaceId: workspaceId ?? "",
+        },
+      );
+      await putToStorage(image, uploadUrl);
+      return imageUrl;
+    },
+  });
   const labelId = useId();
 
   const closeCrop = () => {

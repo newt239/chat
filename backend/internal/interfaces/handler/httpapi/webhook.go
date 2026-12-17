@@ -44,12 +44,6 @@ var webhookErrorStatuses = []struct {
 	{domerr.ErrFailedPrecondition, http.StatusForbidden},
 }
 
-// Webhook ごとに毎秒 1 回、瞬間的には 10 回まで受け付ける
-const (
-	WebhookRatePerSecond = 1
-	WebhookBurst         = 10
-)
-
 func webhookHandler(poster WebhookPoster, limiter *redis.RateLimiter) echo.HandlerFunc {
 	return func(c echo.Context) error {
 		appID := c.Param("id")

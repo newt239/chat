@@ -1,10 +1,11 @@
+import { useQuery } from "@connectrpc/connect-query";
 import { IconPin } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
 import { EmptyState } from "#/components/ui/EmptyState/EmptyState.tsx";
 import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
 import { MessageLinkCard } from "#/features/message/components/MessageLinkCard.tsx";
-import { usePinnedMessages } from "#/features/pin/hooks/usePinnedMessages.ts";
+import { PinService } from "#/gen/chat/v1/pin_service_pb.ts";
 
 type PinnedPanelProps = {
   workspaceId: string;
@@ -13,7 +14,8 @@ type PinnedPanelProps = {
 
 export const PinnedPanel = ({ workspaceId, channelId }: PinnedPanelProps) => {
   const { t } = useTranslation();
-  const { pins, isLoading, isError } = usePinnedMessages(channelId);
+  const { data, isLoading, isError } = useQuery(PinService.method.listPins, { channelId });
+  const pins = data?.messages ?? [];
 
   if (isLoading) {
     return (

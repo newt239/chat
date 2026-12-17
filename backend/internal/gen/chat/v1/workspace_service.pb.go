@@ -1478,12 +1478,13 @@ const file_chat_v1_workspace_service_proto_rawDesc = "" +
 	"\x16ListWorkspacesResponse\x122\n" +
 	"\n" +
 	"workspaces\x18\x01 \x03(\v2\x12.chat.v1.WorkspaceR\n" +
-	"workspaces\"\xf9\x01\n" +
+	"workspaces\"\xd9\x02\n" +
 	"\x16CreateWorkspaceRequest\x127\n" +
 	"\x02id\x18\x01 \x01(\tB'\xbaH$r\"\x10\x03\x18\f2\x1c^[a-z0-9][a-z0-9-]*[a-z0-9]$R\x02id\x12\x1b\n" +
 	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x04name\x12%\n" +
-	"\vdescription\x18\x03 \x01(\tH\x00R\vdescription\x88\x01\x01\x12(\n" +
-	"\bicon_url\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01H\x01R\aiconUrl\x88\x01\x01\x12\x1b\n" +
+	"\vdescription\x18\x03 \x01(\tH\x00R\vdescription\x88\x01\x01\x12\x87\x01\n" +
+	"\bicon_url\x18\x04 \x01(\tBg\xbaHd\xba\x01Y\n" +
+	"\bhttp_url\x12+http(s) の URL を指定してください\x1a this.matches('^https?://[^/?#]')r\x06\x18\x80\x10\x88\x01\x01H\x01R\aiconUrl\x88\x01\x01\x12\x1b\n" +
 	"\tis_public\x18\x05 \x01(\bR\bisPublicB\x0e\n" +
 	"\f_descriptionB\v\n" +
 	"\t_icon_url\"K\n" +
@@ -1492,13 +1493,13 @@ const file_chat_v1_workspace_service_proto_rawDesc = "" +
 	"\x13GetWorkspaceRequest\x12*\n" +
 	"\fworkspace_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\vworkspaceId\"H\n" +
 	"\x14GetWorkspaceResponse\x120\n" +
-	"\tworkspace\x18\x01 \x01(\v2\x12.chat.v1.WorkspaceR\tworkspace\"\x83\x04\n" +
+	"\tworkspace\x18\x01 \x01(\v2\x12.chat.v1.WorkspaceR\tworkspace\"\xbd\x04\n" +
 	"\x16UpdateWorkspaceRequest\x12*\n" +
 	"\fworkspace_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\vworkspaceId\x12\"\n" +
 	"\x04name\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18dH\x00R\x04name\x88\x01\x01\x12/\n" +
-	"\vdescription\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xf4\x03H\x01R\vdescription\x88\x01\x01\x12\x82\x01\n" +
-	"\bicon_url\x18\x04 \x01(\tBb\xbaH_\xba\x01W\n" +
-	"\furi_or_empty\x12+URL か空文字を指定してください\x1a\x1athis == '' || this.isUri()r\x03\x18\x80\x10H\x02R\aiconUrl\x88\x01\x01\x12 \n" +
+	"\vdescription\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xf4\x03H\x01R\vdescription\x88\x01\x01\x12\xbc\x01\n" +
+	"\bicon_url\x18\x04 \x01(\tB\x9b\x01\xbaH\x97\x01\xba\x01\x8e\x01\n" +
+	"\x11http_url_or_empty\x127http(s) の URL か空文字を指定してください\x1a@this == '' || (this.isUri() && this.matches('^https?://[^/?#]'))r\x03\x18\x80\x10H\x02R\aiconUrl\x88\x01\x01\x12 \n" +
 	"\tis_public\x18\x05 \x01(\bH\x03R\bisPublic\x88\x01\x01\x12*\n" +
 	"\x0esignup_enabled\x18\x06 \x01(\bH\x04R\rsignupEnabled\x88\x01\x01\x125\n" +
 	"\x14email_signup_enabled\x18\a \x01(\bH\x05R\x12emailSignupEnabled\x88\x01\x01B\a\n" +

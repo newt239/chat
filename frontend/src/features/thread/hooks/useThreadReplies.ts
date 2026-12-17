@@ -13,10 +13,6 @@ import type { GetThreadRepliesResponse } from "#/gen/chat/v1/thread_service_pb.t
 
 import type { InfiniteData } from "@tanstack/react-query";
 
-const THREAD_REPLIES_PAGE_SIZE = 50;
-
-const getReplies = (page: GetThreadRepliesResponse) => page.replies;
-
 /** スレッドの返信を古い順に取得し、スクロールに合わせて前後を足す。aroundReplyId を渡すとその返信の前後から読む */
 export const useThreadReplies = (threadId: string, aroundReplyId: string | null) => {
   const transport = useTransport();
@@ -24,7 +20,7 @@ export const useThreadReplies = (threadId: string, aroundReplyId: string | null)
   const wsClient = useWsClient();
   const input = {
     aroundReplyId: aroundReplyId ?? undefined,
-    limit: THREAD_REPLIES_PAGE_SIZE,
+    limit: 50,
     messageId: threadId,
   };
   const pages = useBidirectionalPages({
@@ -36,7 +32,7 @@ export const useThreadReplies = (threadId: string, aroundReplyId: string | null)
         cursor === null ? input : { ...input, aroundReplyId: undefined, ...toRange(cursor) },
         { signal },
       ),
-    getItems: getReplies,
+    getItems: (page) => page.replies,
     newestFirst: false,
     queryKey: createConnectQueryKey({
       cardinality: "infinite",

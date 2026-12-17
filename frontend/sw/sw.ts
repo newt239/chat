@@ -35,9 +35,8 @@ self.addEventListener("message", (event) => {
   }
 });
 
-const pushDataSchema = z.object({
+const pushDataSchema = notificationClickSchema.pick({ link: true }).extend({
   body: z.string(),
-  link: z.string(),
   messageId: z.string(),
   title: z.string(),
 });

@@ -6,7 +6,7 @@ import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
 import { cn, focusRing } from "#/components/ui/styles/styles.ts";
-import { myUserIdAtom } from "#/providers/store/auth.ts";
+import { myUserIdAtom } from "#/providers/store/store.ts";
 
 import { groupReactions } from "../utils/groupReactions";
 import { reactionPillClassName } from "../utils/reactionPillClassName";
@@ -21,9 +21,6 @@ type ReactionListProps = {
   onToggleReaction: (emoji: string) => void;
 };
 
-// これを超える種類は「+N」にまとめる
-const VISIBLE_LIMIT = 10;
-
 export const ReactionList = ({ message, onOpenList, onToggleReaction }: ReactionListProps) => {
   const { t } = useTranslation();
   const myId = useAtomValue(myUserIdAtom);
@@ -33,8 +30,9 @@ export const ReactionList = ({ message, onOpenList, onToggleReaction }: Reaction
   if (groups.length === 0) {
     return null;
   }
-  const hiddenCount = groups.length - VISIBLE_LIMIT;
-  const visibleGroups = isExpanded ? groups : groups.slice(0, VISIBLE_LIMIT);
+  // 10 種類を超えたものは「+N」にまとめる
+  const hiddenCount = groups.length - 10;
+  const visibleGroups = isExpanded ? groups : groups.slice(0, 10);
 
   return (
     <div className="flex flex-wrap gap-1">
@@ -78,7 +76,6 @@ export const ReactionList = ({ message, onOpenList, onToggleReaction }: Reaction
           </Button>
         }
         onSelect={onToggleReaction}
-        onOpenChange={null}
         label={t("reaction.add")}
         placement="bottom end"
       />

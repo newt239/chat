@@ -9,6 +9,7 @@ import (
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/domain/service"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 const previewExcerptRunes = 200
@@ -68,10 +69,7 @@ func (b *MessageOutputBuilder) Build(ctx context.Context, viewerID string, messa
 		return []MessageOutput{}, nil
 	}
 
-	messageIDs := make([]string, len(messages))
-	for idx, msg := range messages {
-		messageIDs[idx] = msg.ID
-	}
+	messageIDs := slicex.Map(messages, func(msg *entity.Message) string { return msg.ID })
 
 	related, err := b.fetchRelatedData(ctx, messageIDs)
 	if err != nil {
@@ -155,10 +153,7 @@ func (b *MessageOutputBuilder) fetchAccessibleMessages(ctx context.Context, view
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to fetch linked messages: %w", err)
 	}
-	channelIDs := make([]string, 0, len(messages))
-	for _, msg := range messages {
-		channelIDs = append(channelIDs, msg.ChannelID)
-	}
+	channelIDs := slicex.Map(messages, func(msg *entity.Message) string { return msg.ChannelID })
 	channels, err := b.channelAccessSvc.AccessibleChannelsByIDs(ctx, channelIDs, viewerID)
 	if err != nil {
 		return nil, nil, err
@@ -208,10 +203,7 @@ func (b *MessageOutputBuilder) fetchRelatedData(ctx context.Context, messageIDs 
 		return nil, fmt.Errorf("failed to fetch poll votes: %w", err)
 	}
 
-	groupIDs := make([]string, 0, len(groupMentions))
-	for _, mention := range groupMentions {
-		groupIDs = append(groupIDs, mention.GroupID)
-	}
+	groupIDs := slicex.Map(groupMentions, func(mention *entity.MessageGroupMention) string { return mention.GroupID })
 	groups := map[string]*entity.UserGroup{}
 	if len(groupIDs) > 0 {
 		groupList, err := b.userGroupRepo.FindByIDs(ctx, groupIDs)

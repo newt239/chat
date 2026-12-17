@@ -9,6 +9,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	domainservice "github.com/newt239/chat/internal/domain/service"
+	"github.com/newt239/chat/internal/slicex"
 	channeluc "github.com/newt239/chat/internal/usecase/channel"
 	messageuc "github.com/newt239/chat/internal/usecase/message"
 	workspaceuc "github.com/newt239/chat/internal/usecase/workspace"
@@ -302,10 +303,7 @@ func (s *Interactor) searchUsers(
 		return Paginated[workspaceuc.MemberInfo]{}, fmt.Errorf("failed to search members: %w", err)
 	}
 
-	userIDs := make([]string, 0, len(members))
-	for _, m := range members {
-		userIDs = append(userIDs, m.UserID)
-	}
+	userIDs := slicex.Map(members, func(m *entity.WorkspaceMember) string { return m.UserID })
 	users, err := s.userRepo.FindByIDs(ctx, userIDs)
 	if err != nil {
 		return Paginated[workspaceuc.MemberInfo]{}, fmt.Errorf("failed to load users: %w", err)

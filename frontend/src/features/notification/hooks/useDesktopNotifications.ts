@@ -11,7 +11,7 @@ import { isNotificationSupported, showNotification } from "#/features/notificati
 import { usePreferences } from "#/hooks/usePreferences.ts";
 import { messageLocation } from "#/lib/messageLocation.ts";
 import { navigateTo } from "#/lib/navigation.ts";
-import { myUserIdAtom } from "#/providers/store/auth.ts";
+import { myUserIdAtom } from "#/providers/store/store.ts";
 import { useWsClient } from "#/providers/ws/useWsClient.ts";
 
 import type { MessageEvent } from "#/gen/chat/v1/event_pb.ts";

@@ -22,8 +22,6 @@ type ChannelTreeItemProps = {
   isLast: boolean;
 };
 
-const INDENT = 18;
-
 // ツリーの 1 行と子孫。折りたたむと子孫の未読をこの行にまとめて出す
 export const ChannelTreeItem = ({ workspaceId, node, depth, isLast }: ChannelTreeItemProps) => {
   const { t } = useTranslation();
@@ -32,7 +30,7 @@ export const ChannelTreeItem = ({ workspaceId, node, depth, isLast }: ChannelTre
   const hasChildren = children.length > 0;
   const isCollapsed = hasChildren && (collapsed[channel.id] ?? false);
   const unread = isCollapsed ? sumUnread(node) : channel;
-  const lineLeft = depth * INDENT - 2;
+  const lineLeft = depth * 18 - 2;
 
   return (
     <div className="relative">
@@ -59,7 +57,7 @@ export const ChannelTreeItem = ({ workspaceId, node, depth, isLast }: ChannelTre
           hasChildren && "[&_a]:pr-7",
           !channel.isMember && "[&_a]:text-(--nav-muted)",
         )}
-        style={{ paddingLeft: depth * INDENT }}
+        style={{ paddingLeft: depth * 18 }}
       >
         <ChannelNavItem
           workspaceId={workspaceId}

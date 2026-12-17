@@ -8,6 +8,7 @@ import (
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	domainservice "github.com/newt239/chat/internal/domain/service"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 var (
@@ -191,10 +192,7 @@ func (i *Interactor) ListMembers(ctx context.Context, groupID, userID string) ([
 	if err != nil {
 		return nil, fmt.Errorf("failed to fetch group members: %w", err)
 	}
-	userIDs := make([]string, len(groupMembers))
-	for idx, member := range groupMembers {
-		userIDs[idx] = member.UserID
-	}
+	userIDs := slicex.Map(groupMembers, func(member *entity.UserGroupMember) string { return member.UserID })
 	users, err := i.userRepo.FindByIDs(ctx, userIDs)
 	if err != nil {
 		return nil, fmt.Errorf("failed to fetch users: %w", err)

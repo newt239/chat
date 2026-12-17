@@ -48,20 +48,17 @@ type PresignOutput struct {
 
 type Interactor struct {
 	attachmentRepo   repository.AttachmentRepository
-	messageRepo      repository.MessageRepository
 	channelAccessSvc service.ChannelAccessService
 	storageService   service.StorageService
 }
 
 func New(
 	attachmentRepo repository.AttachmentRepository,
-	messageRepo repository.MessageRepository,
 	channelAccessSvc service.ChannelAccessService,
 	storageService service.StorageService,
 ) *Interactor {
 	return &Interactor{
 		attachmentRepo:   attachmentRepo,
-		messageRepo:      messageRepo,
 		channelAccessSvc: channelAccessSvc,
 		storageService:   storageService,
 	}
@@ -126,18 +123,15 @@ func (i *Interactor) GetDownloadURL(ctx context.Context, userID, attachmentID st
 	if attachment == nil {
 		return "", domerr.ErrAttachmentNotFound
 	}
-	channelID := attachment.ChannelID
+	// 削除済みメッセージの添付は返さない。未送信の添付はアップロードした本人だけが取得できる
 	if attachment.MessageID != nil {
-		message, err := i.messageRepo.FindByID(ctx, *attachment.MessageID)
-		if err != nil {
-			return "", err
-		}
-		if message == nil {
-			return "", domerr.ErrMessageNotFound
-		}
-		channelID = message.ChannelID
+		_, _, err = i.channelAccessSvc.EnsureMessageAccess(ctx, *attachment.MessageID, userID)
+	} else if attachment.UploaderID != userID {
+		return "", domerr.ErrAttachmentNotFound
+	} else {
+		_, err = i.channelAccessSvc.EnsureChannelAccess(ctx, attachment.ChannelID, userID)
 	}
-	if _, err := i.channelAccessSvc.EnsureChannelAccess(ctx, channelID, userID); err != nil {
+	if err != nil {
 		return "", err
 	}
 

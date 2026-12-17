@@ -10,6 +10,7 @@ import { Select } from "#/components/ui/Select/Select.tsx";
 import { TextField } from "#/components/ui/TextField/TextField.tsx";
 import { toast } from "#/components/ui/ToastRegion/toast.ts";
 import { assignableWorkspaceRoles } from "#/features/member/utils/workspaceRoleKeys.ts";
+import { formField } from "#/lib/formField.ts";
 import { toShareUrl } from "#/lib/shareUrl.ts";
 
 import { useAdminActions } from "../hooks/useAdminActions";
@@ -30,12 +31,11 @@ export const InviteMemberForm = ({ workspaceId }: InviteMemberFormProps) => {
   const { t } = useTranslation();
   const router = useRouter();
   const { createInvitation } = useAdminActions();
-  const [email, setEmail] = useState("");
   const [role, setRole] = useState<WorkspaceRoleKey>("member");
   const [issued, setIssued] = useState<IssuedInvitation | null>(null);
 
-  const submit = () => {
-    const target = email.trim();
+  const submit = (form: HTMLFormElement) => {
+    const target = formField(new FormData(form), "email").trim();
     createInvitation.mutate(
       {
         email: target,
@@ -50,7 +50,7 @@ export const InviteMemberForm = ({ workspaceId }: InviteMemberFormProps) => {
           });
         },
         onSuccess: ({ addedDirectly, token }) => {
-          setEmail("");
+          form.reset();
           if (addedDirectly) {
             setIssued(null);
             toast(t("admin.invitations.invite.addedDirectly", { email: target }), {
@@ -71,16 +71,15 @@ export const InviteMemberForm = ({ workspaceId }: InviteMemberFormProps) => {
         className="flex flex-wrap items-end gap-2"
         onSubmit={(event) => {
           event.preventDefault();
-          submit();
+          submit(event.currentTarget);
         }}
       >
         <TextField
           className="min-w-48 flex-1"
           type="email"
+          name="email"
           label={t("admin.invitations.invite.email")}
           placeholder="email@example.com"
-          value={email}
-          onChange={setEmail}
           isRequired
         />
         <Select
@@ -93,11 +92,7 @@ export const InviteMemberForm = ({ workspaceId }: InviteMemberFormProps) => {
             value: key,
           }))}
         />
-        <Button
-          type="submit"
-          isDisabled={email.trim().length === 0}
-          isPending={createInvitation.isPending}
-        >
+        <Button type="submit" isPending={createInvitation.isPending}>
           {t("admin.invitations.invite.submit")}
         </Button>
       </Form>

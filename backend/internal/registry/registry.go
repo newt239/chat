@@ -91,7 +91,7 @@ func NewSearchIndexer(client *ent.Client, cfg config.SearchConfig) *searchindex.
 // New は依存関係を組み立てます。ready が false を返す間は readiness probe に 503 を返す
 func New(client *ent.Client, cfg *config.Config, rdb *goredis.Client, ready func() bool) *App {
 	userRepo := repository.NewUserRepository(client)
-	sessionRepo := repository.NewSessionRepository(client)
+	sessionRepo := redis.NewRevokingSessionRepository(repository.NewSessionRepository(client), rdb)
 	workspaceRepo := repository.NewWorkspaceRepository(client)
 	invitationRepo := repository.NewInvitationRepository(client)
 	channelRepo := repository.NewChannelRepository(client)
@@ -142,18 +142,30 @@ func New(client *ent.Client, cfg *config.Config, rdb *goredis.Client, ready func
 	indexer := searchindex.NewIndexer(messageRepo, searchIndex, mentionSvc)
 	observers := []messageuc.NewMessageObserver{
 		notificationuc.NewDispatcher(userRepo, channelMemberRepo, channelMuteRepo, threadRepo, pushTokenRepo, mentionSvc, channelAccess, newPushSender(cfg.Firebase.ProjectID)),
-		appuc.NewEventDispatcher(appRepo, mentionSvc, appwebhook.NewSender()),
+		appuc.NewEventDispatcher(appRepo, mentionSvc, channelAccess, appwebhook.NewSender()),
 	}
 	linkSvc := service.NewLinkProcessingService(ogpSvc, linkRepo, messageRepo, channelRepo)
 	message := messageuc.New(messageRepo, systemMessageRepo, userRepo, workspaceRepo, threadRepo, attachmentRepo, pollRepo, mentionRepo, linkRepo,
-		mentionSvc, linkSvc, ogpSvc, channelAccess, permissionSvc, txManager, outputBuilder, notifier, indexer, observers)
+		mentionSvc, linkSvc, channelAccess, permissionSvc, txManager, outputBuilder, notifier, indexer, observers)
 	app := appuc.New(appRepo, userRepo, workspaceRepo, channelRepo, channelMemberRepo, messageRepo, channelAccess, message, txManager, recorder)
 	admin := adminuc.New(workspaceRepo, userRepo, sessionRepo, auditLogRepo, permissionRepo, permissionSvc, recorder, hub)
 	realtime := realtimeuc.New(redis.NewTicketStore(rdb), workspaceRepo, sessionRepo)
 	command := commanduc.New(repository.NewReminderRepository(client), userRepo, workspaceRepo, channelRepo, channelAccess, app)
 	scheduled := scheduledmessageuc.New(repository.NewScheduledMessageRepository(client), messageRepo, attachmentRepo, channelAccess, message)
 
-	opts := rpc.HandlerOptions(jwtService, cfg.CORS.AllowedOrigins)
+	limits := rpc.RateLimits{
+		// IP ごとに 1 分に 30 回、瞬間的には 20 回まで
+		Login: redis.NewRateLimiter(rdb, "login", 0.5, 20),
+		// IP とメールアドレスの組ごとに 1 分に 10 回、瞬間的には 10 回まで
+		LoginEmail: redis.NewRateLimiter(rdb, "login-email", 1.0/6, 10),
+		// IP ごとに 1 分に 10 回、瞬間的には 10 回まで
+		SignUp: redis.NewRateLimiter(rdb, "signup", 1.0/6, 10),
+		// IP ごとに 1 分に 60 回、瞬間的には 60 回まで
+		Refresh: redis.NewRateLimiter(rdb, "refresh", 1, 60),
+		// ユーザーごとに 1 分に 30 回、瞬間的には 30 回まで
+		FetchOgp: redis.NewRateLimiter(rdb, "fetch-ogp", 0.5, 30),
+	}
+	opts := rpc.HandlerOptions(jwtService, sessionRepo, limits, cfg.CORS.AllowedOrigins)
 	mux := http.NewServeMux()
 	mux.Handle(chatv1connect.NewAuthServiceHandler(&rpc.AuthServer{UC: authuc.New(userRepo, sessionRepo, workspaceRepo, invitationRepo, jwtService, passwordSvc,
 		auth.GoogleVerifier{ClientID: cfg.Auth.GoogleOAuthClientID}, googleOAuth, txManager, recorder, hub,
@@ -174,8 +186,8 @@ func New(client *ent.Client, cfg *config.Config, rdb *goredis.Client, ready func
 	mux.Handle(chatv1connect.NewDirectMessageServiceHandler(&rpc.DirectMessageServer{UC: dmuc.New(channelRepo, channelMemberRepo, channelStarRepo, channelMuteRepo, readStateRepo, userRepo, workspaceRepo)}, opts...))
 	mux.Handle(chatv1connect.NewUserGroupServiceHandler(&rpc.UserGroupServer{UC: usergroupuc.New(userGroupRepo, workspaceRepo, userRepo)}, opts...))
 	mux.Handle(chatv1connect.NewBookmarkServiceHandler(&rpc.BookmarkServer{UC: bookmarkuc.New(repository.NewBookmarkRepository(client), outputBuilder, channelAccess)}, opts...))
-	mux.Handle(chatv1connect.NewLinkServiceHandler(&rpc.LinkServer{UC: message}, opts...))
-	mux.Handle(chatv1connect.NewAttachmentServiceHandler(&rpc.AttachmentServer{UC: attachmentuc.New(attachmentRepo, messageRepo, channelAccess, storage)}, opts...))
+	mux.Handle(chatv1connect.NewLinkServiceHandler(&rpc.LinkServer{OGP: ogpSvc}, opts...))
+	mux.Handle(chatv1connect.NewAttachmentServiceHandler(&rpc.AttachmentServer{UC: attachmentuc.New(attachmentRepo, channelAccess, storage)}, opts...))
 	mux.Handle(chatv1connect.NewSearchServiceHandler(&rpc.SearchServer{UC: searchuc.New(workspaceRepo, channelRepo, messageRepo, searchIndex, userRepo, userGroupRepo, outputBuilder)}, opts...))
 	mux.Handle(chatv1connect.NewMentionServiceHandler(&rpc.MentionServer{UC: message}, opts...))
 	mux.Handle(chatv1connect.NewMessageServiceHandler(&rpc.MessageServer{UC: message}, opts...))
@@ -186,7 +198,7 @@ func New(client *ent.Client, cfg *config.Config, rdb *goredis.Client, ready func
 	mux.Handle(chatv1connect.NewPinServiceHandler(&rpc.PinServer{UC: pinuc.New(pinRepo, channelMemberRepo, userRepo, notifier, outputBuilder, channelAccess, systemMessages, permissionSvc, indexer)}, opts...))
 	mux.Handle(chatv1connect.NewAdminServiceHandler(&rpc.AdminServer{UC: admin}, opts...))
 	mux.Handle(chatv1connect.NewPermissionServiceHandler(&rpc.PermissionServer{UC: admin}, opts...))
-	mux.Handle(chatv1connect.NewPollServiceHandler(&rpc.PollServer{UC: polluc.New(pollRepo, messageRepo, workspaceRepo, channelAccess, outputBuilder, notifier)}, opts...))
+	mux.Handle(chatv1connect.NewPollServiceHandler(&rpc.PollServer{UC: polluc.New(pollRepo, workspaceRepo, channelAccess, outputBuilder, notifier)}, opts...))
 	mux.Handle(chatv1connect.NewCommandServiceHandler(&rpc.CommandServer{UC: command}, opts...))
 	mux.Handle(chatv1connect.NewAppServiceHandler(&rpc.AppServer{UC: app}, opts...))
 	mux.Handle(chatv1connect.NewCustomEmojiServiceHandler(&rpc.CustomEmojiServer{UC: customemojiuc.New(repository.NewCustomEmojiRepository(client), userRepo, workspaceRepo, permissionSvc, storage, notifier, recorder)}, opts...))
@@ -194,12 +206,13 @@ func New(client *ent.Client, cfg *config.Config, rdb *goredis.Client, ready func
 	mux.Handle(chatv1connect.NewRealtimeServiceHandler(&rpc.RealtimeServer{UC: realtime}, opts...))
 
 	router := httpapi.NewRouter(httpapi.RouterConfig{
-		AllowedOrigins:     cfg.CORS.AllowedOrigins,
-		WebSocketHub:       hub,
-		Tickets:            realtime,
-		RPCHandler:         mux,
-		WebhookPoster:      app,
-		WebhookRateLimiter: redis.NewRateLimiter(rdb, "webhook", httpapi.WebhookRatePerSecond, httpapi.WebhookBurst),
+		AllowedOrigins: cfg.CORS.AllowedOrigins,
+		WebSocketHub:   hub,
+		Tickets:        realtime,
+		RPCHandler:     mux,
+		WebhookPoster:  app,
+		// Webhook ごとに毎秒 1 回、瞬間的には 10 回まで受け付ける
+		WebhookRateLimiter: redis.NewRateLimiter(rdb, "webhook", 1, 10),
 		Ready:              ready,
 		GoogleOAuth:        googleOAuth,
 		StorageHandler:     storageHandler,

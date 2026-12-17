@@ -10,6 +10,7 @@ import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
 import { MenuItem } from "#/components/ui/MenuItem/MenuItem.tsx";
 import { MenuItemLink } from "#/components/ui/MenuItemLink/MenuItemLink.tsx";
 import { focusRing } from "#/components/ui/styles/styles.ts";
+import { httpHost } from "#/lib/httpHost.ts";
 import { openDialog } from "#/lib/overlaySearch.ts";
 
 import { useChannelLinks } from "../hooks/useChannelLinks";
@@ -27,7 +28,8 @@ export const ChannelLinkBar = ({ channelId }: ChannelLinkBarProps) => {
   const { data } = useChannelLinks(channelId);
   const [deleting, setDeleting] = useState<ChannelLink | null>(null);
   const navigate = useNavigate();
-  const links = data?.links ?? [];
+  // 以前に保存された http(s) 以外の URL は出さない
+  const links = data?.links.filter((link) => httpHost(link.url) !== null) ?? [];
 
   if (links.length === 0) {
     return null;

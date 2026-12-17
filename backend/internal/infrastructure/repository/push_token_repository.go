@@ -8,6 +8,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type pushTokenRepository struct {
@@ -63,7 +64,7 @@ func (r *pushTokenRepository) FindByUserIDs(ctx context.Context, userIDs []strin
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(rows, func(row *ent.PushToken) *entity.PushToken {
+	return slicex.Map(rows, func(row *ent.PushToken) *entity.PushToken {
 		return &entity.PushToken{UserID: row.UserID.String(), Token: row.Token, Platform: entity.PushPlatform(row.Platform)}
 	}), nil
 }

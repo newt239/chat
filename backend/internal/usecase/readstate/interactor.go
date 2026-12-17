@@ -8,6 +8,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/domain/service"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type UpdateReadStateInput struct {
@@ -43,10 +44,7 @@ func (i *Interactor) UpdateReadState(ctx context.Context, input UpdateReadStateI
 		if err != nil {
 			return err
 		}
-		ids := make([]string, len(descendants))
-		for idx, ch := range descendants {
-			ids[idx] = ch.ID
-		}
+		ids := slicex.Map(descendants, func(ch *entity.Channel) string { return ch.ID })
 		// 子孫は既読位置を戻さない
 		if err := i.readStateRepo.AdvanceBatch(ctx, ids, input.UserID, input.LastReadAt); err != nil {
 			return fmt.Errorf("failed to update descendant read states: %w", err)
@@ -55,10 +53,7 @@ func (i *Interactor) UpdateReadState(ctx context.Context, input UpdateReadStateI
 	}
 
 	// 既読にしたチャンネルの未読数とメンション数を本人の他の端末へ配信する
-	ids := make([]string, len(channels))
-	for idx, ch := range channels {
-		ids[idx] = ch.ID
-	}
+	ids := slicex.Map(channels, func(ch *entity.Channel) string { return ch.ID })
 	counts, err := i.readStateRepo.GetUnreadCountBatch(ctx, ids, input.UserID)
 	if err != nil {
 		return fmt.Errorf("failed to get unread counts: %w", err)

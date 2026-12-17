@@ -18,9 +18,6 @@ export const auditActions = [
   { action: AuditAction.APP_DELETED, key: "appDeleted" },
 ] as const;
 
-export const auditActionKey = (action: AuditAction) =>
-  auditActions.find((entry) => entry.action === action)?.key ?? "unspecified";
-
 // 権限やセキュリティに関わる操作は目立たせる
 export const sensitiveAuditActions: ReadonlySet<AuditAction> = new Set([
   AuditAction.LOGIN_FAILED,

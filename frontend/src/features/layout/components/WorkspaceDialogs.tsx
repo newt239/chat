@@ -12,7 +12,7 @@ import { MarkdownHelpModal } from "#/features/message/components/MarkdownHelpMod
 import { UserGroupDialog } from "#/features/userGroup/components/UserGroupDialog.tsx";
 import { useUserGroups } from "#/features/userGroup/hooks/useUserGroups.ts";
 import { CreateWorkspaceModal } from "#/features/workspace/components/CreateWorkspaceModal.tsx";
-import { useIsWorkspaceAdmin } from "#/hooks/useIsWorkspaceAdmin.ts";
+import { useIsWorkspaceAdmin } from "#/features/workspace/hooks/useIsWorkspaceAdmin.ts";
 import { closeDialog, openPanel, workspaceRoute } from "#/lib/overlaySearch.ts";
 
 import { QuickSwitcher } from "./QuickSwitcher";

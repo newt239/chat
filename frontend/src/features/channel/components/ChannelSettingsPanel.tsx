@@ -12,6 +12,7 @@ import {
   parentPath,
   validateChannelPath,
 } from "#/features/channel/utils/channelPath.ts";
+import { formField } from "#/lib/formField.ts";
 
 import { useUpdateChannel } from "../hooks/useChannel";
 import { ChannelNameField } from "./ChannelNameField";
@@ -29,8 +30,6 @@ export const ChannelSettingsPanel = ({ workspaceId, channel }: ChannelSettingsPa
   const update = useUpdateChannel(workspaceId);
   const parent = parentPath(channel.name);
   const [segment, setSegment] = useState(lastSegment(channel.name));
-  const [description, setDescription] = useState(channel.description ?? "");
-  const [isPrivate, setIsPrivate] = useState(channel.isPrivate);
 
   const nameError = segment.includes("/") ? "invalid" : validateChannelPath(segment, []);
   const name = parent === null ? segment : `${parent}/${segment}`;
@@ -43,8 +42,14 @@ export const ChannelSettingsPanel = ({ workspaceId, channel }: ChannelSettingsPa
         if (nameError !== null) {
           return;
         }
+        const data = new FormData(event.currentTarget);
         update.mutate(
-          { channelId: channel.id, description, isPrivate, name },
+          {
+            channelId: channel.id,
+            description: formField(data, "description"),
+            isPrivate: data.has("isPrivate"),
+            name,
+          },
           {
             onSuccess: () => {
               toast(t("channel.settings.saved"), { tone: "success" });
@@ -64,11 +69,11 @@ export const ChannelSettingsPanel = ({ workspaceId, channel }: ChannelSettingsPa
         placeholder=""
       />
       <TextArea
+        name="description"
         label={t("channel.settings.description")}
-        value={description}
-        onChange={setDescription}
+        defaultValue={channel.description}
       />
-      <Switch isSelected={isPrivate} onChange={setIsPrivate}>
+      <Switch name="isPrivate" defaultSelected={channel.isPrivate}>
         {t("channel.settings.private")}
       </Switch>
       <div className="flex justify-end">

@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { navItemClassName } from "#/components/ui/styles/navTone.ts";
 import { cn, focusRing } from "#/components/ui/styles/styles.ts";
 import { toast } from "#/components/ui/ToastRegion/toast.ts";
-import { promptInstall, useInstallPrompt } from "#/features/layout/utils/installPrompt.ts";
+import { promptInstall, useInstallPrompt } from "#/features/layout/hooks/useInstallPrompt.ts";
 
 // 「自分」タブの行。インストールできるときだけ出し、iOS では追加の手順を案内する
 export const InstallAppRow = () => {

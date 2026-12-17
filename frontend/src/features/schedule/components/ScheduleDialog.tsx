@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { ReactNode } from "react";
 
+import { Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "#/components/ui/Button/Button.tsx";
@@ -12,7 +13,8 @@ type ScheduleDialogProps = {
   onClose: () => void;
   title: string;
   initialDate: Date;
-  onConfirm: (scheduledAt: Date) => void;
+  // children の入力欄の値は formData で受け取る
+  onConfirm: (scheduledAt: Date, formData: FormData) => void;
   isPending: boolean;
   // 日時の上に出す欄（予約の編集で本文を直すときなど）
   children?: ReactNode;
@@ -31,6 +33,7 @@ export const ScheduleDialog = ({
   const { timeZone } = useDateFormat();
   const [scheduledAt, setScheduledAt] = useState(initialDate);
   const [isPast, setIsPast] = useState(false);
+  const formId = useId();
 
   return (
     <Dialog
@@ -42,32 +45,36 @@ export const ScheduleDialog = ({
           <Button variant="secondary" onPress={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button
-            isPending={isPending}
-            onPress={() => {
-              if (scheduledAt.getTime() <= Date.now()) {
-                setIsPast(true);
-                return;
-              }
-              onConfirm(scheduledAt);
-            }}
-          >
+          <Button type="submit" form={formId} isPending={isPending}>
             {t("schedule.dialog.confirm")}
           </Button>
         </>
       }
     >
-      {children}
-      <DateTimeField
-        label={t("schedule.dialog.field")}
-        timeZone={timeZone}
-        value={scheduledAt}
-        onChange={(next) => {
-          setScheduledAt(next);
-          setIsPast(false);
+      <Form
+        id={formId}
+        className="flex flex-col gap-3"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (scheduledAt.getTime() <= Date.now()) {
+            setIsPast(true);
+            return;
+          }
+          onConfirm(scheduledAt, new FormData(event.currentTarget));
         }}
-        errorMessage={isPast ? t("schedule.dialog.past") : undefined}
-      />
+      >
+        {children}
+        <DateTimeField
+          label={t("schedule.dialog.field")}
+          timeZone={timeZone}
+          value={scheduledAt}
+          onChange={(next) => {
+            setScheduledAt(next);
+            setIsPast(false);
+          }}
+          errorMessage={isPast ? t("schedule.dialog.past") : undefined}
+        />
+      </Form>
     </Dialog>
   );
 };

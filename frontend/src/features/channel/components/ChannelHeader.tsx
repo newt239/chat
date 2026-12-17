@@ -1,3 +1,6 @@
+import { useContext } from "react";
+
+import { useQuery } from "@connectrpc/connect-query";
 import {
   IconBellOff,
   IconChevronsDown,
@@ -15,7 +18,7 @@ import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
 import { BackButton } from "#/components/block/BackButton/BackButton.tsx";
-import { useMobileForward } from "#/components/block/BackButton/mobileStack.ts";
+import { MobileStackContext } from "#/components/block/BackButton/mobileStack.ts";
 import { Avatar } from "#/components/ui/Avatar/Avatar.tsx";
 import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
 import { IconToggleButton } from "#/components/ui/IconToggleButton/IconToggleButton.tsx";
@@ -28,8 +31,8 @@ import { DMAvatar } from "#/features/channel/components/DMAvatar.tsx";
 import { dmName } from "#/features/channel/utils/dmName.ts";
 import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
 import { useUserNote } from "#/features/member/hooks/useUserNote.ts";
-import { usePinCount } from "#/features/pin/hooks/usePinnedMessages.ts";
 import { DirectMessageType } from "#/gen/chat/v1/direct_message_service_pb.ts";
+import { PinService } from "#/gen/chat/v1/pin_service_pb.ts";
 import { useIsMobile } from "#/hooks/useMediaQuery.ts";
 import { openPanel } from "#/lib/overlaySearch.ts";
 
@@ -58,7 +61,12 @@ export const ChannelHeader = ({ workspaceId, channelId, channel, dm }: ChannelHe
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const navigate = useNavigate();
-  const pinsCount = usePinCount(channelId);
+  // ピンの操作や WebSocket のイベントで一覧ごと invalidate して更新する
+  const { data: pinsCount = 0 } = useQuery(
+    PinService.method.listPins,
+    { channelId },
+    { select: (res) => res.messages.length },
+  );
   const { descendants, includesDescendants, setIncludesDescendants } = useChannelAggregation(
     workspaceId,
     channelId,
@@ -89,10 +97,7 @@ export const ChannelHeader = ({ workspaceId, channelId, channel, dm }: ChannelHe
   const infoPanel: PanelSearch = partner
     ? { profile: partner.userId }
     : { panel: dm ? "members" : "info" };
-  // モバイルでは左へのスワイプでも同じ情報を開く
-  useMobileForward(() => {
-    openRightPanel(infoPanel);
-  });
+  const mobileStack = useContext(MobileStackContext);
 
   if (!channel && !dm) {
     return <header className="h-12 shrink-0 border-b border-border" />;
@@ -100,7 +105,18 @@ export const ChannelHeader = ({ workspaceId, channelId, channel, dm }: ChannelHe
 
   return (
     <>
-      <header className="flex h-12 shrink-0 items-center gap-1.5 border-b border-border pr-2.5 pl-4.5 max-md:pl-3">
+      <header
+        // モバイルでは左へのスワイプでも同じ情報を開く
+        ref={() => {
+          mobileStack?.setForward(() => {
+            openRightPanel(infoPanel);
+          });
+          return () => {
+            mobileStack?.setForward(null);
+          };
+        }}
+        className="flex h-12 shrink-0 items-center gap-1.5 border-b border-border pr-2.5 pl-4.5 max-md:pl-3"
+      >
         <BackButton />
         <IconToggleButton
           label={t("shell.channelMenu.star")}

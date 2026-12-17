@@ -16,6 +16,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type channelRepository struct {
@@ -35,7 +36,7 @@ func (r *channelRepository) all(ctx context.Context, query *ent.ChannelQuery) ([
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(channels, channelToEntity), nil
+	return slicex.Map(channels, channelToEntity), nil
 }
 
 var namedChannelTypes = channel.ChannelTypeIn(string(entity.ChannelTypePublic), string(entity.ChannelTypePrivate))

@@ -8,14 +8,12 @@ import { Tooltip } from "#/components/ui/Tooltip/Tooltip.tsx";
 import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
 import { usePreferences } from "#/hooks/usePreferences.ts";
 import { transitions } from "#/lib/motion.ts";
-import { myUserIdAtom } from "#/providers/store/auth.ts";
+import { myUserIdAtom } from "#/providers/store/store.ts";
 
 import { reactionPillClassName } from "../utils/reactionPillClassName";
 import { ReactionEmoji } from "./ReactionEmoji";
 
 import type { ReactionGroup } from "../utils/groupReactions";
-
-const MAX_NAMES = 4;
 
 type ReactionButtonProps = {
   group: ReactionGroup;
@@ -37,11 +35,11 @@ export const ReactionButton = ({ group, onPress, onOpenList }: ReactionButtonPro
       user.id === currentUserId ? t("reaction.names.you") : displayName(user.id, user.displayName),
     );
   const names =
-    allNames.length <= MAX_NAMES
+    allNames.length <= 4
       ? listFormat.format(allNames)
       : t("reaction.names.others", {
-          count: allNames.length - (MAX_NAMES - 1),
-          names: listFormat.format(allNames.slice(0, MAX_NAMES - 1)),
+          count: allNames.length - 3,
+          names: listFormat.format(allNames.slice(0, 3)),
         });
 
   return (

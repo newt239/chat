@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId } from "react";
 
 import { Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
@@ -7,6 +7,7 @@ import { Button } from "#/components/ui/Button/Button.tsx";
 import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
 import { TextField } from "#/components/ui/TextField/TextField.tsx";
 import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { formField } from "#/lib/formField.ts";
 
 import { useChannelCategoryActions } from "../hooks/useChannelCategories";
 
@@ -29,31 +30,7 @@ export const ChannelCategoryDialog = ({
 }: ChannelCategoryDialogProps) => {
   const { t } = useTranslation();
   const formId = useId();
-  const [name, setName] = useState(category?.name ?? "");
   const { create, setChannel, update } = useChannelCategoryActions(workspaceId);
-  const trimmed = name.trim();
-
-  const submit = () => {
-    if (trimmed === "") {
-      return;
-    }
-    if (category !== null) {
-      update.mutate({ categoryId: category.id, name: trimmed }, { onSuccess: onClose });
-      return;
-    }
-    create.mutate(
-      { name: trimmed, workspaceId },
-      {
-        onSuccess: ({ category: created }) => {
-          toast(t("channel.category.created", { name: trimmed }), { tone: "success" });
-          if (created !== undefined && assignChannelId !== null) {
-            setChannel.mutate({ categoryId: created.id, channelId: assignChannelId });
-          }
-          onClose();
-        },
-      },
-    );
-  };
 
   return (
     <Dialog
@@ -65,12 +42,7 @@ export const ChannelCategoryDialog = ({
           <Button variant="secondary" onPress={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button
-            type="submit"
-            form={formId}
-            isDisabled={trimmed === ""}
-            isPending={create.isPending || update.isPending}
-          >
+          <Button type="submit" form={formId} isPending={create.isPending || update.isPending}>
             {category === null ? t("channel.create.submit") : t("common.save")}
           </Button>
         </>
@@ -80,14 +52,34 @@ export const ChannelCategoryDialog = ({
         id={formId}
         onSubmit={(event) => {
           event.preventDefault();
-          submit();
+          const name = formField(new FormData(event.currentTarget), "name").trim();
+          if (name === "") {
+            return;
+          }
+          if (category !== null) {
+            update.mutate({ categoryId: category.id, name }, { onSuccess: onClose });
+            return;
+          }
+          create.mutate(
+            { name, workspaceId },
+            {
+              onSuccess: ({ category: created }) => {
+                toast(t("channel.category.created", { name }), { tone: "success" });
+                if (created !== undefined && assignChannelId !== null) {
+                  setChannel.mutate({ categoryId: created.id, channelId: assignChannelId });
+                }
+                onClose();
+              },
+            },
+          );
         }}
       >
         <TextField
           label={t("channel.category.name")}
-          value={name}
-          onChange={setName}
+          name="name"
+          defaultValue={category?.name}
           maxLength={50}
+          isRequired
         />
       </Form>
     </Dialog>

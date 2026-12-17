@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"log/slog"
 	"net"
 	"net/http"
 
@@ -43,7 +44,18 @@ func NewRouter(cfg RouterConfig) *echo.Echo {
 		ExposeHeaders:    connectcors.ExposedHeaders(),
 		AllowCredentials: true,
 	}))
-	e.Use(middleware.RequestLogger())
+	// URI にはトークンや認可コードが含まれるため、ルートのパターンだけを記録する
+	e.Use(middleware.RequestLoggerWithConfig(middleware.RequestLoggerConfig{
+		LogMethod:    true,
+		LogRoutePath: true,
+		LogStatus:    true,
+		LogLatency:   true,
+		LogError:     true,
+		LogValuesFunc: func(c echo.Context, v middleware.RequestLoggerValues) error {
+			slog.InfoContext(c.Request().Context(), "request", "method", v.Method, "route", v.RoutePath, "status", v.Status, "latency", v.Latency, "error", v.Error)
+			return nil
+		},
+	}))
 	e.Use(middleware.Recover())
 
 	e.GET("/healthz", func(c echo.Context) error {

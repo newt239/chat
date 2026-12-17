@@ -70,9 +70,36 @@ func (s stubRealtimeServer) IssueWebSocketTicket(ctx context.Context, _ *chatv1.
 	return &chatv1.IssueWebSocketTicketResponse{Ticket: "ticket"}, s.err
 }
 
+type stubRevocations map[string]bool
+
+func (r stubRevocations) IsRevoked(_ context.Context, claims authuc.TokenClaims) bool {
+	return r[claims.SessionID]
+}
+
+// 上限を超えた呼び出しを拒否する
+type limitedLimiter struct{ remaining int }
+
+func (l *limitedLimiter) Allow(context.Context, string) (bool, time.Duration) {
+	if l.remaining <= 0 {
+		return false, time.Minute
+	}
+	l.remaining--
+	return true, 0
+}
+
+func unlimited() RateLimits {
+	l := &limitedLimiter{remaining: 1 << 20}
+	return RateLimits{Login: l, LoginEmail: l, SignUp: l, Refresh: l, FetchOgp: l}
+}
+
 func newTestServer(t *testing.T, uc *stubAuthUseCase, realtime stubRealtimeServer) *httptest.Server {
 	t.Helper()
-	opts := HandlerOptions(fakeJWTService{}, []string{allowedOrigin})
+	return newTestServerWith(t, uc, realtime, stubRevocations{}, unlimited())
+}
+
+func newTestServerWith(t *testing.T, uc *stubAuthUseCase, realtime stubRealtimeServer, revocations SessionRevocations, limits RateLimits) *httptest.Server {
+	t.Helper()
+	opts := HandlerOptions(fakeJWTService{}, revocations, limits, []string{allowedOrigin})
 	mux := http.NewServeMux()
 	mux.Handle(chatv1connect.NewAuthServiceHandler(&AuthServer{UC: uc}, opts...))
 	mux.Handle(chatv1connect.NewRealtimeServiceHandler(realtime, opts...))
@@ -236,5 +263,30 @@ func TestConnectProtocolHeaderIsRequired(t *testing.T) {
 	defer func() { _ = res.Body.Close() }()
 	if res.StatusCode == http.StatusOK || res.StatusCode == http.StatusUnauthorized {
 		t.Errorf("Connect-Protocol-Version のない呼び出しは拒否するはず: %d", res.StatusCode)
+	}
+}
+
+func TestRevokedSessionTokenIsRejected(t *testing.T) {
+	ts := newTestServerWith(t, &stubAuthUseCase{}, stubRealtimeServer{}, stubRevocations{"session-1": true}, unlimited())
+	client := chatv1connect.NewRealtimeServiceClient(http.DefaultClient, ts.URL)
+	if err := issueTicket(client, headers("Authorization", "Bearer "+validToken)); connect.CodeOf(err) != connect.CodeUnauthenticated {
+		t.Errorf("失効したセッションのトークンは Unauthenticated のはず: %v", err)
+	}
+}
+
+func TestLoginIsRateLimited(t *testing.T) {
+	limits := unlimited()
+	limits.Login = &limitedLimiter{remaining: 1}
+	ts := newTestServerWith(t, &stubAuthUseCase{}, stubRealtimeServer{}, stubRevocations{}, limits)
+	client := chatv1connect.NewAuthServiceClient(http.DefaultClient, ts.URL)
+	login := func() error {
+		_, err := client.Login(context.Background(), &chatv1.LoginRequest{Email: "alice@example.com", Password: "x"})
+		return err
+	}
+	if err := login(); err != nil {
+		t.Fatalf("上限までは受け付けるはず: %v", err)
+	}
+	if err := login(); connect.CodeOf(err) != connect.CodeResourceExhausted {
+		t.Errorf("上限を超えたら ResourceExhausted のはず: %v", err)
 	}
 }

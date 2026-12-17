@@ -16,6 +16,7 @@ import (
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	domainservice "github.com/newt239/chat/internal/domain/service"
 	domaintransaction "github.com/newt239/chat/internal/domain/transaction"
+	"github.com/newt239/chat/internal/slicex"
 	"github.com/newt239/chat/internal/usecase/audit"
 	messageuc "github.com/newt239/chat/internal/usecase/message"
 )
@@ -511,10 +512,7 @@ func (i *Interactor) isAdmin(ctx context.Context, workspaceID, userID string) (b
 }
 
 func (i *Interactor) toOutputs(ctx context.Context, apps []*entity.App, viewerID string, isAdmin bool) ([]Output, error) {
-	creatorIDs := make([]string, 0, len(apps))
-	for _, a := range apps {
-		creatorIDs = append(creatorIDs, a.CreatedBy)
-	}
+	creatorIDs := slicex.Map(apps, func(a *entity.App) string { return a.CreatedBy })
 	creators, err := i.userRepo.FindByIDs(ctx, creatorIDs)
 	if err != nil {
 		return nil, fmt.Errorf("failed to load creators: %w", err)

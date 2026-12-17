@@ -1,6 +1,18 @@
 import { canvasToBlob } from "#/lib/canvasToBlob.ts";
 
-import { mediaKindOf } from "./mediaKind";
+// ブラウザで表示・再生できる種類だけをメディアとして扱い、それ以外はファイルのカードにする
+const PLAYABLE =
+  /^(?:image\/(?:png|jpeg|gif|webp|avif|svg\+xml)|video\/(?:mp4|webm|ogg|quicktime)|audio\/(?:mpeg|mp4|aac|ogg|wav|x-wav|webm|flac|x-m4a))$/;
+
+export const mediaKindOf = (mimeType: string) => {
+  if (!PLAYABLE.test(mimeType)) {
+    return "file";
+  }
+  if (mimeType.startsWith("image/")) {
+    return "image";
+  }
+  return mimeType.startsWith("video/") ? "video" : "audio";
+};
 
 type MediaSize = {
   width?: number;
@@ -10,10 +22,8 @@ type MediaSize = {
   thumbnail?: { blob: Blob; width: number; height: number };
 };
 
-const TIMEOUT_MS = 5_000;
-// インライン表示（最大 420px）の 2 倍程度あれば高密度の画面でも粗く見えない
+// インライン表示（最大 400px）の 2 倍程度あれば高密度の画面でも粗く見えない
 const THUMBNAIL_MAX_EDGE = 960;
-const JPEG_QUALITY = 0.8;
 // 冒頭は暗転していることが多いため、少し進めた位置を使う
 const SEEK_SECONDS = 1;
 
@@ -26,7 +36,7 @@ const waitForEvent = (
   new Promise<void>((resolve, reject) => {
     const timer = setTimeout(() => {
       reject(new Error("timeout"));
-    }, TIMEOUT_MS);
+    }, 5_000);
     element.addEventListener(
       eventName,
       () => {
@@ -67,7 +77,7 @@ const captureVideoFrame = async (video: HTMLVideoElement, duration: number) => {
     throw new Error("canvas is not supported");
   }
   context.drawImage(video, 0, 0, width, height);
-  return { blob: await canvasToBlob(canvas, "image/jpeg", JPEG_QUALITY), height, width };
+  return { blob: await canvasToBlob(canvas, "image/jpeg", 0.8), height, width };
 };
 
 // レイアウトを予約するための寸法と再生時間。読み込めないファイルは空で返し、アップロードは続ける

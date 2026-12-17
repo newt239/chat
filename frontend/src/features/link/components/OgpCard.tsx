@@ -1,7 +1,11 @@
 import { IconX } from "@tabler/icons-react";
+import { Link } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
 import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
+import { focusRing } from "#/components/ui/styles/styles.ts";
+
+import { linkCardClassName } from "../utils/linkCardClassName";
 
 import type { OgpData } from "#/gen/chat/v1/message_pb.ts";
 
@@ -16,7 +20,7 @@ export const OgpCard = ({ url, ogp, onRemove }: OgpCardProps) => {
   const { t } = useTranslation();
 
   return (
-    <div className="relative w-105 max-w-full overflow-hidden rounded-lg border border-border bg-surface font-sans">
+    <div className={`relative ${linkCardClassName}`}>
       {onRemove && (
         <IconButton
           label={t("link.remove")}
@@ -28,16 +32,16 @@ export const OgpCard = ({ url, ogp, onRemove }: OgpCardProps) => {
       )}
       <div className="flex flex-col gap-0.5 px-3 pt-2 pb-2.5">
         <span className="truncate text-caption text-muted">
-          {ogp.siteName || new URL(url).hostname}
+          {ogp.siteName || (URL.parse(url)?.hostname ?? url)}
         </span>
-        <a
+        <Link
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-body-sm leading-normal font-semibold text-accent-text no-underline"
+          className={`cursor-pointer rounded-sm text-body-sm leading-normal font-semibold text-accent-text no-underline data-hovered:underline ${focusRing}`}
         >
           {ogp.title || url}
-        </a>
+        </Link>
         {ogp.description && (
           <p className="m-0 line-clamp-2 text-label font-normal text-muted">{ogp.description}</p>
         )}
@@ -46,6 +50,8 @@ export const OgpCard = ({ url, ogp, onRemove }: OgpCardProps) => {
         <img
           src={ogp.imageUrl}
           alt=""
+          loading="lazy"
+          referrerPolicy="no-referrer"
           className="block aspect-1200/630 w-full border-t border-border object-cover"
         />
       )}

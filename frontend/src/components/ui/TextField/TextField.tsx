@@ -23,7 +23,8 @@ export const TextField = ({
 }: TextFieldProps) => (
   <AriaTextField
     {...props}
-    isInvalid={isInvalid || Boolean(errorMessage)}
+    // false を渡すと検証結果の表示を上書きしてしまうため、エラーがあるときだけ true にする
+    isInvalid={errorMessage ? true : isInvalid}
     className={withBaseClassName(className, fieldStyles.root)}
   >
     <Label className={fieldStyles.label}>{label}</Label>

@@ -2,14 +2,18 @@ package rpc
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"net"
 	"slices"
 	"strings"
+	"time"
 
 	"connectrpc.com/connect"
 	"connectrpc.com/validate"
 
+	chatv1 "github.com/newt239/chat/internal/gen/chat/v1"
 	"github.com/newt239/chat/internal/gen/chat/v1/chatv1connect"
 	"github.com/newt239/chat/internal/usecase/audit"
 	authuc "github.com/newt239/chat/internal/usecase/auth"
@@ -18,14 +22,34 @@ import (
 // maxRequestBytes は 1 リクエストの本文の上限。ファイルは署名付き URL で直接アップロードするため小さくてよい
 const maxRequestBytes = 1 << 20
 
+// SessionRevocations は失効したセッションのアクセストークンを見分けます
+type SessionRevocations interface {
+	IsRevoked(ctx context.Context, claims authuc.TokenClaims) bool
+}
+
+// RateLimiter はキーごとのリクエスト回数を制限します
+type RateLimiter interface {
+	Allow(ctx context.Context, key string) (bool, time.Duration)
+}
+
+// RateLimits は認証系 RPC と OGP 取得の回数制限です。Login は接続元ごと、接続元とメールアドレスの組ごとの 2 段階で絞る
+type RateLimits struct {
+	Login      RateLimiter
+	LoginEmail RateLimiter
+	SignUp     RateLimiter
+	Refresh    RateLimiter
+	FetchOgp   RateLimiter
+}
+
 // HandlerOptions は全サービスに共通の interceptor と制限です
-func HandlerOptions(jwtService authuc.JWTService, allowedOrigins []string) []connect.HandlerOption {
-	// 外側から順にエラー変換・オリジン確認・操作元の記録・認証・入力検証を適用する
+func HandlerOptions(jwtService authuc.JWTService, revocations SessionRevocations, limits RateLimits, allowedOrigins []string) []connect.HandlerOption {
+	// 外側から順にエラー変換・オリジン確認・操作元の記録・認証・回数制限・入力検証を適用する
 	interceptors := connect.WithInterceptors(
 		newErrorInterceptor(),
 		newOriginInterceptor(allowedOrigins),
 		newClientInfoInterceptor(),
-		newAuthInterceptor(jwtService),
+		newAuthInterceptor(jwtService, revocations),
+		newRateLimitInterceptor(limits),
 		validate.NewInterceptor(),
 	)
 	// Connect-Protocol-Version ヘッダーを必須にし、フォームなどから単純リクエストで呼ばれる CSRF を防ぐ
@@ -65,7 +89,7 @@ func userIDFrom(ctx context.Context) string {
 }
 
 // newAuthInterceptor は公開 RPC でもアクセストークンがあれば検証し、本人とセッションを context に載せます
-func newAuthInterceptor(jwtService authuc.JWTService) connect.UnaryInterceptorFunc {
+func newAuthInterceptor(jwtService authuc.JWTService, revocations SessionRevocations) connect.UnaryInterceptorFunc {
 	return func(next connect.UnaryFunc) connect.UnaryFunc {
 		return func(ctx context.Context, req connect.AnyRequest) (connect.AnyResponse, error) {
 			_, public := publicProcedures[req.Spec().Procedure]
@@ -77,6 +101,9 @@ func newAuthInterceptor(jwtService authuc.JWTService) connect.UnaryInterceptorFu
 				return nil, connect.NewError(connect.CodeUnauthenticated, errors.New("Authorizationヘッダーが指定されていません"))
 			}
 			claims, err := jwtService.VerifyToken(token)
+			if err == nil && revocations.IsRevoked(ctx, *claims) {
+				err = errors.New("セッションが失効しています")
+			}
 			if err != nil {
 				if public {
 					return next(ctx, req)
@@ -84,6 +111,34 @@ func newAuthInterceptor(jwtService authuc.JWTService) connect.UnaryInterceptorFu
 				return nil, connect.NewError(connect.CodeUnauthenticated, errors.New("トークンが無効または期限切れです"))
 			}
 			return next(context.WithValue(ctx, claimsKey{}, claims), req)
+		}
+	}
+}
+
+// newRateLimitInterceptor は総当たりや大量登録、外部への取得の乱用を防ぐため、認証前の RPC は接続元で、OGP 取得は本人ごとに回数を制限します
+func newRateLimitInterceptor(limits RateLimits) connect.UnaryInterceptorFunc {
+	return func(next connect.UnaryFunc) connect.UnaryFunc {
+		return func(ctx context.Context, req connect.AnyRequest) (connect.AnyResponse, error) {
+			ip := audit.ClientInfoFrom(ctx).IPAddress
+			allowed := true
+			switch req.Spec().Procedure {
+			case chatv1connect.AuthServiceLoginProcedure:
+				allowed, _ = limits.Login.Allow(ctx, ip)
+				if login, ok := req.Any().(*chatv1.LoginRequest); ok && allowed {
+					email := sha256.Sum256([]byte(strings.ToLower(strings.TrimSpace(login.GetEmail()))))
+					allowed, _ = limits.LoginEmail.Allow(ctx, ip+"|"+hex.EncodeToString(email[:]))
+				}
+			case chatv1connect.AuthServiceSignUpProcedure, chatv1connect.AuthServiceSignUpWithInvitationProcedure:
+				allowed, _ = limits.SignUp.Allow(ctx, ip)
+			case chatv1connect.AuthServiceRefreshProcedure:
+				allowed, _ = limits.Refresh.Allow(ctx, ip)
+			case chatv1connect.LinkServiceFetchOgpProcedure:
+				allowed, _ = limits.FetchOgp.Allow(ctx, userIDFrom(ctx))
+			}
+			if !allowed {
+				return nil, connect.NewError(connect.CodeResourceExhausted, errors.New("リクエストが多すぎます。しばらくしてからやり直してください"))
+			}
+			return next(ctx, req)
 		}
 	}
 }

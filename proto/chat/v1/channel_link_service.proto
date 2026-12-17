@@ -35,10 +35,17 @@ message CreateChannelLinkRequest {
     min_len: 1
     max_len: 100
   }];
-  string url = 3 [(buf.validate.field).string = {
-    uri: true
-    max_len: 2048
-  }];
+  string url = 3 [
+    (buf.validate.field).string = {
+      uri: true
+      max_len: 2048
+    },
+    (buf.validate.field).cel = {
+      id: "http_url"
+      message: "http(s) の URL を指定してください"
+      expression: "this.matches('^https?://[^/?#]')"
+    }
+  ];
 }
 
 message CreateChannelLinkResponse {
@@ -51,10 +58,17 @@ message UpdateChannelLinkRequest {
     min_len: 1
     max_len: 100
   }];
-  string url = 3 [(buf.validate.field).string = {
-    uri: true
-    max_len: 2048
-  }];
+  string url = 3 [
+    (buf.validate.field).string = {
+      uri: true
+      max_len: 2048
+    },
+    (buf.validate.field).cel = {
+      id: "http_url"
+      message: "http(s) の URL を指定してください"
+      expression: "this.matches('^https?://[^/?#]')"
+    }
+  ];
 }
 
 message UpdateChannelLinkResponse {

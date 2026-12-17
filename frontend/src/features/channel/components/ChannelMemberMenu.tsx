@@ -13,8 +13,6 @@ import { ChannelRole } from "#/gen/chat/v1/channel_member_service_pb.ts";
 
 import type { ChannelMember } from "#/gen/chat/v1/channel_member_service_pb.ts";
 
-const ROLES = [ChannelRole.MEMBER, ChannelRole.ADMIN];
-
 type ChannelMemberMenuProps = {
   workspaceId: string;
   channelId: string;
@@ -41,7 +39,7 @@ export const ChannelMemberMenu = ({
           </IconButton>
         }
       >
-        {ROLES.map((role) => (
+        {[ChannelRole.MEMBER, ChannelRole.ADMIN].map((role) => (
           <MenuItem
             key={role}
             icon={member.role === role ? <IconCheck aria-hidden /> : <span className="size-4" />}

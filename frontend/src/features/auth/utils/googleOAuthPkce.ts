@@ -66,15 +66,19 @@ export const takeGoogleOAuthResult = (url: string): GoogleOAuthResult | null => 
   if (raw === null) {
     return null;
   }
-  localStorage.removeItem(STORAGE_KEY);
-  const pending = pendingSchema.safeParse(JSON.parse(raw)).data;
+  let pending: z.infer<typeof pendingSchema> | undefined = undefined;
+  try {
+    pending = pendingSchema.safeParse(JSON.parse(raw)).data;
+  } catch {
+    // 壊れた値は要求がないものとして扱う
+  }
   const code = searchParams.get("code");
-  if (
-    pending === undefined ||
-    code === null ||
-    searchParams.get("state") !== pending.state ||
-    Date.now() - pending.createdAt > PENDING_TTL_MS
-  ) {
+  // 偽の戻り URL で進行中のログインを消されないよう、state が一致しないうちは要求を残す
+  if (pending !== undefined && searchParams.get("state") !== pending.state) {
+    return { type: "error" };
+  }
+  localStorage.removeItem(STORAGE_KEY);
+  if (pending === undefined || code === null || Date.now() - pending.createdAt > PENDING_TTL_MS) {
     return { type: "error" };
   }
   return {

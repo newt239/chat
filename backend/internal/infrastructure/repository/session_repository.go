@@ -123,6 +123,21 @@ func (r *sessionRepository) RevokeAllByUserID(ctx context.Context, userID string
 		Exec(ctx)
 }
 
+func (r *sessionRepository) RevokeOthersByUserID(ctx context.Context, userID, keepSessionID string) error {
+	uid, err := parseUUID(userID, "user ID")
+	if err != nil {
+		return err
+	}
+	keep, err := parseUUID(keepSessionID, "session ID")
+	if err != nil {
+		return err
+	}
+	return transaction.ResolveClient(ctx, r.client).Session.Update().
+		Where(session.UserID(uid), session.IDNEQ(keep), session.RevokedAtIsNil()).
+		SetRevokedAt(time.Now()).
+		Exec(ctx)
+}
+
 func (r *sessionRepository) DeleteExpired(ctx context.Context) error {
 	_, err := transaction.ResolveClient(ctx, r.client).Session.Delete().Where(session.ExpiresAtLT(time.Now())).Exec(ctx)
 	return err

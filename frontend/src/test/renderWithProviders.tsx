@@ -17,7 +17,7 @@ import { adminSearchSchema } from "#/features/admin/schemas.ts";
 import { browseChannelsSearchSchema, channelSearchSchema } from "#/features/channel/schemas.ts";
 import { searchQuerySchema } from "#/features/search/schemas.ts";
 import { workspaceSearchSchema } from "#/lib/overlaySearch.ts";
-import { sessionAtom } from "#/providers/store/auth.ts";
+import { sessionAtom } from "#/providers/store/store.ts";
 
 import type { ConnectRouter } from "@connectrpc/connect";
 

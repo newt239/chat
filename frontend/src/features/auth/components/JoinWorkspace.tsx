@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import { useMutation, useQuery } from "@connectrpc/connect-query";
 import { getRouteApi } from "@tanstack/react-router";
 import { useAtomValue } from "jotai";
@@ -10,7 +8,8 @@ import { TextField } from "#/components/ui/TextField/TextField.tsx";
 import { useCompleteLogin } from "#/features/auth/hooks/useCompleteLogin.ts";
 import { AuthService } from "#/gen/chat/v1/auth_service_pb.ts";
 import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
-import { sessionAtom } from "#/providers/store/auth.ts";
+import { formField } from "#/lib/formField.ts";
+import { sessionAtom } from "#/providers/store/store.ts";
 
 import { AuthCard } from "./AuthCard";
 import { AuthMethods } from "./AuthMethods";
@@ -28,9 +27,6 @@ export const JoinWorkspace = () => {
   const signUp = useMutation(AuthService.method.signUp, {
     onSuccess: useCompleteLogin(workspaceId),
   });
-  const [email, setEmail] = useState("");
-  const [displayName, setDisplayName] = useState("");
-  const [password, setPassword] = useState("");
 
   const footer = isAuthenticated ? null : (
     <>
@@ -66,8 +62,13 @@ export const JoinWorkspace = () => {
             passwordForm={
               emailSignupEnabled ? (
                 <PasswordAuthForm
-                  onSubmit={() => {
-                    signUp.mutate({ displayName, email, password, workspaceId });
+                  onSubmit={(data) => {
+                    signUp.mutate({
+                      displayName: formField(data, "displayName"),
+                      email: formField(data, "email"),
+                      password: formField(data, "password"),
+                      workspaceId,
+                    });
                   }}
                   error={signUp.error}
                   isPending={signUp.isPending}
@@ -75,27 +76,24 @@ export const JoinWorkspace = () => {
                 >
                   <TextField
                     label={t("auth.email")}
+                    name="email"
                     type="email"
                     autoComplete="email"
                     placeholder="email@example.com"
-                    value={email}
-                    onChange={setEmail}
                     isRequired
                   />
                   <TextField
                     label={t("auth.displayName")}
+                    name="displayName"
                     autoComplete="nickname"
-                    value={displayName}
-                    onChange={setDisplayName}
                     isRequired
                   />
                   <TextField
                     label={t("auth.password")}
+                    name="password"
                     description={t("auth.passwordRule")}
                     type="password"
                     autoComplete="new-password"
-                    value={password}
-                    onChange={setPassword}
                     minLength={8}
                     isRequired
                   />

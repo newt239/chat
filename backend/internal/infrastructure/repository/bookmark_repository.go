@@ -11,6 +11,7 @@ import (
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type bookmarkRepository struct {
@@ -72,7 +73,7 @@ func (r *bookmarkRepository) FindByUserID(ctx context.Context, userID, workspace
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(bookmarks, func(mb *ent.MessageBookmark) *entity.MessageBookmark {
+	return slicex.Map(bookmarks, func(mb *ent.MessageBookmark) *entity.MessageBookmark {
 		return &entity.MessageBookmark{
 			UserID:    mb.UserID.String(),
 			MessageID: mb.MessageID.String(),

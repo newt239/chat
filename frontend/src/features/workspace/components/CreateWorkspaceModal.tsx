@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId } from "react";
 
 import { useNavigate } from "@tanstack/react-router";
 import { Form } from "react-aria-components";
@@ -9,6 +9,7 @@ import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
 import { TextArea } from "#/components/ui/TextArea/TextArea.tsx";
 import { TextField } from "#/components/ui/TextField/TextField.tsx";
 import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
+import { formField } from "#/lib/formField.ts";
 
 import { useWorkspaceMutation } from "../hooks/useWorkspace";
 
@@ -18,18 +19,12 @@ type CreateWorkspaceModalProps = {
 
 // CreateWorkspaceRequest.id と同じ制約
 const WORKSPACE_ID_PATTERN = /^[a-z0-9][a-z0-9-]{1,10}[a-z0-9]$/;
-const FORM_ID = "create-workspace";
 
 export const CreateWorkspaceModal = ({ onClose }: CreateWorkspaceModalProps) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [id, setId] = useState("");
-  const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const formId = useId();
   const createWorkspace = useWorkspaceMutation(WorkspaceService.method.createWorkspace);
-  const idError =
-    isSubmitted && !WORKSPACE_ID_PATTERN.test(id) ? t("workspace.create.idInvalid") : undefined;
 
   return (
     <Dialog
@@ -41,23 +36,25 @@ export const CreateWorkspaceModal = ({ onClose }: CreateWorkspaceModalProps) => 
           <Button variant="secondary" onPress={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button type="submit" form={FORM_ID} isPending={createWorkspace.isPending}>
+          <Button type="submit" form={formId} isPending={createWorkspace.isPending}>
             {t("workspace.create.submit")}
           </Button>
         </>
       }
     >
       <Form
-        id={FORM_ID}
+        id={formId}
         className="flex flex-col gap-3"
         onSubmit={(event) => {
           event.preventDefault();
-          setIsSubmitted(true);
-          if (!WORKSPACE_ID_PATTERN.test(id)) {
-            return;
-          }
+          const data = new FormData(event.currentTarget);
+          const id = formField(data, "id");
           createWorkspace.mutate(
-            { description: description || undefined, id, name },
+            {
+              description: formField(data, "description") || undefined,
+              id,
+              name: formField(data, "name"),
+            },
             {
               onSuccess: () => {
                 void navigate({ params: { workspaceId: id }, to: "/app/$workspaceId" });
@@ -67,20 +64,17 @@ export const CreateWorkspaceModal = ({ onClose }: CreateWorkspaceModalProps) => 
         }}
       >
         <TextField
+          name="id"
           label={t("workspace.create.id")}
           description={t("workspace.create.idDescription")}
           placeholder="team-dev"
-          value={id}
-          onChange={setId}
-          errorMessage={idError}
+          validate={(value) =>
+            WORKSPACE_ID_PATTERN.test(value) ? null : t("workspace.create.idInvalid")
+          }
           isRequired
         />
-        <TextField label={t("workspace.create.name")} value={name} onChange={setName} isRequired />
-        <TextArea
-          label={t("workspace.create.description")}
-          value={description}
-          onChange={setDescription}
-        />
+        <TextField name="name" label={t("workspace.create.name")} isRequired />
+        <TextArea name="description" label={t("workspace.create.description")} />
         {createWorkspace.isError && (
           <p className="m-0 text-caption text-danger">{createWorkspace.error.message}</p>
         )}

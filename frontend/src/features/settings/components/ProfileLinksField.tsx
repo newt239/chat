@@ -6,8 +6,6 @@ import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
 import { TextField } from "#/components/ui/TextField/TextField.tsx";
 import { linkIconOf } from "#/features/member/utils/linkIcon.ts";
 
-import { MAX_PROFILE_LINKS } from "../utils/profileLinks";
-
 type ProfileLinksFieldProps = {
   value: string[];
   onChange: (value: string[]) => void;
@@ -50,7 +48,8 @@ export const ProfileLinksField = ({ value, onChange }: ProfileLinksFieldProps) =
           </div>
         );
       })}
-      {value.length < MAX_PROFILE_LINKS && (
+      {/* proto の ProfileLinks.urls の max_items と同じ上限 */}
+      {value.length < 5 && (
         <Button
           variant="ghost"
           size="sm"

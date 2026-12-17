@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+
 import { Outlet, useParams } from "@tanstack/react-router";
 
 import { useChannelRealtimeSync } from "#/features/channel/hooks/useChannelRealtimeSync.ts";
@@ -6,9 +8,10 @@ import { useCustomEmojiRealtimeSync } from "#/features/customEmoji/hooks/useCust
 import { useDesktopNotifications } from "#/features/notification/hooks/useDesktopNotifications.ts";
 import { useSyncPushToken } from "#/features/notification/hooks/usePushNotifications.ts";
 import { useIsMobile } from "#/hooks/useMediaQuery.ts";
+import { isTauri } from "#/lib/platform/platform.ts";
 
-import { useAppBadge } from "../hooks/useAppBadge";
 import { useGlobalShortcuts } from "../hooks/useGlobalShortcuts";
+import { useUnreadSummary } from "../hooks/useUnreadSummary";
 import { MobileShell } from "./MobileShell";
 import { RightSidePanel } from "./RightSidePanel";
 import { Sidebar } from "./Sidebar";
@@ -17,6 +20,22 @@ import { WorkspaceDialogs } from "./WorkspaceDialogs";
 
 type AppShellProps = {
   workspaceId: string;
+};
+
+// React Compiler はコンポーネント内の動的 import を扱えないため外に出す。Badging API がなければ何もしない
+const setAppBadge = async (count: number) => {
+  if (isTauri) {
+    const { getCurrentWindow } = await import("@tauri-apps/api/window");
+    // Windows では対応していないため失敗しても無視する
+    await getCurrentWindow()
+      .setBadgeCount(count > 0 ? count : undefined)
+      .catch(() => {});
+    return;
+  }
+  if (!("setAppBadge" in navigator)) {
+    return;
+  }
+  await (count > 0 ? navigator.setAppBadge(count) : navigator.clearAppBadge());
 };
 
 // ワークスペース内の画面の枠。デスクトップは上にトップバー、その下の地色の上にサイドバー・各ページ・右パネルを並べる
@@ -31,8 +50,14 @@ export const AppShell = ({ workspaceId }: AppShellProps) => {
   useGlobalShortcuts(workspaceId);
   useChannelViewersSync();
   useCustomEmojiRealtimeSync(workspaceId);
-  useAppBadge(workspaceId);
+  const { activityUnread, dmUnread } = useUnreadSummary(workspaceId);
+  const unreadCount = activityUnread + dmUnread;
   useSyncPushToken();
+
+  // インストールしたアプリのアイコンに未読数を出す
+  useEffect(() => {
+    void setAppBadge(unreadCount);
+  }, [unreadCount]);
 
   return (
     <>

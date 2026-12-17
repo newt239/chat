@@ -11,8 +11,7 @@ import { focusRing } from "#/components/ui/styles/styles.ts";
 import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
 import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory.ts";
 import { EmojiPicker } from "#/features/reaction/components/EmojiPicker.tsx";
-
-import { quickReactions } from "../hooks/useMessageMenuActions";
+import { quickReactions } from "#/features/reaction/utils/groupReactions.ts";
 
 import type { MessageMenuAction } from "../hooks/useMessageMenuActions";
 

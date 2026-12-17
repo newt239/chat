@@ -10,7 +10,7 @@ import { ChannelSectionMenu } from "#/features/channel/components/ChannelSection
 import { DMList } from "#/features/channel/components/DMList.tsx";
 import { useChannelCategories } from "#/features/channel/hooks/useChannelCategories.ts";
 import { UserGroupNavList } from "#/features/userGroup/components/UserGroupNavList.tsx";
-import { useIsWorkspaceAdmin } from "#/hooks/useIsWorkspaceAdmin.ts";
+import { useIsWorkspaceAdmin } from "#/features/workspace/hooks/useIsWorkspaceAdmin.ts";
 import { openDialog } from "#/lib/overlaySearch.ts";
 
 import { SidebarSection } from "./SidebarSection";

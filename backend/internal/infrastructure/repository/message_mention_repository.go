@@ -9,6 +9,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type messageMentionRepository struct {
@@ -33,10 +34,10 @@ func (r *messageMentionRepository) FindByMessageIDs(ctx context.Context, message
 	if err != nil {
 		return nil, nil, err
 	}
-	userMentions := convertAll(users, func(m *ent.MessageUserMention) *entity.MessageUserMention {
+	userMentions := slicex.Map(users, func(m *ent.MessageUserMention) *entity.MessageUserMention {
 		return &entity.MessageUserMention{MessageID: m.MessageID.String(), UserID: m.UserID.String(), ViaGroupID: optionalString(m.ViaGroupID)}
 	})
-	groupMentions := convertAll(groups, func(m *ent.MessageGroupMention) *entity.MessageGroupMention {
+	groupMentions := slicex.Map(groups, func(m *ent.MessageGroupMention) *entity.MessageGroupMention {
 		return &entity.MessageGroupMention{MessageID: m.MessageID.String(), GroupID: m.GroupID.String()}
 	})
 	return userMentions, groupMentions, nil

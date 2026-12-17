@@ -1,3 +1,4 @@
+import { buildTokens, defaultTheme } from "@chat/design-tokens/theme";
 import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
@@ -5,13 +6,13 @@ import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 import { defineConfig } from "vite-plus";
 
-import { pwaColors } from "./src/lib/pwaColors";
-
 const generatedFiles = ["src/gen/", "src/routeTree.gen.ts"];
 
 export default defineConfig(({ mode }) => {
   // Tauri のアプリでは Service Worker を使わず、通知もネイティブで出す
   const isTauri = mode === "tauri";
+  // マニフェストの色は既定テーマ（ライト）のトークンに合わせる
+  const tokens = buildTokens(defaultTheme, "light");
 
   return {
     // モバイルアプリかどうかを TAURI_ENV_PLATFORM で判定するため
@@ -223,7 +224,7 @@ export default defineConfig(({ mode }) => {
         filename: "sw.ts",
         injectRegister: false,
         manifest: {
-          background_color: pwaColors.background,
+          background_color: tokens.bg,
           categories: ["social", "productivity"],
           description: "チャンネルと DM で会話するチームチャット",
           display: "standalone",
@@ -241,7 +242,7 @@ export default defineConfig(({ mode }) => {
             { name: "検索", url: "/app/?open=search" },
           ],
           start_url: "/app/",
-          theme_color: pwaColors.theme,
+          theme_color: tokens.surface,
         },
         pwaAssets: {
           image: "public/logo.svg",

@@ -9,6 +9,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type channelCategoryRepository struct {
@@ -47,7 +48,7 @@ func (r *channelCategoryRepository) FindByUser(ctx context.Context, userID strin
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(categories, channelCategoryToEntity), nil
+	return slicex.Map(categories, channelCategoryToEntity), nil
 }
 
 func (r *channelCategoryRepository) Create(ctx context.Context, category *entity.ChannelCategory) error {
@@ -132,6 +133,6 @@ func channelCategoryToEntity(category *ent.ChannelCategory) *entity.ChannelCateg
 		Position:    category.Position,
 		UserID:      category.UserID.String(),
 		WorkspaceID: category.WorkspaceID,
-		ChannelIDs:  convertAll(category.Edges.Items, func(item *ent.ChannelCategoryItem) string { return item.ChannelID.String() }),
+		ChannelIDs:  slicex.Map(category.Edges.Items, func(item *ent.ChannelCategoryItem) string { return item.ChannelID.String() }),
 	}
 }

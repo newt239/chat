@@ -14,7 +14,7 @@ type AttachmentImageProps = {
 // 署名付き URL を取得して表示する。取得中は枠だけを出してレイアウトを保つ
 export const AttachmentImage = ({ attachmentId, alt, className }: AttachmentImageProps) => {
   const { t } = useTranslation();
-  const { data: url, isError } = useAttachmentUrl(attachmentId, false);
+  const { url, isError } = useAttachmentUrl(attachmentId, false);
 
   if (isError) {
     return (

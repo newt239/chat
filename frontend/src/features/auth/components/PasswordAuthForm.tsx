@@ -5,7 +5,7 @@ import { Form } from "react-aria-components";
 import { Button } from "#/components/ui/Button/Button.tsx";
 
 type PasswordAuthFormProps = {
-  onSubmit: () => void;
+  onSubmit: (data: FormData) => void;
   error: Error | null;
   isPending: boolean;
   submitLabel: string;
@@ -23,7 +23,7 @@ export const PasswordAuthForm = ({
     className="flex flex-col gap-4"
     onSubmit={(event) => {
       event.preventDefault();
-      onSubmit();
+      onSubmit(new FormData(event.currentTarget));
     }}
   >
     {children}

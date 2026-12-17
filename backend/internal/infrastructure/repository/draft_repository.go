@@ -14,6 +14,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type draftRepository struct {
@@ -73,7 +74,7 @@ func (r *draftRepository) FindByWorkspace(ctx context.Context, userID string, wo
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(drafts, draftToEntity), nil
+	return slicex.Map(drafts, draftToEntity), nil
 }
 
 func (r *draftRepository) Upsert(ctx context.Context, d *entity.Draft) error {

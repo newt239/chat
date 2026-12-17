@@ -8,6 +8,7 @@ import (
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	domainservice "github.com/newt239/chat/internal/domain/service"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type CreateInput struct {
@@ -123,10 +124,7 @@ func (i *Interactor) List(ctx context.Context, workspaceID, requestedBy string) 
 	if err != nil {
 		return nil, err
 	}
-	inviterIDs := make([]string, 0, len(invitations))
-	for _, inv := range invitations {
-		inviterIDs = append(inviterIDs, inv.InvitedBy)
-	}
+	inviterIDs := slicex.Map(invitations, func(inv *entity.Invitation) string { return inv.InvitedBy })
 	inviters, err := i.userRepo.FindByIDs(ctx, inviterIDs)
 	if err != nil {
 		return nil, err

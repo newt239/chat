@@ -1,3 +1,5 @@
+import { use } from "react";
+
 import { create } from "@bufbuild/protobuf";
 import { buildTokens, themePresets } from "@chat/design-tokens/theme";
 import { render, screen } from "@testing-library/react";
@@ -13,7 +15,7 @@ import {
 } from "#/providers/store/preferences.ts";
 import { QueryWrapper } from "#/test/QueryWrapper.tsx";
 
-import { useColorMode } from "./colorMode";
+import { ColorModeContext } from "./colorMode";
 import { ThemeProvider } from "./ThemeProvider";
 
 import type { Preferences } from "#/providers/store/preferences.ts";
@@ -22,7 +24,7 @@ const Probe = () => {
   const { t } = useTranslation();
   return (
     <p>
-      {useColorMode()} {t("common.cancel")}
+      {use(ColorModeContext)} {t("common.cancel")}
     </p>
   );
 };

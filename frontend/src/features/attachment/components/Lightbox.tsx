@@ -37,7 +37,7 @@ export const Lightbox = ({ images, message, index, onIndexChange }: LightboxProp
   const isMobile = useIsMobile();
   const displayName = useDisplayName();
   const image = index === null ? undefined : images[index];
-  const { data: url } = useAttachmentUrl(image?.id ?? null, false);
+  const { url } = useAttachmentUrl(image?.id ?? null, false);
   const hasMany = images.length > 1;
 
   const move = (delta: number) => {

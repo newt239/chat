@@ -18,13 +18,6 @@ import (
 var (
 	ErrScheduledMessageNotFound = domerr.New(domerr.ErrNotFound, "予約メッセージが見つかりません")
 	ErrScheduleInPast           = domerr.New(domerr.ErrValidation, "予約日時は現在より後にしてください")
-	ErrNotEditable              = domerr.New(domerr.ErrFailedPrecondition, "送信中または送信済みの予約は変更できません")
-)
-
-const (
-	dispatchBatchSize = 50
-	// 送信中のまま staleSendingAfter を過ぎた予約は、送信の途中でサーバーが止まったものとして失敗にする
-	staleSendingAfter = 5 * time.Minute
 )
 
 // MessagePoster は予約した内容を通常の投稿と同じ経路で投稿します
@@ -117,7 +110,7 @@ func (i *Interactor) Reschedule(ctx context.Context, input RescheduleInput) erro
 		return err
 	}
 	if !message.IsEditable() {
-		return ErrNotEditable
+		return domerr.ErrScheduledNotEditable
 	}
 	if strings.TrimSpace(input.Body) == "" && len(message.AttachmentIDs) == 0 && message.Location == nil {
 		return messageuc.ErrEmptyMessage
@@ -137,7 +130,7 @@ func (i *Interactor) Delete(ctx context.Context, id, userID string) error {
 		return err
 	}
 	if message.Status == entity.ScheduledMessageSending {
-		return ErrNotEditable
+		return domerr.ErrScheduledNotEditable
 	}
 	return i.scheduledRepo.Delete(ctx, id)
 }
@@ -152,7 +145,7 @@ func (i *Interactor) SendNow(ctx context.Context, id, userID string) error {
 		return fmt.Errorf("failed to claim scheduled message: %w", err)
 	}
 	if message == nil {
-		return ErrNotEditable
+		return domerr.ErrScheduledNotEditable
 	}
 	i.send(ctx, message)
 	return nil
@@ -161,7 +154,8 @@ func (i *Interactor) SendNow(ctx context.Context, id, userID string) error {
 // DispatchDue は期限の来た予約を送り、処理した件数を返します
 func (i *Interactor) DispatchDue(ctx context.Context) (int, error) {
 	now := time.Now()
-	messages, err := i.scheduledRepo.ClaimDue(ctx, now, now.Add(-staleSendingAfter), dispatchBatchSize)
+	// 送信中のまま5分を過ぎた予約は、送信の途中でサーバーが止まったものとして失敗にする
+	messages, err := i.scheduledRepo.ClaimDue(ctx, now, now.Add(-5*time.Minute), 50)
 	if err != nil {
 		return 0, fmt.Errorf("failed to claim due messages: %w", err)
 	}

@@ -37,7 +37,7 @@ ARG VITE_FIREBASE_VAPID_KEY
 
 RUN pnpm run build
 
-FROM nginx:alpine
+FROM nginx:1.29-alpine
 
 COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/frontend/dist /usr/share/nginx/html

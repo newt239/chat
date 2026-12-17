@@ -3,15 +3,13 @@ import { useQuery } from "@connectrpc/connect-query";
 import { useTranslation } from "react-i18next";
 
 import { Link } from "#/components/ui/Link/Link.tsx";
+import { isAdminRole } from "#/features/workspace/hooks/useIsWorkspaceAdmin.ts";
 import { AdminService } from "#/gen/chat/v1/admin_service_pb.ts";
 import { usePreferences } from "#/hooks/usePreferences.ts";
-import { isAdminRole } from "#/lib/isAdminRole.ts";
 
 import { AuditLogTable } from "./AuditLogTable";
 
 import type { AdminMember } from "#/gen/chat/v1/admin_service_pb.ts";
-
-const TOP_MEMBERS = 5;
 
 type AdminOverviewTabProps = {
   workspaceId: string;
@@ -60,7 +58,7 @@ export const AdminOverviewTab = ({ workspaceId, members }: AdminOverviewTabProps
               {members
                 .filter((member) => valueOf(member) > 0)
                 .toSorted((a, b) => valueOf(b) - valueOf(a))
-                .slice(0, TOP_MEMBERS)
+                .slice(0, 5)
                 .map((member) => (
                   <li key={member.userId}>
                     <span className="flex justify-between gap-2">

@@ -4,7 +4,6 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test } from "vite-plus/test";
 
-import { MAX_PROFILE_LINKS } from "../utils/profileLinks";
 import { ProfileLinksField } from "./ProfileLinksField";
 
 const Harness = ({ initial }: { initial: string[] }) => {
@@ -29,9 +28,7 @@ describe("ProfileLinksField", () => {
   });
 
   test("上限まで入れたら追加ボタンを出さない", () => {
-    render(
-      <Harness initial={Array.from({ length: MAX_PROFILE_LINKS }, () => "https://a.example")} />,
-    );
+    render(<Harness initial={Array.from({ length: 5 }, () => "https://a.example")} />);
     expect(screen.queryByRole("button", { name: "リンクを追加" })).not.toBeInTheDocument();
   });
 });

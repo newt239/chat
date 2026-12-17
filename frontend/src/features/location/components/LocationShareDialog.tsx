@@ -1,13 +1,15 @@
-import { useState } from "react";
-
+import { create } from "@bufbuild/protobuf";
 import { IconLoader2 } from "@tabler/icons-react";
+import { useQuery } from "@tanstack/react-query";
+import { Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "#/components/ui/Button/Button.tsx";
 import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
 import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { MessageLocationSchema } from "#/gen/chat/v1/message_pb.ts";
+import { formField } from "#/lib/formField.ts";
 
-import { useCurrentPosition } from "../hooks/useCurrentPosition";
 import { formatCoordinates } from "../utils/location";
 
 import type { MessageLocation } from "#/gen/chat/v1/message_pb.ts";
@@ -20,8 +22,39 @@ type LocationShareDialogProps = {
 // 開いている間だけ描画し、開くたびに現在地を取り直す
 export const LocationShareDialog = ({ onClose, onConfirm }: LocationShareDialogProps) => {
   const { t } = useTranslation();
-  const { state, locate } = useCurrentPosition();
-  const [label, setLabel] = useState("");
+  const position = useQuery({
+    gcTime: 0,
+    queryFn: () =>
+      new Promise<MessageLocation>((resolve, reject) => {
+        if (!("geolocation" in navigator)) {
+          reject(new Error("geolocation unavailable"));
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          ({ coords }) => {
+            resolve(
+              create(MessageLocationSchema, {
+                accuracyMeters: coords.accuracy,
+                latitude: coords.latitude,
+                longitude: coords.longitude,
+              }),
+            );
+          },
+          (error) => {
+            // cause に、許可されなかったかどうかを入れる
+            reject(new Error(error.message, { cause: error.code === error.PERMISSION_DENIED }));
+          },
+          { enableHighAccuracy: true, maximumAge: 30_000, timeout: 15_000 },
+        );
+      }),
+    queryKey: ["currentPosition"],
+    refetchOnReconnect: false,
+    refetchOnWindowFocus: false,
+    retry: false,
+    staleTime: 0,
+  });
+  const isLocating = position.isFetching;
+  const location = isLocating ? undefined : position.data;
 
   return (
     <Dialog
@@ -34,47 +67,63 @@ export const LocationShareDialog = ({ onClose, onConfirm }: LocationShareDialogP
           <Button variant="secondary" onPress={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button
-            isDisabled={state.status !== "ready"}
-            onPress={() => {
-              if (state.status !== "ready") {
-                return;
-              }
-              onConfirm({ ...state.location, label: label.trim() || undefined });
-              onClose();
-            }}
-          >
+          <Button type="submit" form="location-share" isDisabled={location === undefined}>
             {t("location.share.confirm")}
           </Button>
         </>
       }
     >
-      {state.status === "ready" ? (
-        <p className="m-0 font-mono text-caption text-subtle tabular-nums">
-          {formatCoordinates(state.location, t)}
-        </p>
-      ) : state.status === "locating" ? (
-        <span className="inline-flex items-center gap-1.5 text-caption text-muted [&_svg]:size-4">
-          <IconLoader2 aria-hidden className="animate-spin motion-reduce:animate-none" />
-          {t("location.share.locating")}
-        </span>
-      ) : (
-        <span className="flex flex-wrap items-center gap-2 text-caption">
-          <span role="alert" className="text-danger">
-            {t(`location.share.${state.reason}`)}
+      <Form
+        id="location-share"
+        className="flex flex-col gap-3"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (location === undefined) {
+            return;
+          }
+          onConfirm({
+            ...location,
+            label: formField(new FormData(event.currentTarget), "label").trim() || undefined,
+          });
+          onClose();
+        }}
+      >
+        {isLocating ? (
+          <span className="inline-flex items-center gap-1.5 text-caption text-muted [&_svg]:size-4">
+            <IconLoader2 aria-hidden className="animate-spin motion-reduce:animate-none" />
+            {t("location.share.locating")}
           </span>
-          <Button variant="secondary" size="sm" onPress={locate}>
-            {t("location.share.retry")}
-          </Button>
-        </span>
-      )}
-      <TextField
-        label={t("location.share.label")}
-        placeholder={t("location.share.labelPlaceholder")}
-        value={label}
-        onChange={setLabel}
-        maxLength={100}
-      />
+        ) : location === undefined ? (
+          <span className="flex flex-wrap items-center gap-2 text-caption">
+            <span role="alert" className="text-danger">
+              {t(
+                position.error?.cause === true
+                  ? "location.share.denied"
+                  : "location.share.unavailable",
+              )}
+            </span>
+            <Button
+              variant="secondary"
+              size="sm"
+              onPress={() => {
+                void position.refetch();
+              }}
+            >
+              {t("location.share.retry")}
+            </Button>
+          </span>
+        ) : (
+          <p className="m-0 font-mono text-caption text-subtle tabular-nums">
+            {formatCoordinates(location, t)}
+          </p>
+        )}
+        <TextField
+          name="label"
+          label={t("location.share.label")}
+          placeholder={t("location.share.labelPlaceholder")}
+          maxLength={100}
+        />
+      </Form>
     </Dialog>
   );
 };

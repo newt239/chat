@@ -20,11 +20,6 @@ type UpdateMeInput struct {
 	Links *[]string
 }
 
-// UserCloser は全セッションを失効させたユーザーのリアルタイム接続を切ります
-type UserCloser interface {
-	CloseUser(userID string)
-}
-
 // ErrOwnerCannotDelete はオーナーのいないワークスペースを残さないためのエラーです
 var ErrOwnerCannotDelete = domerr.New(domerr.ErrFailedPrecondition, "ワークスペースのオーナーはアカウントを削除できません。先にワークスペースを削除してください")
 
@@ -33,7 +28,7 @@ type Interactor struct {
 	sessionRepo   domainrepository.SessionRepository
 	workspaceRepo domainrepository.WorkspaceRepository
 	passwordSvc   auth.PasswordService
-	userCloser    UserCloser
+	userCloser    auth.ConnectionCloser
 }
 
 func New(
@@ -41,13 +36,13 @@ func New(
 	sessionRepo domainrepository.SessionRepository,
 	workspaceRepo domainrepository.WorkspaceRepository,
 	passwordSvc auth.PasswordService,
-	userCloser UserCloser,
+	userCloser auth.ConnectionCloser,
 ) *Interactor {
 	return &Interactor{userRepo: userRepo, sessionRepo: sessionRepo, workspaceRepo: workspaceRepo, passwordSvc: passwordSvc, userCloser: userCloser}
 }
 
-// UpdatePassword は現在のパスワードを確認した上でパスワードを変更し、全セッションを失効させます
-func (i *Interactor) UpdatePassword(ctx context.Context, userID, currentPassword, newPassword string) error {
+// UpdatePassword は現在のパスワードを確認した上でパスワードを変更し、操作中のセッション以外を失効させます
+func (i *Interactor) UpdatePassword(ctx context.Context, userID, sessionID, currentPassword, newPassword string) error {
 	u, err := i.findMe(ctx, userID)
 	if err != nil {
 		return err
@@ -65,14 +60,10 @@ func (i *Interactor) UpdatePassword(ctx context.Context, userID, currentPassword
 		return err
 	}
 
-	// パスワード変更後は他端末のセッションも無効化する
-	return i.revokeAllSessions(ctx, userID)
-}
-
-func (i *Interactor) revokeAllSessions(ctx context.Context, userID string) error {
-	if err := i.sessionRepo.RevokeAllByUserID(ctx, userID); err != nil {
+	if err := i.sessionRepo.RevokeOthersByUserID(ctx, userID, sessionID); err != nil {
 		return err
 	}
+	// 操作中の接続も切れるが、クライアントが再接続すれば継続できる
 	i.userCloser.CloseUser(userID)
 	return nil
 }

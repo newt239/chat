@@ -40,6 +40,23 @@ describe("ScheduleSendMenu", () => {
     expect(onSchedule).toHaveBeenCalledWith(new Date(2026, 8, 30, 9, 0));
   });
 
+  test.each([
+    ["月曜", new Date(2026, 8, 28, 8, 0)],
+    ["日曜", new Date(2026, 9, 4, 20, 0)],
+    ["火曜", new Date(2026, 8, 29, 14, 25, 40)],
+  ])("%sなら次の月曜 9:00 は翌週・翌日の月曜になる", async (_, now) => {
+    vi.setSystemTime(now);
+    const onSchedule = vi.fn<(scheduledAt: Date) => void>();
+    render(<ScheduleSendMenu isDisabled={false} onSchedule={onSchedule} />, {
+      wrapper: QueryWrapper,
+    });
+
+    await userEvent.click(screen.getByRole("button", { name: "送信を予約" }));
+    await userEvent.click(screen.getByRole("menuitem", { name: "次の月曜 9:00" }));
+
+    expect(onSchedule).toHaveBeenCalledWith(new Date(2026, 9, 5, 9, 0));
+  });
+
   test("送信できないときは開けない", () => {
     render(<ScheduleSendMenu isDisabled onSchedule={vi.fn<(scheduledAt: Date) => void>()} />, {
       wrapper: QueryWrapper,

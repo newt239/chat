@@ -9,6 +9,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/domain/service"
+	"github.com/newt239/chat/internal/slicex"
 	"github.com/newt239/chat/internal/usecase/message"
 )
 
@@ -55,10 +56,7 @@ func (i *Interactor) ListBookmarks(ctx context.Context, userID, workspaceID stri
 	if err != nil {
 		return nil, fmt.Errorf("failed to fetch bookmarks: %w", err)
 	}
-	channelIDs := make([]string, len(bookmarks))
-	for idx, bookmark := range bookmarks {
-		channelIDs[idx] = bookmark.Message.ChannelID
-	}
+	channelIDs := slicex.Map(bookmarks, func(bookmark *entity.MessageBookmark) string { return bookmark.Message.ChannelID })
 	channels, err := i.channelAccessSvc.AccessibleChannelsByIDs(ctx, channelIDs, userID)
 	if err != nil {
 		return nil, err

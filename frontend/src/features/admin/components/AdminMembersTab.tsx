@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { formatBytes, formatNumber, formatRelativeTime } from "@chat/i18n/format";
+import { getRouteApi } from "@tanstack/react-router";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 
@@ -18,15 +19,14 @@ import { workspaceRoleKey, workspaceRoles } from "#/features/member/utils/worksp
 import { WorkspaceRole } from "#/gen/chat/v1/workspace_service_pb.ts";
 import { useDateFormat } from "#/hooks/useDateFormat.ts";
 import { toDate } from "#/lib/timestamp.ts";
-import { myUserIdAtom } from "#/providers/store/auth.ts";
+import { myUserIdAtom } from "#/providers/store/store.ts";
 
 import { MemberSuspendButton } from "./MemberSuspendButton";
 import { RoleSelect } from "./RoleSelect";
 
-import type { WorkspaceRoleKey } from "#/features/member/utils/workspaceRoleKeys.ts";
 import type { AdminMember } from "#/gen/chat/v1/admin_service_pb.ts";
 
-type RoleFilter = WorkspaceRoleKey | "all";
+const adminRoute = getRouteApi("/app/$workspaceId/admin");
 
 const memberColumns = [
   { isNumeric: false, key: "member" },
@@ -48,8 +48,8 @@ export const AdminMembersTab = ({ workspaceId, members }: AdminMembersTabProps) 
   const { formatDateTime, locale } = useDateFormat();
   const myId = useAtomValue(myUserIdAtom);
   const { remove, updateRole } = useAdminActions();
-  const [query, setQuery] = useState("");
-  const [roleFilter, setRoleFilter] = useState<RoleFilter>("all");
+  const { query = "", role: roleFilter = "all" } = adminRoute.useSearch();
+  const navigate = adminRoute.useNavigate();
   const [removing, setRemoving] = useState<AdminMember | null>(null);
   const now = new Date();
 
@@ -66,7 +66,12 @@ export const AdminMembersTab = ({ workspaceId, members }: AdminMembersTabProps) 
       <div className="flex flex-wrap items-end gap-2">
         <SearchField
           value={query}
-          onChange={setQuery}
+          onChange={(value) => {
+            void navigate({
+              replace: true,
+              search: (prev) => ({ ...prev, query: value || undefined }),
+            });
+          }}
           label={t("admin.members.search")}
           className="flex-1 basis-50"
         />
@@ -74,7 +79,12 @@ export const AdminMembersTab = ({ workspaceId, members }: AdminMembersTabProps) 
           label={t("admin.members.columns.role")}
           className="w-40"
           value={roleFilter}
-          onChange={setRoleFilter}
+          onChange={(value) => {
+            void navigate({
+              replace: true,
+              search: (prev) => ({ ...prev, role: value === "all" ? undefined : value }),
+            });
+          }}
           options={[
             { label: t("admin.members.allRoles"), value: "all" },
             ...workspaceRoles.map(({ key }) => ({ label: t(`member.role.${key}`), value: key })),

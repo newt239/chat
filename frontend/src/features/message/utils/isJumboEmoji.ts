@@ -1,6 +1,5 @@
 import { CUSTOM_EMOJI_IN_TEXT } from "#/features/customEmoji/utils/customEmoji.ts";
 
-const MAX_EMOJI = 8;
 // 絵文字・肌の色・国旗・異体字セレクタ・ZWJ・キーキャップと空白だけの文字列
 const EMOJI_ONLY =
   /^(?:\p{Extended_Pictographic}|\p{Emoji_Modifier}|\p{Regional_Indicator}|\u{FE0F}|\u{200D}|\u{20E3}|\s)+$/u;
@@ -14,5 +13,5 @@ export const isJumboEmoji = (body: string, customEmojiNames: ReadonlyMap<string,
       customEmojiNames.has(name) ? "😀" : token,
     )
     .replaceAll(/\s/g, "");
-  return text !== "" && EMOJI_ONLY.test(text) && [...segmenter.segment(text)].length <= MAX_EMOJI;
+  return text !== "" && EMOJI_ONLY.test(text) && [...segmenter.segment(text)].length <= 8;
 };

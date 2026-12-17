@@ -727,13 +727,13 @@ const file_chat_v1_user_service_proto_rawDesc = "" +
 	"\x1achat/v1/user_service.proto\x12\achat.v1\x1a\x1bbuf/validate/validate.proto\x1a\x12chat/v1/user.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x0e\n" +
 	"\fGetMeRequest\"2\n" +
 	"\rGetMeResponse\x12!\n" +
-	"\x04user\x18\x01 \x01(\v2\r.chat.v1.UserR\x04user\"\xb7\x02\n" +
+	"\x04user\x18\x01 \x01(\v2\r.chat.v1.UserR\x04user\"\xf1\x02\n" +
 	"\x0fUpdateMeRequest\x12/\n" +
 	"\fdisplay_name\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01H\x00R\vdisplayName\x88\x01\x01\x12\x15\n" +
-	"\x03bio\x18\x02 \x01(\tH\x01R\x03bio\x88\x01\x01\x12\x86\x01\n" +
+	"\x03bio\x18\x02 \x01(\tH\x01R\x03bio\x88\x01\x01\x12\xc0\x01\n" +
 	"\n" +
-	"avatar_url\x18\x03 \x01(\tBb\xbaH_\xba\x01W\n" +
-	"\furi_or_empty\x12+URL か空文字を指定してください\x1a\x1athis == '' || this.isUri()r\x03\x18\x80\x10H\x02R\tavatarUrl\x88\x01\x01\x12+\n" +
+	"avatar_url\x18\x03 \x01(\tB\x9b\x01\xbaH\x97\x01\xba\x01\x8e\x01\n" +
+	"\x11http_url_or_empty\x127http(s) の URL か空文字を指定してください\x1a@this == '' || (this.isUri() && this.matches('^https?://[^/?#]'))r\x03\x18\x80\x10H\x02R\tavatarUrl\x88\x01\x01\x12+\n" +
 	"\x05links\x18\x04 \x01(\v2\x15.chat.v1.ProfileLinksR\x05linksB\x0f\n" +
 	"\r_display_nameB\x06\n" +
 	"\x04_bioB\r\n" +

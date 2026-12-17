@@ -6,10 +6,11 @@ import { useTranslation } from "react-i18next";
 import { Button } from "#/components/ui/Button/Button.tsx";
 import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
 import { Slider } from "#/components/ui/Slider/Slider.tsx";
-
-import { cropImage } from "./cropImage";
+import { canvasToBlob } from "#/lib/canvasToBlob.ts";
 
 import type { Area } from "react-easy-crop";
+
+const OUTPUT_SIZE = 256;
 
 type ImageCropDialogProps = {
   // 切り抜く画像の URL。null なら閉じている
@@ -26,6 +27,23 @@ export const ImageCropDialog = ({ src, isPending, onCancel, onCrop }: ImageCropD
   const [zoom, setZoom] = useState(1);
   const [area, setArea] = useState<Area | null>(null);
 
+  // 256px 四方の WebP にする。書き出せないブラウザでは PNG になる
+  const apply = async () => {
+    if (src === null || area === null) {
+      return;
+    }
+    const image = new Image();
+    image.src = src;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = OUTPUT_SIZE;
+    canvas.height = OUTPUT_SIZE;
+    canvas
+      .getContext("2d")
+      ?.drawImage(image, area.x, area.y, area.width, area.height, 0, 0, OUTPUT_SIZE, OUTPUT_SIZE);
+    onCrop(await canvasToBlob(canvas, "image/webp", 0.9));
+  };
+
   return (
     <Dialog
       isOpen={src !== null}
@@ -40,9 +58,7 @@ export const ImageCropDialog = ({ src, isPending, onCancel, onCrop }: ImageCropD
             isDisabled={area === null}
             isPending={isPending}
             onPress={() => {
-              if (src !== null && area !== null) {
-                void cropImage(src, area).then(onCrop);
-              }
+              void apply();
             }}
           >
             {t("ui.imageCrop.apply")}

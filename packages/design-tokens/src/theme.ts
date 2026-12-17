@@ -1,4 +1,4 @@
-import { oklchToHex } from "./color";
+import { oklchToHex } from "./color.ts";
 
 // カスタムテーマとして保存するのはこの 2 値だけ
 export type ThemeInput = {

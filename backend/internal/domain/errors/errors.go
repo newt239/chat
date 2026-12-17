@@ -38,6 +38,8 @@ var (
 	ErrWorkspaceNotFound     = New(ErrNotFound, "ワークスペースが見つかりません")
 	ErrUserNotFound          = New(ErrNotFound, "ユーザーが見つかりません")
 	ErrChannelNotFound       = New(ErrNotFound, "チャンネルが見つかりません")
+	ErrCannotModifyDM        = New(ErrFailedPrecondition, "DM とグループ DM は変更できません")
+	ErrScheduledNotEditable  = New(ErrFailedPrecondition, "送信中または送信済みの予約は変更できません")
 	ErrMessageNotFound       = New(ErrNotFound, "メッセージが見つかりません")
 	ErrParentMessageNotFound = New(ErrNotFound, "返信先のメッセージが見つかりません")
 	ErrAttachmentNotFound    = New(ErrNotFound, "添付ファイルが見つかりません")

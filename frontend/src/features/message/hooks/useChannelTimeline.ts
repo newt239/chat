@@ -12,7 +12,7 @@ import {
 } from "#/features/message/utils/updateTimelineMessage.ts";
 import { pinListKey } from "#/features/pin/hooks/useTogglePin.ts";
 import { ThreadMetadataSchema, TimelineItemSchema } from "#/gen/chat/v1/message_pb.ts";
-import { myUserIdAtom } from "#/providers/store/auth.ts";
+import { myUserIdAtom } from "#/providers/store/store.ts";
 import { useWsClient } from "#/providers/ws/useWsClient.ts";
 
 import { messagePagesKey } from "./useMessagePages";

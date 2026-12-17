@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 import { focusRing } from "#/components/ui/styles/styles.ts";
 import { formatDuration } from "#/lib/formatDuration.ts";
 
+import { linkCardClassName } from "../utils/linkCardClassName";
+
 import type { OgpData, YouTubeVideo } from "#/gen/chat/v1/message_pb.ts";
 
 type YouTubeCardProps = {
@@ -19,7 +21,7 @@ export const YouTubeCard = ({ url, ogp, video }: YouTubeCardProps) => {
   const thumbnail = ogp.imageUrl ?? `https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`;
 
   return (
-    <div className="w-105 max-w-full overflow-hidden rounded-lg border border-border bg-surface font-sans">
+    <div className={linkCardClassName}>
       <Link
         href={url}
         target="_blank"
@@ -27,7 +29,13 @@ export const YouTubeCard = ({ url, ogp, video }: YouTubeCardProps) => {
         aria-label={t("link.youtube.play")}
         className={`relative block aspect-video w-full bg-media ${focusRing}`}
       >
-        <img src={thumbnail} alt="" className="block size-full object-cover" />
+        <img
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          src={thumbnail}
+          alt=""
+          className="block size-full object-cover"
+        />
         <span className="absolute inset-0 m-auto grid h-10 w-14 place-items-center rounded-xl bg-media/72 text-media-fg [&_svg]:size-5">
           <IconPlayerPlayFilled aria-hidden />
         </span>

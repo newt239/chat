@@ -11,7 +11,7 @@ import (
 
 // UpdateMessage は本文を編集します。編集できるのは投稿者本人だけです
 func (i *Interactor) UpdateMessage(ctx context.Context, input UpdateMessageInput) (*MessageOutput, error) {
-	message, channel, err := i.channelAccessSvc.EnsureMessageAccess(ctx, input.MessageID, input.EditorID)
+	message, channel, err := i.channelAccessSvc.EnsureMessageAccessIncludingDeleted(ctx, input.MessageID, input.EditorID)
 	if err != nil {
 		return nil, err
 	}

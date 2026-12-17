@@ -41,5 +41,9 @@ func (s *JWTService) VerifyToken(tokenString string) (*authuc.TokenClaims, error
 	if err != nil || !token.Valid {
 		return nil, domerr.ErrInvalidToken
 	}
-	return &authuc.TokenClaims{UserID: c.UserID, SessionID: c.SessionID}, nil
+	claims := &authuc.TokenClaims{UserID: c.UserID, SessionID: c.SessionID}
+	if c.IssuedAt != nil {
+		claims.IssuedAt = c.IssuedAt.Time
+	}
+	return claims, nil
 }

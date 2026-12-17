@@ -2,9 +2,13 @@ import { useId, useState } from "react";
 
 import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory.ts";
 import { toMentionToken } from "#/features/mention/utils/mentionToken.ts";
-import { commandNames } from "#/features/message/utils/commands.ts";
 
-import { applySuggestion, findSuggestionQuery, rankByQuery } from "../utils/suggestion";
+import {
+  applySuggestion,
+  commandNames,
+  findSuggestionQuery,
+  rankByQuery,
+} from "../utils/suggestion";
 
 import type { SuggestionItem } from "../utils/suggestion";
 
@@ -24,8 +28,6 @@ type SuggestionKeyEvent = {
   nativeEvent: { isComposing: boolean };
   preventDefault: () => void;
 };
-
-const LIMIT = 8;
 
 const commands = commandNames.map((name) => ({
   avatarUrl: undefined,
@@ -83,9 +85,7 @@ export const useComposerSuggestion = ({ body, cursor, allowsCommands, onApply }:
             ...broadcasts,
           ];
   const items =
-    query === null
-      ? []
-      : rankByQuery(candidates, query.query, (item) => item.label).slice(0, LIMIT);
+    query === null ? [] : rankByQuery(candidates, query.query, (item) => item.label).slice(0, 8);
   const isOpen = query !== null && items.length > 0 && dismissedStart !== query.start;
   const active = Math.min(
     activeState.queryKey === queryKey ? activeState.index : 0,

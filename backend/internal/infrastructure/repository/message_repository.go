@@ -11,6 +11,7 @@ import (
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type messageRepository struct {
@@ -46,7 +47,7 @@ func (r *messageRepository) FindByIDs(ctx context.Context, ids []string) ([]*ent
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(messages, messageToEntity), nil
+	return slicex.Map(messages, messageToEntity), nil
 }
 
 func (r *messageRepository) FindByChannelIDs(ctx context.Context, channelIDs []string, limit int, since *time.Time, until *time.Time, ascending bool) ([]*entity.Message, error) {
@@ -85,7 +86,7 @@ func (r *messageRepository) page(ctx context.Context, query *ent.MessageQuery, l
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(messages, messageToEntity), nil
+	return slicex.Map(messages, messageToEntity), nil
 }
 
 func (r *messageRepository) Create(ctx context.Context, msg *entity.Message) error {

@@ -9,6 +9,7 @@ import (
 	meili "github.com/meilisearch/meilisearch-go"
 
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 const messageIndexUID = "messages"
@@ -109,9 +110,8 @@ func (i *MessageIndex) Upsert(ctx context.Context, documents []domainrepository.
 	if len(documents) == 0 {
 		return nil
 	}
-	docs := make([]messageDocument, 0, len(documents))
-	for _, d := range documents {
-		docs = append(docs, messageDocument{
+	docs := slicex.Map(documents, func(d domainrepository.MessageSearchDocument) messageDocument {
+		return messageDocument{
 			ID:               d.ID,
 			WorkspaceID:      d.WorkspaceID,
 			ChannelID:        d.ChannelID,
@@ -125,8 +125,8 @@ func (i *MessageIndex) Upsert(ctx context.Context, documents []domainrepository.
 			Pinned:           d.Pinned,
 			HasReplies:       d.HasReplies,
 			CreatedAt:        d.CreatedAt.UnixMilli(),
-		})
-	}
+		}
+	})
 	_, err := i.index.AddDocuments(ctx, docs, &meili.DocumentOptions{PrimaryKey: &primaryKey})
 	return err
 }
@@ -197,9 +197,5 @@ func quote(s string) string {
 }
 
 func list(values []string) string {
-	quoted := make([]string, len(values))
-	for i, v := range values {
-		quoted[i] = quote(v)
-	}
-	return "[" + strings.Join(quoted, ", ") + "]"
+	return "[" + strings.Join(slicex.Map(values, quote), ", ") + "]"
 }

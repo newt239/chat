@@ -9,6 +9,7 @@ import (
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type customEmojiRepository struct {
@@ -39,7 +40,7 @@ func (r *customEmojiRepository) FindByWorkspaceID(ctx context.Context, workspace
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(found, customEmojiToEntity), nil
+	return slicex.Map(found, customEmojiToEntity), nil
 }
 
 func (r *customEmojiRepository) Create(ctx context.Context, e *entity.CustomEmoji) error {

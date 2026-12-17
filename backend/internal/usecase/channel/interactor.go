@@ -11,6 +11,7 @@ import (
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	domainservice "github.com/newt239/chat/internal/domain/service"
 	domaintransaction "github.com/newt239/chat/internal/domain/transaction"
+	"github.com/newt239/chat/internal/slicex"
 	"github.com/newt239/chat/internal/usecase/audit"
 	messageuc "github.com/newt239/chat/internal/usecase/message"
 )
@@ -18,7 +19,6 @@ import (
 var (
 	ErrChannelNameExists    = domerr.New(domerr.ErrAlreadyExists, "同じ名前のチャンネルがすでに存在します")
 	ErrMemberNotInWorkspace = domerr.New(domerr.ErrValidation, "ワークスペースのメンバーではないユーザーが含まれています")
-	ErrCannotModifyDM       = domerr.New(domerr.ErrFailedPrecondition, "DM とグループ DM は変更できません")
 )
 
 // ChannelRevoker はチャンネルを見られなくなった接続へのリアルタイム配信を止めます
@@ -85,7 +85,7 @@ func (i *Interactor) ListChannels(ctx context.Context, workspaceID, userID strin
 		return nil, err
 	}
 
-	joinedIDs := channelIDs(joined)
+	joinedIDs := slicex.Map(joined, func(ch *entity.Channel) string { return ch.ID })
 	unreadCounts, err := i.readStateRepo.GetUnreadCountBatch(ctx, joinedIDs, userID)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get unread counts: %w", err)
@@ -95,7 +95,7 @@ func (i *Interactor) ListChannels(ctx context.Context, workspaceID, userID strin
 		return nil, fmt.Errorf("failed to get unread mention counts: %w", err)
 	}
 	all := slices.Concat(joined, ancestors)
-	allIDs := channelIDs(all)
+	allIDs := slicex.Map(all, func(ch *entity.Channel) string { return ch.ID })
 	starred, err := i.channelStarRepo.FindStarredChannelIDs(ctx, userID, allIDs)
 	if err != nil {
 		return nil, fmt.Errorf("failed to fetch starred channels: %w", err)
@@ -162,11 +162,11 @@ func (i *Interactor) SearchBrowsableChannels(ctx context.Context, input SearchBr
 
 // toBrowsableOutputs はメンバー数と自分が参加しているかを付けます
 func (i *Interactor) toBrowsableOutputs(ctx context.Context, userID string, channels []*entity.Channel) ([]BrowsableChannelOutput, error) {
-	memberCounts, err := i.channelRepo.CountMembersBatch(ctx, channelIDs(channels))
+	memberCounts, err := i.channelRepo.CountMembersBatch(ctx, slicex.Map(channels, func(ch *entity.Channel) string { return ch.ID }))
 	if err != nil {
 		return nil, fmt.Errorf("failed to count members: %w", err)
 	}
-	joined, err := i.channelMemberRepo.FindJoinedChannelIDs(ctx, userID, channelIDs(channels))
+	joined, err := i.channelMemberRepo.FindJoinedChannelIDs(ctx, userID, slicex.Map(channels, func(ch *entity.Channel) string { return ch.ID }))
 	if err != nil {
 		return nil, fmt.Errorf("failed to fetch joined channels: %w", err)
 	}
@@ -358,15 +358,12 @@ func (i *Interactor) SetChannelMuted(ctx context.Context, input SetFlagInput) er
 
 // UpdateChannel は DM でないチャンネルを、作成者かワークスペースの管理者だけが変更できます
 func (i *Interactor) UpdateChannel(ctx context.Context, input UpdateChannelInput) (*ChannelOutput, error) {
-	ch, err := i.channelRepo.FindByID(ctx, input.ChannelID)
+	ch, err := i.channelAccessSvc.EnsureChannelAccess(ctx, input.ChannelID, input.UserID)
 	if err != nil {
-		return nil, fmt.Errorf("failed to fetch channel: %w", err)
-	}
-	if ch == nil {
-		return nil, domerr.ErrChannelNotFound
+		return nil, err
 	}
 	if ch.IsDM() {
-		return nil, ErrCannotModifyDM
+		return nil, domerr.ErrCannotModifyDM
 	}
 	member, err := domainservice.EnsureMember(ctx, i.workspaceRepo, ch.WorkspaceID, input.UserID)
 	if err != nil {
@@ -446,12 +443,4 @@ func (i *Interactor) renameDescendants(ctx context.Context, ch *entity.Channel, 
 		return fmt.Errorf("failed to rename descendant channels: %w", err)
 	}
 	return nil
-}
-
-func channelIDs(channels []*entity.Channel) []string {
-	ids := make([]string, len(channels))
-	for idx, ch := range channels {
-		ids[idx] = ch.ID
-	}
-	return ids
 }

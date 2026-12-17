@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { AlertDialog } from "#/components/ui/AlertDialog/AlertDialog.tsx";
 import { Button } from "#/components/ui/Button/Button.tsx";
 import { LinkButton } from "#/components/ui/LinkButton/LinkButton.tsx";
-import { useIsWorkspaceAdmin } from "#/hooks/useIsWorkspaceAdmin.ts";
+import { useIsWorkspaceAdmin } from "#/features/workspace/hooks/useIsWorkspaceAdmin.ts";
 import { copyWithToast } from "#/lib/clipboard.ts";
 import { closePanel, openDialog } from "#/lib/overlaySearch.ts";
 

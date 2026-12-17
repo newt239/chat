@@ -14,14 +14,19 @@ import (
 )
 
 const (
-	accessTokenTTL  = 15 * time.Minute
+	// AccessTokenTTL はアクセストークンの有効期間です。失効済みセッションの記録もこの間だけ残せばよい
+	AccessTokenTTL  = 15 * time.Minute
 	refreshTokenTTL = 30 * 24 * time.Hour
+
+	// dummyPasswordHash は存在しないユーザーでもパスワード照合と同じ時間をかけ、登録の有無を応答時間で悟らせないために使う
+	dummyPasswordHash = "$2a$12$JRZkyOJ7qqlKwQGCTjyUreLf1Ae8idIpOLDfhPx4pZ/zl3q/zVIES"
 )
 
 // TokenClaims はアクセストークンに載せる本人とセッションです
 type TokenClaims struct {
 	UserID    string
 	SessionID string
+	IssuedAt  time.Time
 }
 
 type JWTService interface {
@@ -29,9 +34,10 @@ type JWTService interface {
 	VerifyToken(token string) (*TokenClaims, error)
 }
 
-// SessionCloser は失効したセッションのリアルタイム接続を切ります
-type SessionCloser interface {
+// ConnectionCloser は失効したセッションやユーザーのリアルタイム接続を切ります
+type ConnectionCloser interface {
 	CloseSession(sessionID string)
+	CloseUser(userID string)
 }
 
 type PasswordService interface {
@@ -60,7 +66,7 @@ type Interactor struct {
 	googleCode          GoogleCodeExchanger
 	txManager           domaintransaction.Manager
 	recorder            audit.Recorder
-	sessionCloser       SessionCloser
+	connCloser          ConnectionCloser
 	passwordAuthEnabled bool
 }
 
@@ -75,7 +81,7 @@ func New(
 	googleCode GoogleCodeExchanger,
 	txManager domaintransaction.Manager,
 	recorder audit.Recorder,
-	sessionCloser SessionCloser,
+	connCloser ConnectionCloser,
 	passwordAuthEnabled bool,
 ) *Interactor {
 	return &Interactor{
@@ -89,7 +95,7 @@ func New(
 		googleCode:          googleCode,
 		txManager:           txManager,
 		recorder:            recorder,
-		sessionCloser:       sessionCloser,
+		connCloser:          connCloser,
 		passwordAuthEnabled: passwordAuthEnabled,
 	}
 }
@@ -106,11 +112,15 @@ func (i *Interactor) Login(ctx context.Context, input LoginInput) (*AuthOutput, 
 	if err != nil {
 		return nil, err
 	}
+	hash := dummyPasswordHash
+	if user != nil && !user.IsApp && user.PasswordHash != entity.UnusablePasswordHash {
+		hash = user.PasswordHash
+	}
+	verifyErr := i.passwordSvc.VerifyPassword(input.Password, hash)
 	if user == nil || user.IsApp {
 		return nil, domerr.ErrInvalidCredentials
 	}
-
-	if err := i.passwordSvc.VerifyPassword(input.Password, user.PasswordHash); err != nil {
+	if verifyErr != nil || hash == dummyPasswordHash {
 		i.recordLogin(ctx, user, entity.AuditActionLoginFailed)
 		return nil, domerr.ErrInvalidCredentials
 	}
@@ -178,10 +188,16 @@ func (i *Interactor) linkGoogleAccount(ctx context.Context, identity *GoogleIden
 	if user.IsApp || user.GoogleSub != nil {
 		return nil, domerr.ErrInvalidCredentials
 	}
+	// メール未確認で先に登録された乗っ取りを防ぐため、紐付け時に既存のパスワードとセッションを破棄する
 	user.GoogleSub = &identity.Sub
+	user.PasswordHash = entity.UnusablePasswordHash
 	if err := i.userRepo.Update(ctx, user); err != nil {
 		return nil, err
 	}
+	if err := i.sessionRepo.RevokeAllByUserID(ctx, user.ID); err != nil {
+		return nil, err
+	}
+	i.connCloser.CloseUser(user.ID)
 	return user, nil
 }
 
@@ -250,7 +266,7 @@ func (i *Interactor) createSignupUser(ctx context.Context, user *entity.User, wo
 		if err := i.userRepo.Create(ctx, user); err != nil {
 			return err
 		}
-		return i.addSignupMember(ctx, workspaceID, user.ID)
+		return i.workspaceRepo.AddMember(ctx, &entity.WorkspaceMember{WorkspaceID: workspaceID, UserID: user.ID, Role: entity.WorkspaceRoleMember})
 	})
 }
 
@@ -264,7 +280,7 @@ func (i *Interactor) joinSignupWorkspace(ctx context.Context, userID, workspaceI
 	if err != nil || member != nil {
 		return err
 	}
-	return i.addSignupMember(ctx, workspaceID, userID)
+	return i.workspaceRepo.AddMember(ctx, &entity.WorkspaceMember{WorkspaceID: workspaceID, UserID: userID, Role: entity.WorkspaceRoleMember})
 }
 
 func (i *Interactor) checkSignupEnabled(ctx context.Context, workspaceID string, byEmail bool) error {
@@ -276,10 +292,6 @@ func (i *Interactor) checkSignupEnabled(ctx context.Context, workspaceID string,
 		return domerr.ErrSignupDisabled
 	}
 	return nil
-}
-
-func (i *Interactor) addSignupMember(ctx context.Context, workspaceID, userID string) error {
-	return i.workspaceRepo.AddMember(ctx, &entity.WorkspaceMember{WorkspaceID: workspaceID, UserID: userID, Role: entity.WorkspaceRoleMember})
 }
 
 func (i *Interactor) SignUpWithInvitation(ctx context.Context, input SignUpWithInvitationInput) (*AuthOutput, error) {
@@ -306,13 +318,8 @@ func (i *Interactor) SignUpWithInvitation(ctx context.Context, input SignUpWithI
 	if err != nil {
 		return nil, err
 	}
-	// 同じメールアドレスへの他のワークスペースからの招待もまとめて受諾する
-	invitations, err := i.invitationRepo.FindPendingByEmail(ctx, invitation.Email, now)
-	if err != nil {
-		return nil, err
-	}
 	user := &entity.User{Email: invitation.Email, PasswordHash: hashed, DisplayName: input.DisplayName}
-	if err := i.createInvitedUser(ctx, user, invitations); err != nil {
+	if err := i.createInvitedUser(ctx, user, []*entity.Invitation{invitation}); err != nil {
 		return nil, err
 	}
 	return i.login(ctx, user)
@@ -423,7 +430,7 @@ func (i *Interactor) Logout(ctx context.Context, input LogoutInput) error {
 	if err := i.sessionRepo.Revoke(ctx, sessionID); err != nil {
 		return err
 	}
-	i.sessionCloser.CloseSession(sessionID)
+	i.connCloser.CloseSession(sessionID)
 	return nil
 }
 
@@ -433,7 +440,7 @@ type issuedTokens struct {
 }
 
 func (i *Interactor) issueTokens(user *entity.User, sessionID string) (*issuedTokens, error) {
-	accessToken, err := i.jwtService.GenerateToken(TokenClaims{UserID: user.ID, SessionID: sessionID}, accessTokenTTL)
+	accessToken, err := i.jwtService.GenerateToken(TokenClaims{UserID: user.ID, SessionID: sessionID}, AccessTokenTTL)
 	if err != nil {
 		return nil, err
 	}
