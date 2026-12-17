@@ -1,5 +1,5 @@
 import { timestampFromDate } from "@bufbuild/protobuf/wkt";
-import { createConnectQueryKey, useMutation, useQuery } from "@connectrpc/connect-query";
+import { createConnectQueryKey, useMutation } from "@connectrpc/connect-query";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
@@ -8,13 +8,6 @@ import { ScheduledMessageService } from "#/gen/chat/v1/scheduled_message_service
 import { useDateFormat } from "#/hooks/useDateFormat.ts";
 
 import type { MessageLocation } from "#/gen/chat/v1/message_pb.ts";
-
-export const useScheduledMessages = (workspaceId: string) =>
-  useQuery(
-    ScheduledMessageService.method.listScheduledMessages,
-    { workspaceId },
-    { select: (res) => res.scheduledMessages },
-  );
 
 const useInvalidateScheduledMessages = () => {
   const queryClient = useQueryClient();

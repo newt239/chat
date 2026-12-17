@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { focusRing } from "#/components/ui/styles/styles.ts";
 
-import { externalMapUrl, formatCoordinates } from "../utils/location";
+import { formatCoordinates } from "../utils/location";
 
 import type { MessageLocation } from "#/gen/chat/v1/message_pb.ts";
 
@@ -26,7 +26,8 @@ export const MessageLocationCard = ({ location }: MessageLocationCardProps) => {
         </small>
       </span>
       <Link
-        href={externalMapUrl(location)}
+        // 端末の地図アプリ（モバイルでは Google マップのアプリ）で開ける URL
+        href={`https://www.google.com/maps/search/?api=1&query=${location.latitude},${location.longitude}`}
         target="_blank"
         rel="noopener noreferrer"
         className={`inline-flex shrink-0 items-center gap-1 rounded-sm text-caption text-accent-text no-underline data-hovered:underline [&_svg]:size-3.5 ${focusRing}`}

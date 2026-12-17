@@ -4,7 +4,7 @@ import { useAtomValue } from "jotai";
 import { useInvalidateMessageLists } from "#/features/message/hooks/useInvalidateMessageLists.ts";
 import { ReactionService } from "#/gen/chat/v1/reaction_service_pb.ts";
 import { toastError } from "#/lib/toastError.ts";
-import { myUserIdAtom } from "#/providers/store/auth.ts";
+import { myUserIdAtom } from "#/providers/store/store.ts";
 
 import type { Message } from "#/gen/chat/v1/message_pb.ts";
 

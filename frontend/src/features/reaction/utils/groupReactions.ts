@@ -4,6 +4,9 @@ import type { UserSummary } from "#/gen/chat/v1/user_pb.ts";
 // リアクションの一覧で、絵文字ごとではなくすべてを並べるタブ
 export const ALL_REACTIONS_TAB = "all";
 
+// メッセージのツールバーは先頭の 3 つ、モバイルのシートはすべてを並べる
+export const quickReactions = ["👍", "✅", "👀", "🎉", "🙏"] as const;
+
 export type ReactionGroup = {
   emoji: string;
   count: number;

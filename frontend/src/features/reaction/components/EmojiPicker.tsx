@@ -1,3 +1,5 @@
+import { use } from "react";
+
 import data from "@emoji-mart/data";
 import en from "@emoji-mart/data/i18n/en.json";
 import ja from "@emoji-mart/data/i18n/ja.json";
@@ -8,7 +10,7 @@ import { useCustomEmojiMap } from "#/features/customEmoji/hooks/useCustomEmojis.
 import { toCustomEmojiValue } from "#/features/customEmoji/utils/customEmoji.ts";
 import { useIsMobile } from "#/hooks/useMediaQuery.ts";
 import { usePreferences } from "#/hooks/usePreferences.ts";
-import { useColorMode } from "#/providers/theme/colorMode.ts";
+import { ColorModeContext } from "#/providers/theme/colorMode.ts";
 
 type EmojiPickerProps = {
   onEmojiSelect: (emoji: string) => void;
@@ -29,7 +31,7 @@ const CUSTOM_ID_PREFIX = "custom-";
 export const EmojiPicker = ({ onEmojiSelect }: EmojiPickerProps) => {
   const { t } = useTranslation();
   const { locale } = usePreferences();
-  const colorMode = useColorMode();
+  const colorMode = use(ColorModeContext);
   const isMobile = useIsMobile();
   const customEmojis = useCustomEmojiMap();
   const custom = [

@@ -20,8 +20,6 @@ type EmojiPickerPopoverProps = {
   // React Aria の Button（IconButton など）
   trigger: ReactElement;
   onSelect: (emoji: string) => void;
-  // 開いている間はメッセージのツールバーを残すなど、呼び出し側で開閉を知りたいとき
-  onOpenChange: ((isOpen: boolean) => void) | null;
   label: string;
   placement: "bottom end" | "top start";
 };
@@ -29,7 +27,6 @@ type EmojiPickerPopoverProps = {
 export const EmojiPickerPopover = ({
   trigger,
   onSelect,
-  onOpenChange,
   label,
   placement,
 }: EmojiPickerPopoverProps) => {
@@ -42,26 +39,22 @@ export const EmojiPickerPopover = ({
   );
   const [isOpen, setIsOpen] = useState(false);
   const [isAddOpen, setIsAddOpen] = useState(false);
-  const changeOpen = (next: boolean) => {
-    setIsOpen(next);
-    onOpenChange?.(next);
-  };
 
   return (
     <>
-      <DialogTrigger isOpen={isOpen} onOpenChange={changeOpen}>
+      <DialogTrigger isOpen={isOpen} onOpenChange={setIsOpen}>
         {trigger}
         <ResponsivePopover
           aria-label={label}
           placement={placement}
           isOpen={isOpen}
-          onOpenChange={changeOpen}
+          onOpenChange={setIsOpen}
           className="flex flex-col overflow-hidden"
         >
           <EmojiPicker
             onEmojiSelect={(emoji) => {
               onSelect(emoji);
-              changeOpen(false);
+              setIsOpen(false);
             }}
           />
           {canCreateEmoji && (
@@ -71,7 +64,7 @@ export const EmojiPickerPopover = ({
                 size="sm"
                 className="w-full justify-start"
                 onPress={() => {
-                  changeOpen(false);
+                  setIsOpen(false);
                   setIsAddOpen(true);
                 }}
               >

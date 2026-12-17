@@ -11,9 +11,6 @@ import { cn } from "#/components/ui/styles/styles.ts";
 import { highlightCode } from "#/features/message/utils/highlight.ts";
 import { copyWithToast } from "#/lib/clipboard.ts";
 
-// これより長いコードは折りたたみ、「すべて表示」で広げる
-const COLLAPSE_LINES = 12;
-
 type CodeBlockProps = {
   children?: ReactNode;
 };
@@ -48,7 +45,7 @@ export const CodeBlock = ({ children }: CodeBlockProps) => {
   const code = extractTextContent(children).replace(/\n$/, "");
   const lineCount = code.split("\n").length;
   const [isExpanded, setIsExpanded] = useState(false);
-  const isCollapsed = lineCount > COLLAPSE_LINES && !isExpanded;
+  const isCollapsed = lineCount > 12 && !isExpanded;
   const { data: highlighted } = useQuery({
     queryFn: () => highlightCode(code, language),
     queryKey: ["highlight", language, code],

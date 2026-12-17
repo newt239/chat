@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 
 import { focusRing } from "#/components/ui/styles/styles.ts";
 
+import { linkCardClassName } from "../utils/linkCardClassName";
+
 import type { OgpData, XPost } from "#/gen/chat/v1/message_pb.ts";
 
 type XPostCardProps = {
@@ -23,7 +25,7 @@ export const XPostCard = ({ url, ogp, post }: XPostCardProps) => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t("link.xPost.open")}
-      className={`block w-105 max-w-full overflow-hidden rounded-lg border border-border bg-surface font-sans no-underline data-hovered:bg-hover ${focusRing}`}
+      className={`block ${linkCardClassName} no-underline data-hovered:bg-hover ${focusRing}`}
     >
       <div className="flex flex-col gap-2 px-3 pt-2.5 pb-3">
         <div className="flex items-center gap-2">

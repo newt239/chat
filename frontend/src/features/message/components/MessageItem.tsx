@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import type { ReactNode } from "react";
 
 import { useMutation } from "@connectrpc/connect-query";
@@ -21,16 +21,16 @@ import { ReactionList } from "#/features/reaction/components/ReactionList.tsx";
 import { ReactionsDialog } from "#/features/reaction/components/ReactionsDialog.tsx";
 import { useToggleReaction } from "#/features/reaction/hooks/useReactions.ts";
 import { ALL_REACTIONS_TAB } from "#/features/reaction/utils/groupReactions.ts";
+import { ThreadPanelContext } from "#/features/thread/utils/threadPanelContext.ts";
 import { MessageService } from "#/gen/chat/v1/message_service_pb.ts";
 import { useIsMobile } from "#/hooks/useMediaQuery.ts";
 import { closeDialog, openDialog, openPanel, workspaceRoute } from "#/lib/overlaySearch.ts";
 import { toDate } from "#/lib/timestamp.ts";
-import { myUserIdAtom } from "#/providers/store/auth.ts";
+import { myUserIdAtom } from "#/providers/store/store.ts";
 
 import { useInvalidateMessageLists } from "../hooks/useInvalidateMessageLists";
 import { useLongPress } from "../hooks/useLongPress";
 import { useMessageMenuActions } from "../hooks/useMessageMenuActions";
-import { useOwnsMessageOverlay } from "../hooks/useOwnsMessageOverlay";
 import { MessageActionSheet } from "./MessageActionSheet";
 import { MessageContent } from "./MessageContent";
 import { MessageEditor } from "./MessageEditor";
@@ -54,7 +54,10 @@ export const MessageItem = ({ message, isHighlighted, channelChip }: MessageItem
   const { workspaceId } = workspaceRoute.useParams();
   const routeChannelId = useParams({ select: (params) => params.channelId, strict: false });
   const isMobile = useIsMobile();
-  const ownsOverlay = useOwnsMessageOverlay(message.id);
+  // スレッドの親はチャンネルとパネルの両方に出るため、メッセージのダイアログはパネル側で描く
+  const isInThreadPanel = useContext(ThreadPanelContext);
+  const threadId = useParams({ select: (params) => params.messageId, strict: false });
+  const ownsOverlay = isInThreadPanel || threadId !== message.id;
   // リアクション一覧（?reactions=&emoji=）と操作シート（?sheet=）は URL で開く
   const reactionTab = workspaceRoute.useSearch({
     select: (search) =>
@@ -65,9 +68,6 @@ export const MessageItem = ({ message, isHighlighted, channelChip }: MessageItem
   });
   const [isEditing, setIsEditing] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
-  const [isOverlayOpen, setIsOverlayOpen] = useState(false);
-  const [isFocusWithin, setIsFocusWithin] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
   const setReactionTab = (tab: string | null) => {
     void navigate({
       // タブの切り替えは履歴に積まない
@@ -156,39 +156,22 @@ export const MessageItem = ({ message, isHighlighted, channelChip }: MessageItem
     <Avatar name={displayName} src={message.user?.avatarUrl} size={isMobile ? 34 : 32} />
   );
   const createdAt = toDate(message.createdAt);
-  const showToolbar =
-    !isMobile && !isEditing && !message.isDeleted && (isHovered || isFocusWithin || isOverlayOpen);
+  const showToolbar = !isMobile && !isEditing && !message.isDeleted;
 
   return (
     <div
-      onPointerEnter={(event) => {
-        // タッチでは疑似的なホバーでツールバーを出さない
-        setIsHovered(event.pointerType === "mouse");
-      }}
-      onPointerLeave={() => {
-        setIsHovered(false);
-      }}
-      onFocus={() => {
-        setIsFocusWithin(true);
-      }}
-      onBlur={(event) => {
-        setIsFocusWithin(event.currentTarget.contains(event.relatedTarget));
-      }}
-      // モバイルでは長押しの onPointerLeave を優先する
       {...longPressProps}
       data-message-id={message.id}
       className={cn(
-        "relative flex gap-2.5 px-4.5 py-1.5 font-sans text-text",
-        (isHovered || isOverlayOpen) && "bg-hover",
+        "group relative flex gap-2.5 px-4.5 py-1.5 font-sans text-text hover:bg-hover has-[[role=toolbar]_[aria-expanded=true]]:bg-hover",
         isMobile && "select-none [-webkit-touch-callout:none]",
         isPressed && "bg-hover",
-        isHighlighted
-          ? "bg-accent-soft"
-          : isMentioned
-            ? "bg-mention-bg shadow-[inset_3px_0_0_var(--color-mention-bar)]"
-            : isBookmarked
-              ? "bg-bookmark-bg shadow-[inset_3px_0_0_var(--color-bookmark-bar)]"
-              : message.pin && "bg-pin-bg shadow-[inset_3px_0_0_var(--color-pin-bar)]",
+        isHighlighted && "animate-highlight",
+        isMentioned
+          ? "bg-mention-bg shadow-[inset_3px_0_0_var(--color-mention-bar)]"
+          : isBookmarked
+            ? "bg-bookmark-bg shadow-[inset_3px_0_0_var(--color-bookmark-bar)]"
+            : message.pin && "bg-pin-bg shadow-[inset_3px_0_0_var(--color-pin-bar)]",
         "transition-colors motion-reduce:transition-none",
       )}
     >
@@ -289,7 +272,6 @@ export const MessageItem = ({ message, isHighlighted, channelChip }: MessageItem
           onToggleBookmark={toggleBookmark}
           onReplyInThread={openThread}
           onReact={react}
-          onOverlayOpenChange={setIsOverlayOpen}
         />
       )}
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
 import { IconArrowDown, IconLoader2 } from "@tabler/icons-react";
@@ -7,9 +7,8 @@ import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "#/components/ui/Button/Button.tsx";
-import { myUserIdAtom } from "#/providers/store/auth.ts";
+import { myUserIdAtom } from "#/providers/store/store.ts";
 
-import { useHighlightedMessage } from "../hooks/useHighlightedMessage";
 import { DateDivider } from "./DateDivider";
 
 import type { Direction } from "../hooks/useBidirectionalPages";
@@ -59,6 +58,8 @@ export const MessageList = ({
   const myId = useAtomValue(myUserIdAtom);
   const { t } = useTranslation();
   const scrollRef = useRef<HTMLDivElement>(null);
+  // 最初の位置へスクロールし終えるまでは、先頭にいても過去を読み込まない
+  const hasPositionedRef = useRef(false);
   // TanStack Virtual は React Compiler と併用できないため、このコンポーネントはメモ化されない
   // oxlint-disable-next-line react/incompatible-library
   const virtualizer = useVirtualizer({
@@ -66,29 +67,26 @@ export const MessageList = ({
     estimateSize: (index) => (isMessageRow(rows[index]) ? 64 : 40),
     getItemKey: (index) => rows[index]?.key ?? index,
     getScrollElement: () => scrollRef.current,
+    onChange: (instance) => {
+      if (!hasPositionedRef.current || loading !== null) {
+        return;
+      }
+      const items = instance.getVirtualItems();
+      const firstIndex = items.at(0)?.index ?? 0;
+      const lastIndex = items.at(-1)?.index ?? 0;
+      if (hasOlder && firstIndex <= LOAD_THRESHOLD_ROWS) {
+        onLoad("older");
+      } else if (hasNewer && lastIndex >= rows.length - 1 - LOAD_THRESHOLD_ROWS) {
+        onLoad("newer");
+      }
+    },
     overscan: 8,
     // ホバー時のツールバーがメッセージの上にはみ出すため、先頭に余白を取る
     paddingEnd: 8,
     paddingStart: 32,
   });
 
-  // コンパイラがメモ化しないため、一覧が変わったときだけ useHighlightedMessage が試し直すよう手で安定させる
-  const scrollToMessage = useCallback(
-    (messageId: string) => {
-      const index = rows.findIndex((row) => isMessageRow(row) && row.message.id === messageId);
-      if (index === -1) {
-        return false;
-      }
-      virtualizer.scrollToIndex(index, { align: "center" });
-      return true;
-    },
-    [rows, virtualizer],
-  );
-  const highlightedId = useHighlightedMessage(targetMessageId, scrollToMessage);
-
   const isAtBottomRef = useRef(targetMessageId === null);
-  // 最初の位置へスクロールし終えるまでは、先頭にいても過去を読み込まない
-  const [isPositioned, setIsPositioned] = useState(false);
   // 過去を読み込んで先頭に行が増えても、見ていた行が同じ位置に残るようにする
   const anchorRef = useRef<{ key: string; offset: number } | null>(null);
   const prevFirstKeyRef = useRef(firstMessageKey(rows));
@@ -109,25 +107,24 @@ export const MessageList = ({
     anchorRef.current = anchor ? { key: String(anchor.key), offset: anchor.start - top } : null;
   };
 
-  // 開いたときに一度だけ位置を決める。メッセージを指定して開いたときは useHighlightedMessage が動かす
-  const hasPositionedRef = useRef(false);
+  // 開いたときに一度だけ最下部へ移る。メッセージを指定して開いたときは、その行が読み込まれ次第そこへ移る
+  const scrolledTargetRef = useRef<string | null>(null);
   useLayoutEffect(() => {
-    if (hasPositionedRef.current) {
+    if (!hasPositionedRef.current) {
+      hasPositionedRef.current = true;
+      if (targetMessageId === null && rows.length > 0) {
+        virtualizer.scrollToIndex(rows.length - 1, { align: "end" });
+      }
+    }
+    if (targetMessageId === null || scrolledTargetRef.current === targetMessageId) {
       return;
     }
-    hasPositionedRef.current = true;
-    if (targetMessageId === null && rows.length > 0) {
-      virtualizer.scrollToIndex(rows.length - 1, { align: "end" });
+    const index = rows.findIndex((row) => isMessageRow(row) && row.message.id === targetMessageId);
+    if (index !== -1) {
+      virtualizer.scrollToIndex(index, { align: "center" });
+      scrolledTargetRef.current = targetMessageId;
     }
-  }, [targetMessageId, rows.length, virtualizer]);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      setIsPositioned(true);
-    });
-    return () => {
-      cancelAnimationFrame(frame);
-    };
-  }, []);
+  }, [targetMessageId, rows, virtualizer]);
 
   useLayoutEffect(() => {
     const element = scrollRef.current;
@@ -167,18 +164,6 @@ export const MessageList = ({
   }, [totalSize, rows, hasNewer]);
 
   const virtualItems = virtualizer.getVirtualItems();
-  const firstIndex = virtualItems.at(0)?.index ?? 0;
-  const lastIndex = virtualItems.at(-1)?.index ?? 0;
-  useEffect(() => {
-    if (!isPositioned || loading !== null) {
-      return;
-    }
-    if (hasOlder && firstIndex <= LOAD_THRESHOLD_ROWS) {
-      onLoad("older");
-    } else if (hasNewer && lastIndex >= rows.length - 1 - LOAD_THRESHOLD_ROWS) {
-      onLoad("newer");
-    }
-  }, [isPositioned, loading, hasOlder, hasNewer, firstIndex, lastIndex, rows.length, onLoad]);
 
   // 表示中の最上段の日付を上端に重ねる。日付の区切りそのものが最上段にあるときは重ねない
   const topRow = rows[virtualizer.range?.startIndex ?? 0];
@@ -210,7 +195,7 @@ export const MessageList = ({
                 {row.kind === "header" && header}
                 {row.kind === "date" && <DateDivider dateKey={row.dateKey} floating={false} />}
                 {row.kind === "user" &&
-                  renderMessage(row.message, row.message.id === highlightedId)}
+                  renderMessage(row.message, row.message.id === targetMessageId)}
                 {row.kind === "system" && renderSystemMessage(row.message)}
               </div>
             );

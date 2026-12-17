@@ -1,3 +1,4 @@
+import { useQuery } from "@connectrpc/connect-query";
 import { IconPencil } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
@@ -5,9 +6,10 @@ import { EmptyState } from "#/components/ui/EmptyState/EmptyState.tsx";
 import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
 import { toast } from "#/components/ui/ToastRegion/toast.ts";
 import { useConversationLabel } from "#/features/channel/hooks/useConversationLabel.ts";
+import { DraftService } from "#/gen/chat/v1/draft_service_pb.ts";
 import { toastError } from "#/lib/toastError.ts";
 
-import { useDeleteDraft, useDrafts } from "../hooks/useDrafts";
+import { useDeleteDraft } from "../hooks/useDeleteDraft";
 import { DraftListItem } from "./DraftListItem";
 
 type DraftListProps = {
@@ -16,7 +18,11 @@ type DraftListProps = {
 
 export const DraftList = ({ workspaceId }: DraftListProps) => {
   const { t } = useTranslation();
-  const { data: drafts, isLoading } = useDrafts(workspaceId);
+  const { data: drafts, isLoading } = useQuery(
+    DraftService.method.listDrafts,
+    { workspaceId },
+    { select: (res) => res.drafts },
+  );
   const labelOf = useConversationLabel(workspaceId);
   const deleteDraft = useDeleteDraft();
 

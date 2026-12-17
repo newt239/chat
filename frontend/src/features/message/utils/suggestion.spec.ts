@@ -1,6 +1,12 @@
 import { describe, expect, test } from "vite-plus/test";
 
-import { applySuggestion, findSuggestionQuery, rankByQuery } from "./suggestion";
+import {
+  applySuggestion,
+  findCommand,
+  findSuggestionQuery,
+  rankByQuery,
+  unescapeCommand,
+} from "./suggestion";
 
 describe("findSuggestionQuery", () => {
   test("行頭や空白の後の @ と # をカーソルまで検索語にする", () => {
@@ -46,5 +52,22 @@ describe("rankByQuery", () => {
     const names = ["dev/backend", "backend", "design", "general"];
     expect(rankByQuery(names, "back", (name) => name)).toEqual(["backend", "dev/backend"]);
     expect(rankByQuery(names, "", (name) => name)).toEqual(names);
+  });
+});
+
+describe("findCommand", () => {
+  test("先頭の既知のコマンドだけを見つける", () => {
+    expect(findCommand("/remind me 資料 10分後")).toBe("remind");
+    expect(findCommand("/remind")).toBe("remind");
+    expect(findCommand("/unknown x")).toBeNull();
+    expect(findCommand("//remind me")).toBeNull();
+    expect(findCommand("text /remind")).toBeNull();
+  });
+});
+
+describe("unescapeCommand", () => {
+  test("「//」で始まる入力は先頭の「/」を 1 つ外す", () => {
+    expect(unescapeCommand("//remind はコマンドです")).toBe("/remind はコマンドです");
+    expect(unescapeCommand("/path")).toBe("/path");
   });
 });

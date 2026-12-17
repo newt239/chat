@@ -12,7 +12,7 @@ import { useDisplayName } from "#/features/member/hooks/useDisplayName.ts";
 import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory.ts";
 import { useDateFormat } from "#/hooks/useDateFormat.ts";
 import { toDate } from "#/lib/timestamp.ts";
-import { myUserIdAtom } from "#/providers/store/auth.ts";
+import { myUserIdAtom } from "#/providers/store/store.ts";
 
 import { ALL_REACTIONS_TAB, groupReactions } from "../utils/groupReactions";
 import { ReactionEmoji } from "./ReactionEmoji";

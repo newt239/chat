@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import { formatRelativeTime } from "@chat/i18n/format";
 import { useMutation } from "@connectrpc/connect-query";
 import { IconChartBar, IconCheck } from "@tabler/icons-react";
@@ -28,8 +26,6 @@ type MessagePollCardProps = {
   isAuthor: boolean;
 };
 
-const MAX_VOTER_AVATARS = 5;
-
 /** メッセージに付けた投票。押した選択肢に投票し、もう一度押すと取り消す */
 export const MessagePollCard = ({ poll, isAuthor }: MessagePollCardProps) => {
   const { t } = useTranslation();
@@ -43,8 +39,12 @@ export const MessagePollCard = ({ poll, isAuthor }: MessagePollCardProps) => {
     onSuccess: invalidateMessageLists,
   });
   const vote = useMutation(PollService.method.vote, { onSuccess: invalidateMessageLists });
-  // 配信されるメッセージには自分の投票が含まれないため、読み込んだ時点と投票した結果を覚えておく
-  const [myOptionIds, setMyOptionIds] = useState(poll.myOptionIds);
+  // 配信されるメッセージには自分の投票が含まれないため、投票中と投票した結果は mutation から読む
+  const myOptionIds = vote.isPending
+    ? (vote.variables.optionIds ?? [])
+    : vote.isSuccess
+      ? (vote.data.message?.poll?.myOptionIds ?? vote.variables.optionIds ?? [])
+      : poll.myOptionIds;
   const maxVotes = Math.max(1, ...poll.options.map((option) => option.voteCount));
 
   const labelOf = (option: PollOption) => {
@@ -71,9 +71,6 @@ export const MessagePollCard = ({ poll, isAuthor }: MessagePollCardProps) => {
       {
         onError: () => {
           toast(t("poll.failed"), { tone: "danger" });
-        },
-        onSuccess: (res) => {
-          setMyOptionIds(res.message?.poll?.myOptionIds ?? next);
         },
       },
     );
@@ -119,7 +116,7 @@ export const MessagePollCard = ({ poll, isAuthor }: MessagePollCardProps) => {
                 <span className="relative min-w-0 flex-1 break-words">{labelOf(option)}</span>
                 {!poll.anonymous && option.voterIds.length > 0 && (
                   <span className="relative flex -space-x-1">
-                    {option.voterIds.slice(0, MAX_VOTER_AVATARS).map((userId) => {
+                    {option.voterIds.slice(0, 5).map((userId) => {
                       const voter = member(userId);
                       return (
                         <Avatar

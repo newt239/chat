@@ -1,5 +1,5 @@
-const MAX_WIDTH = 400;
-const MAX_HEIGHT = 300;
+export const MAX_WIDTH = 400;
+export const MAX_HEIGHT = 300;
 const MIN_WIDTH = 140;
 const MIN_HEIGHT = 90;
 // 寸法が分からない画像は 4:3 の枠に収める

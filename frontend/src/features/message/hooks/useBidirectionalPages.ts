@@ -14,11 +14,15 @@ export const toRange = ({ direction, boundary }: NonNullable<PageCursor>) =>
 
 type Page = { hasMore: boolean; hasNewer: boolean };
 
-const hasMoreToward = (page: Page, direction: Direction) =>
-  direction === "older" ? page.hasMore : page.hasNewer;
-
-const cursorAt = (direction: Direction, item: { createdAt?: Timestamp } | undefined) =>
-  item?.createdAt === undefined ? undefined : { boundary: item.createdAt, direction };
+// その方向に続きがあるときだけ、端の項目の日時を境にしたカーソルを返す
+const cursorToward = (
+  page: Page,
+  direction: Direction,
+  edge: { createdAt?: Timestamp } | undefined,
+) =>
+  (direction === "older" ? page.hasMore : page.hasNewer) && edge?.createdAt !== undefined
+    ? { boundary: edge.createdAt, direction }
+    : undefined;
 
 type UseBidirectionalPagesArgs<P extends Page, Item extends { createdAt?: Timestamp }> = {
   queryKey: QueryKey;
@@ -44,10 +48,8 @@ export const useBidirectionalPages = <P extends Page, Item extends { createdAt?:
 
   const query = useInfiniteQuery({
     enabled,
-    getNextPageParam: (last: P) =>
-      hasMoreToward(last, endward) ? cursorAt(endward, getItems(last).at(-1)) : undefined,
-    getPreviousPageParam: (first: P) =>
-      hasMoreToward(first, startward) ? cursorAt(startward, getItems(first).at(0)) : undefined,
+    getNextPageParam: (last: P) => cursorToward(last, endward, getItems(last).at(-1)),
+    getPreviousPageParam: (first: P) => cursorToward(first, startward, getItems(first).at(0)),
     initialPageParam: null,
     queryFn: ({ pageParam, signal }: { pageParam: PageCursor; signal: AbortSignal }) =>
       fetchPage(pageParam, signal),

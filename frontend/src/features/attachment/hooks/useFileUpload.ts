@@ -87,7 +87,7 @@ export const useFileUpload = () => {
       const { thumbnailUploadUrl } = presignData;
       const thumbnailUpload =
         thumbnail && thumbnailUploadUrl !== undefined
-          ? putToStorage(thumbnail.blob, thumbnailUploadUrl, () => {}).catch(() => {})
+          ? putToStorage(thumbnail.blob, thumbnailUploadUrl).catch(() => {})
           : undefined;
 
       await putToStorage(file, presignData.uploadUrl, (progress) => {

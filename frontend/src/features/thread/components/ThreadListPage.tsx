@@ -7,14 +7,13 @@ import { EmptyState } from "#/components/ui/EmptyState/EmptyState.tsx";
 import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
 import { ThreadCard } from "#/features/thread/components/ThreadCard.tsx";
 import { useParticipatingThreads } from "#/features/thread/hooks/useParticipatingThreads.ts";
-import { useLoadMoreRef } from "#/hooks/useLoadMoreRef.ts";
+import { loadMoreRef } from "#/lib/loadMoreRef.ts";
 
 export const ThreadListPage = () => {
   const { t } = useTranslation();
   const { workspaceId } = useParams({ from: "/app/$workspaceId" });
   const participating = useParticipatingThreads(workspaceId);
   const { data: threads, isLoading, isError, isFetchingNextPage } = participating;
-  const loadMoreRef = useLoadMoreRef(participating);
 
   return (
     <>
@@ -37,7 +36,7 @@ export const ThreadListPage = () => {
             <ThreadCard key={thread.threadId} workspaceId={workspaceId} thread={thread} />
           ))
         )}
-        <div ref={loadMoreRef}>
+        <div ref={loadMoreRef(participating)}>
           {isFetchingNextPage && <Skeleton className="h-32 w-full rounded-lg" />}
         </div>
       </div>

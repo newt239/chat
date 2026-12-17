@@ -1,6 +1,5 @@
 import { useState } from "react";
 
-import { timestampFromDate } from "@bufbuild/protobuf/wkt";
 import {
   IconDotsVertical,
   IconEdit,
@@ -17,8 +16,6 @@ import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
 import { LinkButton } from "#/components/ui/LinkButton/LinkButton.tsx";
 import { Menu } from "#/components/ui/Menu/Menu.tsx";
 import { MenuItem } from "#/components/ui/MenuItem/MenuItem.tsx";
-import { TextArea } from "#/components/ui/TextArea/TextArea.tsx";
-import { useMentionCodec } from "#/features/mention/hooks/useMentionCodec.ts";
 import { useMentionDirectory } from "#/features/mention/hooks/useMentionDirectory.ts";
 import { ScheduledMessageStatus } from "#/gen/chat/v1/scheduled_message_service_pb.ts";
 import { useDateFormat } from "#/hooks/useDateFormat.ts";
@@ -26,7 +23,7 @@ import { messageLocation } from "#/lib/messageLocation.ts";
 import { toDate } from "#/lib/timestamp.ts";
 
 import { useScheduledMessageActions } from "../hooks/useScheduledMessages";
-import { ScheduleDialog } from "./ScheduleDialog";
+import { ScheduledMessageEditDialog } from "./ScheduledMessageEditDialog";
 
 import type { ScheduledMessage } from "#/gen/chat/v1/scheduled_message_service_pb.ts";
 
@@ -45,11 +42,8 @@ export const ScheduledMessageItem = ({
 }: ScheduledMessageItemProps) => {
   const { t } = useTranslation();
   const { formatDateTime } = useDateFormat();
-  const { remove, sendNow, update } = useScheduledMessageActions();
+  const { remove, sendNow } = useScheduledMessageActions();
   const { toText } = useMentionDirectory();
-  // 編集欄では ID 記法を名前に戻して見せる
-  const mentionCodec = useMentionCodec();
-  const [body, setBody] = useState("");
   const [isEditing, setIsEditing] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const { status, channelId, parentId, sentMessageId } = message;
@@ -119,7 +113,6 @@ export const ScheduledMessageItem = ({
             <MenuItem
               icon={<IconEdit aria-hidden />}
               onAction={() => {
-                setBody(mentionCodec.decode(message.body));
                 setIsEditing(true);
               }}
             >
@@ -148,30 +141,12 @@ export const ScheduledMessageItem = ({
         </Menu>
       )}
       {isEditing && (
-        <ScheduleDialog
+        <ScheduledMessageEditDialog
+          message={message}
           onClose={() => {
             setIsEditing(false);
           }}
-          title={t("schedule.list.editTitle")}
-          initialDate={toDate(message.scheduledAt)}
-          isPending={update.isPending}
-          onConfirm={(scheduledAt) => {
-            update.mutate(
-              {
-                body: mentionCodec.encode(body),
-                id: message.id,
-                scheduledAt: timestampFromDate(scheduledAt),
-              },
-              {
-                onSuccess: () => {
-                  setIsEditing(false);
-                },
-              },
-            );
-          }}
-        >
-          <TextArea label={t("schedule.list.body")} value={body} onChange={setBody} rows={4} />
-        </ScheduleDialog>
+        />
       )}
       <AlertDialog
         isOpen={isDeleting}

@@ -8,7 +8,6 @@ import { useUserGroups } from "#/features/userGroup/hooks/useUserGroups.ts";
 import { ChannelService } from "#/gen/chat/v1/channel_service_pb.ts";
 
 import { replaceMentionTokens } from "../utils/mentionToken";
-import { toPlainText } from "../utils/plainText";
 
 import type { MentionToken } from "../utils/mentionToken";
 
@@ -54,9 +53,13 @@ export const useMentionDirectory = () => {
 
   const toText = (body: string) => replaceMentionTokens(body, textOf);
 
-  // 一覧やシートに出す 1 行の抜粋
+  // 一覧やシートに出す 1 行の抜粋。Markdown の記号とコードブロックを取り除く
   const toExcerpt = (body: string) =>
-    toPlainText(toText(body)) || t("message.sheet.attachmentOnly");
+    toText(body)
+      .replaceAll(/```[\s\S]*?```/g, " ")
+      .replaceAll(/[*_~`>#]|^\s*[-+]\s|^\s*\d+\.\s/gm, "")
+      .replaceAll(/\s+/g, " ")
+      .trim() || t("message.sheet.attachmentOnly");
 
   return {
     browsable,
