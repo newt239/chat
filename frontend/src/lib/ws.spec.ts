@@ -232,15 +232,13 @@ describe("WsClient の再接続", () => {
   });
 
   test("認証の失効（4401）ではトークンを取り直してつなぎ直す", async () => {
+    vi.useFakeTimers();
     const { fire, state } = stubWebSocket();
     const client = new WsClient(issueTicket, true);
-    await vi.waitFor(() => {
-      expect(state.created).toBe(1);
-    });
+    await vi.advanceTimersByTimeAsync(0);
     fire("close", new CloseEvent("close", { code: 4401 }));
-    await vi.waitFor(() => {
-      expect(state.created).toBe(2);
-    });
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(state.created).toBe(2);
     expect(refreshOrSignOut).toHaveBeenCalledOnce();
     client.close();
   });

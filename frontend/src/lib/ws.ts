@@ -164,15 +164,12 @@ export class WsClient {
       navigateTo({ to: "/app" });
       return;
     }
+    // 接続直後に 4401 が続いても間を置かずに繰り返さないよう、再接続の回数に数える
     if (event.code === WS_CLOSE_UNAUTHENTICATED) {
-      refreshOrSignOut().then(
-        () => {
-          void this.connect();
-        },
-        () => {
-          this.scheduleReconnect(false);
-        },
-      );
+      const reconnect = () => {
+        this.scheduleReconnect(false);
+      };
+      refreshOrSignOut().then(reconnect, reconnect);
       return;
     }
     this.scheduleReconnect(event.code === 1001);
