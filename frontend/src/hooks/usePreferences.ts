@@ -48,10 +48,6 @@ export const useUpdatePreferences = () => {
   const patched = (patch: Partial<Preferences>) =>
     preferencesToProto({ ...preferencesFromProto(current()), ...patch });
 
-  const preview = (patch: Partial<Preferences>) => {
-    apply(patched(patch));
-  };
-
   const update = (patch: Partial<Preferences>) => {
     const previous = current();
     const next = patched(patch);
@@ -67,5 +63,10 @@ export const useUpdatePreferences = () => {
     );
   };
 
-  return { preview, update };
+  return {
+    preview: (patch: Partial<Preferences>) => {
+      apply(patched(patch));
+    },
+    update,
+  };
 };

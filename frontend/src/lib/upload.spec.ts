@@ -41,17 +41,17 @@ describe("putToStorage", () => {
 
   test("Content-Type を付けて PUT する", async () => {
     const requests = stubXhr(200);
-    await putToStorage(new Blob(["x"], { type: "image/png" }), "https://s3/put", () => {});
+    await putToStorage(new Blob(["x"], { type: "image/png" }), "https://s3/put");
     expect(requests).toEqual([{ contentType: "image/png", method: "PUT", url: "https://s3/put" }]);
   });
 
   test("失敗したら画面に出せる文言で reject する", async () => {
     stubXhr(500);
-    await expect(putToStorage(new Blob(["x"]), "https://s3/put", () => {})).rejects.toThrow(
+    await expect(putToStorage(new Blob(["x"]), "https://s3/put")).rejects.toThrow(
       "アップロードに失敗しました（HTTP 500）",
     );
     stubXhr(0);
-    await expect(putToStorage(new Blob(["x"]), "https://s3/put", () => {})).rejects.toThrow(
+    await expect(putToStorage(new Blob(["x"]), "https://s3/put")).rejects.toThrow(
       "ネットワークエラーが発生しました",
     );
   });

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect } from "react";
+import { createContext } from "react";
 
 type MobileStack = {
   back: () => void;
@@ -8,13 +8,3 @@ type MobileStack = {
 
 // モバイルで積み重ねた画面の操作。積まれた画面の中でだけ値を持つ
 export const MobileStackContext = createContext<MobileStack | null>(null);
-
-export const useMobileForward = (forward: () => void) => {
-  const stack = useContext(MobileStackContext);
-  useEffect(() => {
-    stack?.setForward(forward);
-    return () => {
-      stack?.setForward(null);
-    };
-  }, [stack, forward]);
-};

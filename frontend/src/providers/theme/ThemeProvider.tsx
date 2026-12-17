@@ -1,15 +1,12 @@
-import { useEffect, useLayoutEffect } from "react";
+import { useLayoutEffect } from "react";
 import type { ReactNode } from "react";
 
-import { useSetAtom } from "jotai";
 import { MotionConfig } from "motion/react";
 import { I18nProvider } from "react-aria-components";
 
-import { useMe } from "#/hooks/useMe.ts";
 import { useMediaQuery } from "#/hooks/useMediaQuery.ts";
 import { usePreferences } from "#/hooks/usePreferences.ts";
 import { i18n } from "#/lib/i18n.ts";
-import { storedPreferencesAtom } from "#/providers/store/preferences.ts";
 
 import { ColorModeContext } from "./colorMode";
 import { themeVariables } from "./theme";
@@ -21,8 +18,6 @@ type ThemeProviderProps = {
 // テーマ・表示モード・言語の設定を DOM と各ライブラリに反映する
 export const ThemeProvider = ({ children }: ThemeProviderProps) => {
   const { locale, mode, theme } = usePreferences();
-  const accountPreferences = useMe().data?.preferences;
-  const setStoredPreferences = useSetAtom(storedPreferencesAtom);
   const prefersDark = useMediaQuery("(prefers-color-scheme: dark)");
   const colorMode = mode === "system" ? (prefersDark ? "dark" : "light") : mode;
   const variables = themeVariables(theme, colorMode);
@@ -33,23 +28,13 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
       root.style.setProperty(name, value);
     }
     root.dataset.mode = colorMode;
+    root.lang = locale;
+    void i18n.changeLanguage(locale);
     // ホーム画面から開いたときのステータスバーを見出しの色に合わせる
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute("content", variables["--c-surface"] ?? "");
-  }, [variables, colorMode]);
-
-  // 次に開いたときもログイン前からこの設定で描画できるよう、端末に写しを残す
-  useEffect(() => {
-    if (accountPreferences) {
-      setStoredPreferences(accountPreferences);
-    }
-  }, [accountPreferences, setStoredPreferences]);
-
-  useLayoutEffect(() => {
-    document.documentElement.lang = locale;
-    void i18n.changeLanguage(locale);
-  }, [locale]);
+  }, [variables, colorMode, locale]);
 
   return (
     <ColorModeContext value={colorMode}>

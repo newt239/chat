@@ -10,8 +10,8 @@ import { describe, expect, test, vi } from "vite-plus/test";
 
 import { ColorMode, UserPreferencesSchema } from "#/gen/chat/v1/user_pb.ts";
 import { UserService } from "#/gen/chat/v1/user_service_pb.ts";
-import { sessionAtom } from "#/providers/store/auth.ts";
 import { storedPreferencesAtom } from "#/providers/store/preferences.ts";
+import { sessionAtom } from "#/providers/store/store.ts";
 
 import { usePreferences, useUpdatePreferences } from "./usePreferences";
 

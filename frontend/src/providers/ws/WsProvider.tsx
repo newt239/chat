@@ -7,7 +7,7 @@ import { RealtimeService } from "#/gen/chat/v1/realtime_service_pb.ts";
 import { transport } from "#/lib/api/transport.ts";
 import { isMobileApp, isTauri } from "#/lib/platform/platform.ts";
 import { WsClient } from "#/lib/ws.ts";
-import { sessionAtom } from "#/providers/store/auth.ts";
+import { sessionAtom } from "#/providers/store/store.ts";
 
 import { WsClientContext } from "./useWsClient";
 

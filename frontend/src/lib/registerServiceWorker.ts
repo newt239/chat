@@ -5,8 +5,6 @@ import { i18n } from "#/lib/i18n.ts";
 import { navigateTo } from "#/lib/navigation.ts";
 import { notificationClickSchema } from "#/lib/serviceWorkerMessage.ts";
 
-const updateCheckInterval = 60 * 60 * 1000;
-
 // 新しい版を見つけたらトーストで知らせ、押されたら切り替えて再読み込みする
 export const registerServiceWorker = () => {
   const updateServiceWorker = registerSW({
@@ -28,7 +26,7 @@ export const registerServiceWorker = () => {
       const check = () => {
         void registration.update();
       };
-      setInterval(check, updateCheckInterval);
+      setInterval(check, 60 * 60 * 1000);
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible") {
           check();

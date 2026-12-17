@@ -5,7 +5,7 @@ type LoadMoreQuery = {
 };
 
 // 一覧の末尾に置いた要素が見えたら次のページを読み込む（無限スクロール）。戻り値は callback ref
-export const useLoadMoreRef =
+export const loadMoreRef =
   ({ hasNextPage, isFetchingNextPage, fetchNextPage }: LoadMoreQuery) =>
   (element: HTMLElement | null) => {
     if (element === null || !hasNextPage || isFetchingNextPage) {

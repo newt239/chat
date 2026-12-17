@@ -27,7 +27,7 @@ if (isTauri) {
   interceptExternalLinks();
 } else {
   const [{ listenInstallPrompt }, { registerServiceWorker }] = await Promise.all([
-    import("#/features/layout/utils/installPrompt.ts"),
+    import("#/features/layout/hooks/useInstallPrompt.ts"),
     import("#/lib/registerServiceWorker.ts"),
   ]);
   listenInstallPrompt();

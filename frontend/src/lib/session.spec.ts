@@ -3,8 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/tes
 import { navigateTo } from "#/lib/navigation.ts";
 import { ensureSession, refreshOrSignOut, signOut } from "#/lib/session.ts";
 import { queryClient } from "#/providers/query/query.ts";
-import { sessionAtom } from "#/providers/store/auth.ts";
-import { store } from "#/providers/store/store.ts";
+import { sessionAtom, store } from "#/providers/store/store.ts";
 
 vi.mock("#/lib/navigation.ts", () => ({ navigateTo: vi.fn() }));
 
