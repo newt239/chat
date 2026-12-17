@@ -154,11 +154,16 @@ func New(client *ent.Client, cfg *config.Config, rdb *goredis.Client, ready func
 	scheduled := scheduledmessageuc.New(repository.NewScheduledMessageRepository(client), messageRepo, attachmentRepo, channelAccess, message)
 
 	limits := rpc.RateLimits{
-		Login:      redis.NewRateLimiter(rdb, "login", 0.5, 20),
+		// IP ごとに 1 分に 30 回、瞬間的には 20 回まで
+		Login: redis.NewRateLimiter(rdb, "login", 0.5, 20),
+		// IP とメールアドレスの組ごとに 1 分に 10 回、瞬間的には 10 回まで
 		LoginEmail: redis.NewRateLimiter(rdb, "login-email", 1.0/6, 10),
-		SignUp:     redis.NewRateLimiter(rdb, "signup", 1.0/6, 10),
-		Refresh:    redis.NewRateLimiter(rdb, "refresh", 1, 60),
-		FetchOgp:   redis.NewRateLimiter(rdb, "fetch-ogp", 0.5, 30),
+		// IP ごとに 1 分に 10 回、瞬間的には 10 回まで
+		SignUp: redis.NewRateLimiter(rdb, "signup", 1.0/6, 10),
+		// IP ごとに 1 分に 60 回、瞬間的には 60 回まで
+		Refresh: redis.NewRateLimiter(rdb, "refresh", 1, 60),
+		// ユーザーごとに 1 分に 30 回、瞬間的には 30 回まで
+		FetchOgp: redis.NewRateLimiter(rdb, "fetch-ogp", 0.5, 30),
 	}
 	opts := rpc.HandlerOptions(jwtService, sessionRepo, limits, cfg.CORS.AllowedOrigins)
 	mux := http.NewServeMux()
@@ -193,7 +198,7 @@ func New(client *ent.Client, cfg *config.Config, rdb *goredis.Client, ready func
 	mux.Handle(chatv1connect.NewPinServiceHandler(&rpc.PinServer{UC: pinuc.New(pinRepo, channelMemberRepo, userRepo, notifier, outputBuilder, channelAccess, systemMessages, permissionSvc, indexer)}, opts...))
 	mux.Handle(chatv1connect.NewAdminServiceHandler(&rpc.AdminServer{UC: admin}, opts...))
 	mux.Handle(chatv1connect.NewPermissionServiceHandler(&rpc.PermissionServer{UC: admin}, opts...))
-	mux.Handle(chatv1connect.NewPollServiceHandler(&rpc.PollServer{UC: polluc.New(pollRepo, messageRepo, workspaceRepo, channelAccess, outputBuilder, notifier)}, opts...))
+	mux.Handle(chatv1connect.NewPollServiceHandler(&rpc.PollServer{UC: polluc.New(pollRepo, workspaceRepo, channelAccess, outputBuilder, notifier)}, opts...))
 	mux.Handle(chatv1connect.NewCommandServiceHandler(&rpc.CommandServer{UC: command}, opts...))
 	mux.Handle(chatv1connect.NewAppServiceHandler(&rpc.AppServer{UC: app}, opts...))
 	mux.Handle(chatv1connect.NewCustomEmojiServiceHandler(&rpc.CustomEmojiServer{UC: customemojiuc.New(repository.NewCustomEmojiRepository(client), userRepo, workspaceRepo, permissionSvc, storage, notifier, recorder)}, opts...))

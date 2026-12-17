@@ -11,6 +11,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 // parseUUID は形式の誤りを入力の検証エラーとして返します
@@ -122,14 +123,6 @@ func idSet[T any](items []T, id func(T) uuid.UUID) map[string]bool {
 	return set
 }
 
-func convertAll[T, U any](items []T, convert func(T) U) []U {
-	result := make([]U, 0, len(items))
-	for _, item := range items {
-		result = append(result, convert(item))
-	}
-	return result
-}
-
 // userToEntity は設定をまだ保存していなければ既定値を使います
 func userToEntity(u *ent.User) *entity.User {
 	preferences := entity.DefaultPreferences()
@@ -154,7 +147,7 @@ func userToEntity(u *ent.User) *entity.User {
 		DisplayName:  u.DisplayName,
 		Bio:          u.Bio,
 		AvatarURL:    u.AvatarURL,
-		Links:        convertAll(u.Edges.Links, func(l *ent.UserLink) string { return l.URL }),
+		Links:        slicex.Map(u.Edges.Links, func(l *ent.UserLink) string { return l.URL }),
 		IsApp:        u.IsApp,
 		IsOfficial:   u.IsOfficial,
 		DeletedAt:    u.DeletedAt,

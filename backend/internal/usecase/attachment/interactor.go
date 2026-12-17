@@ -123,9 +123,11 @@ func (i *Interactor) GetDownloadURL(ctx context.Context, userID, attachmentID st
 	if attachment == nil {
 		return "", domerr.ErrAttachmentNotFound
 	}
-	// 削除済みメッセージの添付は返さない
+	// 削除済みメッセージの添付は返さない。未送信の添付はアップロードした本人だけが取得できる
 	if attachment.MessageID != nil {
 		_, _, err = i.channelAccessSvc.EnsureMessageAccess(ctx, *attachment.MessageID, userID)
+	} else if attachment.UploaderID != userID {
+		return "", domerr.ErrAttachmentNotFound
 	} else {
 		_, err = i.channelAccessSvc.EnsureChannelAccess(ctx, attachment.ChannelID, userID)
 	}

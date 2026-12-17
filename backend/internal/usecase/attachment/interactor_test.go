@@ -143,7 +143,7 @@ func TestPresignThumbnail(t *testing.T) {
 }
 
 func TestGetDownloadURLThumbnail(t *testing.T) {
-	repo := &stubAttachmentRepo{found: &entity.Attachment{ID: "a1", ChannelID: "ch1", StorageKey: "attachments/ch1/a1"}}
+	repo := &stubAttachmentRepo{found: &entity.Attachment{ID: "a1", UploaderID: "u1", ChannelID: "ch1", StorageKey: "attachments/ch1/a1"}}
 	interactor := New(repo, stubChannelAccess{}, &stubStorage{})
 
 	if _, err := interactor.GetDownloadURL(context.Background(), "u1", "a1", true); !errors.Is(err, ErrThumbnailNotFound) {
@@ -168,5 +168,14 @@ func TestGetDownloadURLHidesDeletedMessageAttachment(t *testing.T) {
 
 	if _, err := interactor.GetDownloadURL(context.Background(), "u1", "a1", false); !errors.Is(err, domerr.ErrMessageNotFound) {
 		t.Errorf("削除済みメッセージの添付は取得できないはず: %v", err)
+	}
+}
+
+func TestGetDownloadURLRejectsOthersUnsentAttachment(t *testing.T) {
+	repo := &stubAttachmentRepo{found: &entity.Attachment{ID: "a1", UploaderID: "u1", ChannelID: "ch1", StorageKey: "attachments/ch1/a1"}}
+	interactor := New(repo, stubChannelAccess{}, &stubStorage{})
+
+	if _, err := interactor.GetDownloadURL(context.Background(), "u2", "a1", false); !errors.Is(err, domerr.ErrAttachmentNotFound) {
+		t.Errorf("未送信の添付はアップロードした本人以外取得できないはず: %v", err)
 	}
 }

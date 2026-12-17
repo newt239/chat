@@ -11,6 +11,7 @@ import (
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 // 期限の来た予約を他のワーカーがロック中のものを飛ばして取り出し、同じ文で送信中にする
@@ -93,7 +94,7 @@ func (r *scheduledMessageRepository) FindByWorkspace(ctx context.Context, userID
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(messages, scheduledMessageToEntity), nil
+	return slicex.Map(messages, scheduledMessageToEntity), nil
 }
 
 func (r *scheduledMessageRepository) Reschedule(ctx context.Context, id string, body string, scheduledAt time.Time) error {
@@ -138,7 +139,7 @@ func (r *scheduledMessageRepository) ClaimDue(ctx context.Context, now, staleBef
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(messages, scheduledMessageToEntity), nil
+	return slicex.Map(messages, scheduledMessageToEntity), nil
 }
 
 func (r *scheduledMessageRepository) Claim(ctx context.Context, id string) (*entity.ScheduledMessage, error) {

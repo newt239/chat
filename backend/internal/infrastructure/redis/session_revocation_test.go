@@ -15,6 +15,9 @@ type noopSessionRepo struct {
 
 func (noopSessionRepo) Revoke(context.Context, string) error            { return nil }
 func (noopSessionRepo) RevokeAllByUserID(context.Context, string) error { return nil }
+func (noopSessionRepo) RevokeOthersByUserID(context.Context, string, string) error {
+	return nil
+}
 
 func TestRevokingSessionRepository(t *testing.T) {
 	ctx := t.Context()
@@ -39,5 +42,15 @@ func TestRevokingSessionRepository(t *testing.T) {
 	}
 	if repo.IsRevoked(ctx, authuc.TokenClaims{UserID: "u2", SessionID: "s4", IssuedAt: time.Now().Add(time.Minute)}) {
 		t.Fatal("失効後に発行したトークンは受け付けるはず")
+	}
+
+	if err := repo.RevokeOthersByUserID(ctx, "u3", "keep"); err != nil {
+		t.Fatal(err)
+	}
+	if repo.IsRevoked(ctx, authuc.TokenClaims{UserID: "u3", SessionID: "keep", IssuedAt: old.IssuedAt}) {
+		t.Fatal("残したセッションのトークンは受け付けるはず")
+	}
+	if !repo.IsRevoked(ctx, authuc.TokenClaims{UserID: "u3", SessionID: "other", IssuedAt: old.IssuedAt}) {
+		t.Fatal("他のセッションのトークンは拒否するはず")
 	}
 }

@@ -11,6 +11,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type appRepository struct {
@@ -30,7 +31,7 @@ func (r *appRepository) find(ctx context.Context, query *ent.AppQuery) ([]*entit
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(found, appToEntity), nil
+	return slicex.Map(found, appToEntity), nil
 }
 
 func (r *appRepository) findOne(ctx context.Context, query *ent.AppQuery) (*entity.App, error) {
@@ -165,7 +166,7 @@ func (r *appRepository) Delete(ctx context.Context, id string) error {
 }
 
 func permissionStrings(permissions []entity.AppPermission) []string {
-	return convertAll(permissions, func(p entity.AppPermission) string { return string(p) })
+	return slicex.Map(permissions, func(p entity.AppPermission) string { return string(p) })
 }
 
 func appToEntity(a *ent.App) *entity.App {
@@ -183,6 +184,6 @@ func appToEntity(a *ent.App) *entity.App {
 		CreatedBy:        a.CreatedByID.String(),
 		BotUserID:        a.BotUserID.String(),
 		DefaultChannelID: optionalString(a.DefaultChannelID),
-		Permissions:      convertAll(a.Permissions, func(p string) entity.AppPermission { return entity.AppPermission(p) }),
+		Permissions:      slicex.Map(a.Permissions, func(p string) entity.AppPermission { return entity.AppPermission(p) }),
 	}
 }

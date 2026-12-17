@@ -2,6 +2,8 @@ package rpc
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"net"
 	"slices"
@@ -123,7 +125,8 @@ func newRateLimitInterceptor(limits RateLimits) connect.UnaryInterceptorFunc {
 			case chatv1connect.AuthServiceLoginProcedure:
 				allowed, _ = limits.Login.Allow(ctx, ip)
 				if login, ok := req.Any().(*chatv1.LoginRequest); ok && allowed {
-					allowed, _ = limits.LoginEmail.Allow(ctx, ip+"|"+strings.ToLower(strings.TrimSpace(login.GetEmail())))
+					email := sha256.Sum256([]byte(strings.ToLower(strings.TrimSpace(login.GetEmail()))))
+					allowed, _ = limits.LoginEmail.Allow(ctx, ip+"|"+hex.EncodeToString(email[:]))
 				}
 			case chatv1connect.AuthServiceSignUpProcedure, chatv1connect.AuthServiceSignUpWithInvitationProcedure:
 				allowed, _ = limits.SignUp.Allow(ctx, ip)

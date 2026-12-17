@@ -11,6 +11,7 @@ import (
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type invitationRepository struct {
@@ -69,7 +70,7 @@ func (r *invitationRepository) findPending(ctx context.Context, now time.Time, w
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(found, invitationToEntity), nil
+	return slicex.Map(found, invitationToEntity), nil
 }
 
 func (r *invitationRepository) MarkAccepted(ctx context.Context, id string, acceptedAt time.Time) error {

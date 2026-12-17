@@ -7,6 +7,7 @@ import (
 
 	"github.com/newt239/chat/internal/domain/entity"
 	"github.com/newt239/chat/internal/domain/repository"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 // maxConcurrentFetches は 1 つのメッセージで同時に OGP を取りに行く上限
@@ -56,10 +57,7 @@ func (s *LinkProcessingService) PrepareLinks(ctx context.Context, body, workspac
 		return links, nil
 	}
 
-	externalURLs := make([]string, len(external))
-	for i, link := range external {
-		externalURLs[i] = link.URL
-	}
+	externalURLs := slicex.Map(external, func(link *entity.MessageLink) string { return link.URL })
 	previews, err := s.linkRepo.FindPreviewsByURLs(ctx, externalURLs)
 	if err != nil {
 		return nil, err

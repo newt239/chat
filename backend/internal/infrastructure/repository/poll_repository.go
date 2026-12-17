@@ -13,6 +13,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type pollRepository struct {
@@ -107,7 +108,7 @@ func (r *pollRepository) FindVotesByPollIDs(ctx context.Context, pollIDs []strin
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(found, func(v *ent.PollVote) *entity.PollVote {
+	return slicex.Map(found, func(v *ent.PollVote) *entity.PollVote {
 		return &entity.PollVote{PollID: v.Edges.Option.PollID.String(), OptionID: v.OptionID.String(), UserID: v.UserID.String()}
 	}), nil
 }
@@ -131,7 +132,7 @@ func (r *pollRepository) ReplaceVotes(ctx context.Context, pollID, userID string
 			Exec(ctx); err != nil {
 			return err
 		}
-		builders := convertAll(options, func(optionID uuid.UUID) *ent.PollVoteCreate {
+		builders := slicex.Map(options, func(optionID uuid.UUID) *ent.PollVoteCreate {
 			return client.PollVote.Create().SetOptionID(optionID).SetUserID(uid)
 		})
 		return client.PollVote.CreateBulk(builders...).Exec(ctx)
@@ -156,7 +157,7 @@ func pollToEntity(p *ent.Poll) *entity.Poll {
 		Anonymous:     p.Anonymous,
 		ClosesAt:      p.ClosesAt,
 		ClosedAt:      p.ClosedAt,
-		Options: convertAll(p.Edges.Options, func(o *ent.PollOption) entity.PollOption {
+		Options: slicex.Map(p.Edges.Options, func(o *ent.PollOption) entity.PollOption {
 			return entity.PollOption{ID: o.ID.String(), Label: o.Label, StartsAt: o.StartsAt, AllDay: o.AllDay}
 		}),
 	}

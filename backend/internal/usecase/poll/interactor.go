@@ -29,7 +29,6 @@ type PollInput struct {
 
 type Interactor struct {
 	pollRepo         domainrepository.PollRepository
-	messageRepo      domainrepository.MessageRepository
 	workspaceRepo    domainrepository.WorkspaceRepository
 	channelAccessSvc domainservice.ChannelAccessService
 	outputBuilder    *messageuc.MessageOutputBuilder
@@ -38,7 +37,6 @@ type Interactor struct {
 
 func New(
 	pollRepo domainrepository.PollRepository,
-	messageRepo domainrepository.MessageRepository,
 	workspaceRepo domainrepository.WorkspaceRepository,
 	channelAccessSvc domainservice.ChannelAccessService,
 	outputBuilder *messageuc.MessageOutputBuilder,
@@ -46,7 +44,6 @@ func New(
 ) *Interactor {
 	return &Interactor{
 		pollRepo:         pollRepo,
-		messageRepo:      messageRepo,
 		workspaceRepo:    workspaceRepo,
 		channelAccessSvc: channelAccessSvc,
 		outputBuilder:    outputBuilder,
@@ -116,12 +113,9 @@ func (i *Interactor) find(ctx context.Context, pollID, userID string) (*entity.P
 	if poll == nil {
 		return nil, nil, nil, ErrPollNotFound
 	}
-	message, err := i.messageRepo.FindByID(ctx, poll.MessageID)
+	message, _, err := i.channelAccessSvc.EnsureMessageAccess(ctx, poll.MessageID, userID)
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("failed to load message: %w", err)
-	}
-	if message == nil || message.DeletedAt != nil {
-		return nil, nil, nil, ErrPollNotFound
+		return nil, nil, nil, err
 	}
 	ch, err := i.channelAccessSvc.EnsureChannelMember(ctx, message.ChannelID, userID)
 	if err != nil {

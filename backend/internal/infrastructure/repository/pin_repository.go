@@ -10,6 +10,7 @@ import (
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type pinRepository struct {
@@ -77,7 +78,7 @@ func (r *pinRepository) List(ctx context.Context, channelID string, limit int) (
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(rows, messagePinToEntity), nil
+	return slicex.Map(rows, messagePinToEntity), nil
 }
 
 func (r *pinRepository) FindByMessageIDs(ctx context.Context, messageIDs []string) (map[string]*entity.MessagePin, error) {

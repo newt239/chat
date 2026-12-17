@@ -55,7 +55,7 @@ func (s *UserServer) UpdatePreferences(ctx context.Context, req *chatv1.UpdatePr
 }
 
 func (s *UserServer) UpdatePassword(ctx context.Context, req *chatv1.UpdatePasswordRequest) (*chatv1.UpdatePasswordResponse, error) {
-	return &chatv1.UpdatePasswordResponse{}, s.UC.UpdatePassword(ctx, userIDFrom(ctx), req.CurrentPassword, req.NewPassword)
+	return &chatv1.UpdatePasswordResponse{}, s.UC.UpdatePassword(ctx, userIDFrom(ctx), claimsFrom(ctx).SessionID, req.CurrentPassword, req.NewPassword)
 }
 
 func (s *UserServer) DeleteMe(ctx context.Context, _ *chatv1.DeleteMeRequest) (*chatv1.DeleteMeResponse, error) {

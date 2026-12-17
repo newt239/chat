@@ -11,6 +11,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type linkRepository struct {
@@ -130,7 +131,7 @@ func (r *linkRepository) FindByMessageIDs(ctx context.Context, messageIDs []stri
 		return nil, err
 	}
 
-	return convertAll(links, func(ml *ent.MessageLink) *entity.MessageLink {
+	return slicex.Map(links, func(ml *ent.MessageLink) *entity.MessageLink {
 		return &entity.MessageLink{
 			ID:              ml.ID.String(),
 			MessageID:       ml.MessageID.String(),

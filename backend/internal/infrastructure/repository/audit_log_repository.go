@@ -8,6 +8,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type auditLogRepository struct {
@@ -43,7 +44,7 @@ func (r *auditLogRepository) List(ctx context.Context, filter entity.AuditLogFil
 		query.Where(auditlog.ActorID(*actorID))
 	}
 	if len(filter.Actions) > 0 {
-		query.Where(auditlog.ActionIn(convertAll(filter.Actions, func(a entity.AuditAction) string { return string(a) })...))
+		query.Where(auditlog.ActionIn(slicex.Map(filter.Actions, func(a entity.AuditAction) string { return string(a) })...))
 	}
 	if filter.Since != nil {
 		query.Where(auditlog.CreatedAtGTE(*filter.Since))
@@ -59,7 +60,7 @@ func (r *auditLogRepository) List(ctx context.Context, filter entity.AuditLogFil
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(logs, auditLogToEntity), nil
+	return slicex.Map(logs, auditLogToEntity), nil
 }
 
 func auditLogToEntity(l *ent.AuditLog) *entity.AuditLog {

@@ -42,6 +42,40 @@ func (r *stubWorkspaceRepo) FindMembershipsByUserID(context.Context, string) ([]
 type stubCloser struct{ closed []string }
 
 func (c *stubCloser) CloseUser(userID string) { c.closed = append(c.closed, userID) }
+func (c *stubCloser) CloseSession(string)     {}
+
+type stubSessionRepo struct {
+	repository.SessionRepository
+	keptSessions []string
+}
+
+func (r *stubSessionRepo) RevokeOthersByUserID(_ context.Context, _, keepSessionID string) error {
+	r.keptSessions = append(r.keptSessions, keepSessionID)
+	return nil
+}
+
+type stubPassword struct{}
+
+func (stubPassword) HashPassword(p string) (string, error) { return "hash:" + p, nil }
+func (stubPassword) VerifyPassword(p, hash string) error {
+	if hash != "hash:"+p {
+		return errors.New("mismatch")
+	}
+	return nil
+}
+
+func TestUpdatePasswordKeepsCurrentSession(t *testing.T) {
+	repo := &stubUserRepo{users: map[string]*entity.User{"alice": {ID: "alice", PasswordHash: "hash:old"}}}
+	sessions := &stubSessionRepo{}
+	closer := &stubCloser{}
+
+	if err := New(repo, sessions, nil, stubPassword{}, closer).UpdatePassword(context.Background(), "alice", "s1", "old", "new"); err != nil {
+		t.Fatal(err)
+	}
+	if repo.users["alice"].PasswordHash != "hash:new" || len(sessions.keptSessions) != 1 || sessions.keptSessions[0] != "s1" || len(closer.closed) != 1 {
+		t.Fatalf("パスワードを更新し操作中のセッションを残して他を失効させるはず: %+v %+v", sessions, closer)
+	}
+}
 
 func (r *stubUserRepo) Update(_ context.Context, u *entity.User) error {
 	copied := *u

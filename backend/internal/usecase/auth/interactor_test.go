@@ -208,9 +208,10 @@ type fixture struct {
 	closer      *stubCloser
 }
 
-type stubCloser struct{ closed []string }
+type stubCloser struct{ closed, closedUsers []string }
 
 func (c *stubCloser) CloseSession(sessionID string) { c.closed = append(c.closed, sessionID) }
+func (c *stubCloser) CloseUser(userID string)       { c.closedUsers = append(c.closedUsers, userID) }
 
 var google = stubGoogle{
 	"alice":    {Sub: "sub-alice", Email: "alice@example.com", EmailVerified: true},
@@ -428,6 +429,9 @@ func TestLoginWithGoogleLinksSubToExistingUser(t *testing.T) {
 	}
 	if alice.PasswordHash != entity.UnusablePasswordHash || !slices.Equal(f.sessions.revokedUsers, []string{"alice"}) {
 		t.Errorf("紐付け時にパスワードとセッションが破棄されていません: %+v %v", alice, f.sessions.revokedUsers)
+	}
+	if !slices.Equal(f.closer.closedUsers, []string{"alice"}) {
+		t.Errorf("紐付け時にリアルタイム接続が切られていません: %v", f.closer.closedUsers)
 	}
 }
 

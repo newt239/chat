@@ -85,7 +85,7 @@ func (i *Interactor) ListChannels(ctx context.Context, workspaceID, userID strin
 		return nil, err
 	}
 
-	joinedIDs := channelIDs(joined)
+	joinedIDs := slicex.Map(joined, func(ch *entity.Channel) string { return ch.ID })
 	unreadCounts, err := i.readStateRepo.GetUnreadCountBatch(ctx, joinedIDs, userID)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get unread counts: %w", err)
@@ -95,7 +95,7 @@ func (i *Interactor) ListChannels(ctx context.Context, workspaceID, userID strin
 		return nil, fmt.Errorf("failed to get unread mention counts: %w", err)
 	}
 	all := slices.Concat(joined, ancestors)
-	allIDs := channelIDs(all)
+	allIDs := slicex.Map(all, func(ch *entity.Channel) string { return ch.ID })
 	starred, err := i.channelStarRepo.FindStarredChannelIDs(ctx, userID, allIDs)
 	if err != nil {
 		return nil, fmt.Errorf("failed to fetch starred channels: %w", err)
@@ -162,11 +162,11 @@ func (i *Interactor) SearchBrowsableChannels(ctx context.Context, input SearchBr
 
 // toBrowsableOutputs はメンバー数と自分が参加しているかを付けます
 func (i *Interactor) toBrowsableOutputs(ctx context.Context, userID string, channels []*entity.Channel) ([]BrowsableChannelOutput, error) {
-	memberCounts, err := i.channelRepo.CountMembersBatch(ctx, channelIDs(channels))
+	memberCounts, err := i.channelRepo.CountMembersBatch(ctx, slicex.Map(channels, func(ch *entity.Channel) string { return ch.ID }))
 	if err != nil {
 		return nil, fmt.Errorf("failed to count members: %w", err)
 	}
-	joined, err := i.channelMemberRepo.FindJoinedChannelIDs(ctx, userID, channelIDs(channels))
+	joined, err := i.channelMemberRepo.FindJoinedChannelIDs(ctx, userID, slicex.Map(channels, func(ch *entity.Channel) string { return ch.ID }))
 	if err != nil {
 		return nil, fmt.Errorf("failed to fetch joined channels: %w", err)
 	}
@@ -443,9 +443,4 @@ func (i *Interactor) renameDescendants(ctx context.Context, ch *entity.Channel, 
 		return fmt.Errorf("failed to rename descendant channels: %w", err)
 	}
 	return nil
-}
-
-func channelIDs(channels []*entity.Channel) []string {
-	ids := slicex.Map(channels, func(ch *entity.Channel) string { return ch.ID })
-	return ids
 }

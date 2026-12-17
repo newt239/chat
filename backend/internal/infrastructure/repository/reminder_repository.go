@@ -9,6 +9,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 // 期限の来たリマインダーを他のワーカーがロック中のものを飛ばして取り出し、同じ文で送信中にする
@@ -72,7 +73,7 @@ func (r *reminderRepository) ClaimDue(ctx context.Context, now, staleBefore time
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(found, func(rem *ent.Reminder) *entity.Reminder {
+	return slicex.Map(found, func(rem *ent.Reminder) *entity.Reminder {
 		return &entity.Reminder{
 			ID:              rem.ID.String(),
 			WorkspaceID:     rem.WorkspaceID,

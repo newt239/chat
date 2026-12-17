@@ -4,6 +4,7 @@ import (
 	"context"
 	"log/slog"
 	"strconv"
+	"strings"
 	"time"
 
 	goredis "github.com/redis/go-redis/v9"
@@ -39,6 +40,15 @@ func (r *RevokingSessionRepository) RevokeAllByUserID(ctx context.Context, userI
 	return nil
 }
 
+// RevokeOthersByUserID は失効時刻に残すセッション ID を添え、そのセッションのトークンだけ受け付けられるようにします
+func (r *RevokingSessionRepository) RevokeOthersByUserID(ctx context.Context, userID, keepSessionID string) error {
+	if err := r.SessionRepository.RevokeOthersByUserID(ctx, userID, keepSessionID); err != nil {
+		return err
+	}
+	r.mark(ctx, "chat:revoked:user:"+userID, strconv.FormatInt(time.Now().Unix(), 10)+":"+keepSessionID)
+	return nil
+}
+
 func (r *RevokingSessionRepository) mark(ctx context.Context, key, value string) {
 	if err := r.client.Set(ctx, key, value, authuc.AccessTokenTTL).Err(); err != nil {
 		slog.WarnContext(ctx, "セッションの失効を Redis に記録できません", "error", err)
@@ -59,6 +69,7 @@ func (r *RevokingSessionRepository) IsRevoked(ctx context.Context, claims authuc
 	if !ok {
 		return false
 	}
-	revokedAt, err := strconv.ParseInt(text, 10, 64)
-	return err == nil && claims.IssuedAt.Unix() < revokedAt
+	timestamp, keepSessionID, _ := strings.Cut(text, ":")
+	revokedAt, err := strconv.ParseInt(timestamp, 10, 64)
+	return err == nil && claims.SessionID != keepSessionID && claims.IssuedAt.Unix() < revokedAt
 }

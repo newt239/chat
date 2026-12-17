@@ -8,6 +8,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type channelLinkRepository struct {
@@ -44,7 +45,7 @@ func (r *channelLinkRepository) FindByChannelID(ctx context.Context, channelID s
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(links, channelLinkToEntity), nil
+	return slicex.Map(links, channelLinkToEntity), nil
 }
 
 func (r *channelLinkRepository) Create(ctx context.Context, link *entity.ChannelLink) error {

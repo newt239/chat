@@ -34,9 +34,10 @@ type JWTService interface {
 	VerifyToken(token string) (*TokenClaims, error)
 }
 
-// SessionCloser は失効したセッションのリアルタイム接続を切ります
-type SessionCloser interface {
+// ConnectionCloser は失効したセッションやユーザーのリアルタイム接続を切ります
+type ConnectionCloser interface {
 	CloseSession(sessionID string)
+	CloseUser(userID string)
 }
 
 type PasswordService interface {
@@ -65,7 +66,7 @@ type Interactor struct {
 	googleCode          GoogleCodeExchanger
 	txManager           domaintransaction.Manager
 	recorder            audit.Recorder
-	sessionCloser       SessionCloser
+	connCloser          ConnectionCloser
 	passwordAuthEnabled bool
 }
 
@@ -80,7 +81,7 @@ func New(
 	googleCode GoogleCodeExchanger,
 	txManager domaintransaction.Manager,
 	recorder audit.Recorder,
-	sessionCloser SessionCloser,
+	connCloser ConnectionCloser,
 	passwordAuthEnabled bool,
 ) *Interactor {
 	return &Interactor{
@@ -94,7 +95,7 @@ func New(
 		googleCode:          googleCode,
 		txManager:           txManager,
 		recorder:            recorder,
-		sessionCloser:       sessionCloser,
+		connCloser:          connCloser,
 		passwordAuthEnabled: passwordAuthEnabled,
 	}
 }
@@ -196,6 +197,7 @@ func (i *Interactor) linkGoogleAccount(ctx context.Context, identity *GoogleIden
 	if err := i.sessionRepo.RevokeAllByUserID(ctx, user.ID); err != nil {
 		return nil, err
 	}
+	i.connCloser.CloseUser(user.ID)
 	return user, nil
 }
 
@@ -264,7 +266,7 @@ func (i *Interactor) createSignupUser(ctx context.Context, user *entity.User, wo
 		if err := i.userRepo.Create(ctx, user); err != nil {
 			return err
 		}
-		return i.addSignupMember(ctx, workspaceID, user.ID)
+		return i.workspaceRepo.AddMember(ctx, &entity.WorkspaceMember{WorkspaceID: workspaceID, UserID: user.ID, Role: entity.WorkspaceRoleMember})
 	})
 }
 
@@ -278,7 +280,7 @@ func (i *Interactor) joinSignupWorkspace(ctx context.Context, userID, workspaceI
 	if err != nil || member != nil {
 		return err
 	}
-	return i.addSignupMember(ctx, workspaceID, userID)
+	return i.workspaceRepo.AddMember(ctx, &entity.WorkspaceMember{WorkspaceID: workspaceID, UserID: userID, Role: entity.WorkspaceRoleMember})
 }
 
 func (i *Interactor) checkSignupEnabled(ctx context.Context, workspaceID string, byEmail bool) error {
@@ -290,10 +292,6 @@ func (i *Interactor) checkSignupEnabled(ctx context.Context, workspaceID string,
 		return domerr.ErrSignupDisabled
 	}
 	return nil
-}
-
-func (i *Interactor) addSignupMember(ctx context.Context, workspaceID, userID string) error {
-	return i.workspaceRepo.AddMember(ctx, &entity.WorkspaceMember{WorkspaceID: workspaceID, UserID: userID, Role: entity.WorkspaceRoleMember})
 }
 
 func (i *Interactor) SignUpWithInvitation(ctx context.Context, input SignUpWithInvitationInput) (*AuthOutput, error) {
@@ -432,7 +430,7 @@ func (i *Interactor) Logout(ctx context.Context, input LogoutInput) error {
 	if err := i.sessionRepo.Revoke(ctx, sessionID); err != nil {
 		return err
 	}
-	i.sessionCloser.CloseSession(sessionID)
+	i.connCloser.CloseSession(sessionID)
 	return nil
 }
 

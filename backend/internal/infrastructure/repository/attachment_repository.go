@@ -8,6 +8,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type attachmentRepository struct {
@@ -120,5 +121,5 @@ func (r *attachmentRepository) FindPendingByIDsForUser(ctx context.Context, user
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(attachments, attachmentToEntity), nil
+	return slicex.Map(attachments, attachmentToEntity), nil
 }

@@ -18,5 +18,7 @@ type SessionRepository interface {
 	// FindLatestByUserIDs はユーザーごとに最後にログインしたセッションを返します
 	FindLatestByUserIDs(ctx context.Context, userIDs []string) (map[string]*entity.Session, error)
 	RevokeAllByUserID(ctx context.Context, userID string) error
+	// RevokeOthersByUserID は指定したセッション以外を失効させます
+	RevokeOthersByUserID(ctx context.Context, userID, keepSessionID string) error
 	DeleteExpired(ctx context.Context) error
 }

@@ -17,6 +17,7 @@ import (
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type workspaceRepository struct {
@@ -157,7 +158,7 @@ func (r *workspaceRepository) FindMembersByWorkspaceID(ctx context.Context, work
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(members, workspaceMemberToEntity), nil
+	return slicex.Map(members, workspaceMemberToEntity), nil
 }
 
 func (r *workspaceRepository) FindMember(ctx context.Context, workspaceID string, userID string) (*entity.WorkspaceMember, error) {
@@ -193,7 +194,7 @@ func (r *workspaceRepository) SearchMembers(ctx context.Context, workspaceID str
 	if err != nil {
 		return nil, 0, err
 	}
-	return convertAll(members, workspaceMemberToEntity), total, nil
+	return slicex.Map(members, workspaceMemberToEntity), total, nil
 }
 
 func (r *workspaceRepository) FindAllPublic(ctx context.Context) ([]*entity.Workspace, error) {
@@ -201,7 +202,7 @@ func (r *workspaceRepository) FindAllPublic(ctx context.Context) ([]*entity.Work
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(list, workspaceToEntity), nil
+	return slicex.Map(list, workspaceToEntity), nil
 }
 
 // CountMembersBatch は停止中も含めたメンバー数をワークスペースごとに返します
@@ -234,7 +235,7 @@ func (r *workspaceRepository) FindMembershipsByUserID(ctx context.Context, userI
 	if err != nil {
 		return nil, err
 	}
-	return convertAll(members, func(wm *ent.WorkspaceMember) *entity.WorkspaceMember {
+	return slicex.Map(members, func(wm *ent.WorkspaceMember) *entity.WorkspaceMember {
 		m := workspaceMemberToEntity(wm)
 		m.Workspace = workspaceToEntity(wm.Edges.Workspace)
 		return m

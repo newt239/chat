@@ -17,6 +17,7 @@ import (
 	"github.com/newt239/chat/ent/userthreadfollow"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type threadRepository struct {
@@ -145,7 +146,7 @@ func (r *threadRepository) FindParticipatingThreads(ctx context.Context, input d
 		items = append(items, domainrepository.ParticipatingThread{
 			ThreadID:       thread.ID.String(),
 			FirstMessage:   messageToEntity(thread),
-			LatestReplies:  convertAll(summary.latestReplies, messageToEntity),
+			LatestReplies:  slicex.Map(summary.latestReplies, messageToEntity),
 			ReplyCount:     summary.replyCount,
 			LastActivityAt: lastActivityAt,
 			UnreadCount:    summary.unreadCount,
