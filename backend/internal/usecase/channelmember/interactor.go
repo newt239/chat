@@ -10,6 +10,8 @@ import (
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/domain/service"
 	domaintransaction "github.com/newt239/chat/internal/domain/transaction"
+	"github.com/newt239/chat/internal/slicex"
+	channeluc "github.com/newt239/chat/internal/usecase/channel"
 	messageuc "github.com/newt239/chat/internal/usecase/message"
 )
 
@@ -32,11 +34,6 @@ type MemberOutput struct {
 	Role entity.ChannelRole
 }
 
-// ChannelRevoker はチャンネルから外れたユーザーへのリアルタイム配信を止めます
-type ChannelRevoker interface {
-	RevokeChannel(workspaceID, channelID, userID string)
-}
-
 type Interactor struct {
 	channelRepo       domainrepository.ChannelRepository
 	channelMemberRepo domainrepository.ChannelMemberRepository
@@ -45,7 +42,7 @@ type Interactor struct {
 	systemMessages    *messageuc.SystemMessages
 	channelAccessSvc  service.ChannelAccessService
 	txManager         domaintransaction.Manager
-	revoker           ChannelRevoker
+	revoker           channeluc.ChannelRevoker
 }
 
 func New(
@@ -56,7 +53,7 @@ func New(
 	systemMessages *messageuc.SystemMessages,
 	channelAccessSvc service.ChannelAccessService,
 	txManager domaintransaction.Manager,
-	revoker ChannelRevoker,
+	revoker channeluc.ChannelRevoker,
 ) *Interactor {
 	return &Interactor{
 		channelRepo:       channelRepo,
@@ -68,10 +65,6 @@ func New(
 		txManager:         txManager,
 		revoker:           revoker,
 	}
-}
-
-func (i *Interactor) recordSystemMessage(ctx context.Context, ch *entity.Channel, kind entity.SystemMessageKind, actorID, targetUserID string) {
-	i.systemMessages.Record(ctx, ch, kind, actorID, map[string]any{"userId": targetUserID})
 }
 
 // ensureCanManageMembers は招待・削除・ロール変更を行えるのがワークスペースの管理者とチャンネルの作成者だけであることを確かめます
@@ -123,10 +116,7 @@ func (i *Interactor) ListMembers(ctx context.Context, channelID, userID string) 
 	if err != nil {
 		return nil, fmt.Errorf("failed to find members: %w", err)
 	}
-	userIDs := make([]string, len(members))
-	for idx, m := range members {
-		userIDs[idx] = m.UserID
-	}
+	userIDs := slicex.Map(members, func(m *entity.ChannelMember) string { return m.UserID })
 	users, err := i.userRepo.FindByIDs(ctx, userIDs)
 	if err != nil {
 		return nil, fmt.Errorf("failed to find users: %w", err)
@@ -155,7 +145,7 @@ func (i *Interactor) InviteMember(ctx context.Context, input MemberInput) error 
 	if err := i.channelMemberRepo.AddMember(ctx, &entity.ChannelMember{ChannelID: input.ChannelID, UserID: input.TargetUserID, Role: input.Role}); err != nil {
 		return err
 	}
-	i.recordSystemMessage(ctx, ch, entity.SystemMessageKindMemberAdded, input.OperatorID, input.TargetUserID)
+	i.systemMessages.Record(ctx, ch, entity.SystemMessageKindMemberAdded, input.OperatorID, map[string]any{"userId": input.TargetUserID})
 	return nil
 }
 
@@ -175,7 +165,7 @@ func (i *Interactor) JoinPublicChannel(ctx context.Context, channelID, userID st
 	if err != nil {
 		return fmt.Errorf("failed to add member: %w", err)
 	}
-	i.recordSystemMessage(ctx, ch, entity.SystemMessageKindMemberJoined, userID, userID)
+	i.systemMessages.Record(ctx, ch, entity.SystemMessageKindMemberJoined, userID, map[string]any{"userId": userID})
 	return nil
 }
 

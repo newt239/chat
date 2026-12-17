@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/newt239/chat/internal/domain/entity"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 // ListMessages はメッセージ一覧を取得します
@@ -78,10 +79,7 @@ func (i *Interactor) fetchTimeline(ctx context.Context, userID string, channelID
 	if err != nil {
 		return nil, false, err
 	}
-	messageIDs := make([]string, len(messages))
-	for idx, m := range messages {
-		messageIDs[idx] = m.ID
-	}
+	messageIDs := slicex.Map(messages, func(m *entity.Message) string { return m.ID })
 	threads, err := i.buildThreadMetadata(ctx, userID, messageIDs)
 	if err != nil {
 		return nil, false, err

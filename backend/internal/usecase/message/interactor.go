@@ -23,7 +23,6 @@ type Interactor struct {
 	linkRepo         domainrepository.MessageLinkRepository
 	mentionSvc       service.MentionService
 	linkSvc          *service.LinkProcessingService
-	ogpSvc           service.OGPService
 	channelAccessSvc service.ChannelAccessService
 	permissionSvc    service.PermissionService
 	txManager        transaction.Manager
@@ -45,7 +44,6 @@ func New(
 	linkRepo domainrepository.MessageLinkRepository,
 	mentionSvc service.MentionService,
 	linkSvc *service.LinkProcessingService,
-	ogpSvc service.OGPService,
 	channelAccessSvc service.ChannelAccessService,
 	permissionSvc service.PermissionService,
 	txManager transaction.Manager,
@@ -66,7 +64,6 @@ func New(
 		linkRepo:         linkRepo,
 		mentionSvc:       mentionSvc,
 		linkSvc:          linkSvc,
-		ogpSvc:           ogpSvc,
 		channelAccessSvc: channelAccessSvc,
 		permissionSvc:    permissionSvc,
 		txManager:        txManager,
@@ -75,15 +72,6 @@ func New(
 		searchIndexer:    searchIndexer,
 		observers:        observers,
 	}
-}
-
-// FetchOGP は投稿前のプレビューに使う OGP を取得します
-func (i *Interactor) FetchOGP(ctx context.Context, url string) (*entity.OGPData, error) {
-	ogp, err := i.ogpSvc.FetchOGP(ctx, url)
-	if err != nil {
-		return nil, fmt.Errorf("failed to fetch OGP data: %w", err)
-	}
-	return ogp, nil
 }
 
 // EnsureReplyTarget は parentID があれば、それが channelID のスレッドの親にできるメッセージかを確かめます

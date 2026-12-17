@@ -10,6 +10,7 @@ import (
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/domain/service"
+	"github.com/newt239/chat/internal/slicex"
 	"github.com/newt239/chat/internal/usecase/message"
 )
 
@@ -122,10 +123,7 @@ func (i *Interactor) memberIDs(ctx context.Context, channelID string) []string {
 		slog.WarnContext(ctx, "ピン留めを知らせる参加者を取得できません", "error", err)
 		return nil
 	}
-	ids := make([]string, 0, len(members))
-	for _, m := range members {
-		ids = append(ids, m.UserID)
-	}
+	ids := slicex.Map(members, func(m *entity.ChannelMember) string { return m.UserID })
 	return ids
 }
 

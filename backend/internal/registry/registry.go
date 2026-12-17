@@ -146,7 +146,7 @@ func New(client *ent.Client, cfg *config.Config, rdb *goredis.Client, ready func
 	}
 	linkSvc := service.NewLinkProcessingService(ogpSvc, linkRepo, messageRepo, channelRepo)
 	message := messageuc.New(messageRepo, systemMessageRepo, userRepo, workspaceRepo, threadRepo, attachmentRepo, pollRepo, mentionRepo, linkRepo,
-		mentionSvc, linkSvc, ogpSvc, channelAccess, permissionSvc, txManager, outputBuilder, notifier, indexer, observers)
+		mentionSvc, linkSvc, channelAccess, permissionSvc, txManager, outputBuilder, notifier, indexer, observers)
 	app := appuc.New(appRepo, userRepo, workspaceRepo, channelRepo, channelMemberRepo, messageRepo, channelAccess, message, txManager, recorder)
 	admin := adminuc.New(workspaceRepo, userRepo, sessionRepo, auditLogRepo, permissionRepo, permissionSvc, recorder, hub)
 	realtime := realtimeuc.New(redis.NewTicketStore(rdb), workspaceRepo, sessionRepo)
@@ -181,7 +181,7 @@ func New(client *ent.Client, cfg *config.Config, rdb *goredis.Client, ready func
 	mux.Handle(chatv1connect.NewDirectMessageServiceHandler(&rpc.DirectMessageServer{UC: dmuc.New(channelRepo, channelMemberRepo, channelStarRepo, channelMuteRepo, readStateRepo, userRepo, workspaceRepo)}, opts...))
 	mux.Handle(chatv1connect.NewUserGroupServiceHandler(&rpc.UserGroupServer{UC: usergroupuc.New(userGroupRepo, workspaceRepo, userRepo)}, opts...))
 	mux.Handle(chatv1connect.NewBookmarkServiceHandler(&rpc.BookmarkServer{UC: bookmarkuc.New(repository.NewBookmarkRepository(client), outputBuilder, channelAccess)}, opts...))
-	mux.Handle(chatv1connect.NewLinkServiceHandler(&rpc.LinkServer{UC: message}, opts...))
+	mux.Handle(chatv1connect.NewLinkServiceHandler(&rpc.LinkServer{OGP: ogpSvc}, opts...))
 	mux.Handle(chatv1connect.NewAttachmentServiceHandler(&rpc.AttachmentServer{UC: attachmentuc.New(attachmentRepo, channelAccess, storage)}, opts...))
 	mux.Handle(chatv1connect.NewSearchServiceHandler(&rpc.SearchServer{UC: searchuc.New(workspaceRepo, channelRepo, messageRepo, searchIndex, userRepo, userGroupRepo, outputBuilder)}, opts...))
 	mux.Handle(chatv1connect.NewMentionServiceHandler(&rpc.MentionServer{UC: message}, opts...))
@@ -201,12 +201,13 @@ func New(client *ent.Client, cfg *config.Config, rdb *goredis.Client, ready func
 	mux.Handle(chatv1connect.NewRealtimeServiceHandler(&rpc.RealtimeServer{UC: realtime}, opts...))
 
 	router := httpapi.NewRouter(httpapi.RouterConfig{
-		AllowedOrigins:     cfg.CORS.AllowedOrigins,
-		WebSocketHub:       hub,
-		Tickets:            realtime,
-		RPCHandler:         mux,
-		WebhookPoster:      app,
-		WebhookRateLimiter: redis.NewRateLimiter(rdb, "webhook", httpapi.WebhookRatePerSecond, httpapi.WebhookBurst),
+		AllowedOrigins: cfg.CORS.AllowedOrigins,
+		WebSocketHub:   hub,
+		Tickets:        realtime,
+		RPCHandler:     mux,
+		WebhookPoster:  app,
+		// Webhook ごとに毎秒 1 回、瞬間的には 10 回まで受け付ける
+		WebhookRateLimiter: redis.NewRateLimiter(rdb, "webhook", 1, 10),
 		Ready:              ready,
 		GoogleOAuth:        googleOAuth,
 		StorageHandler:     storageHandler,

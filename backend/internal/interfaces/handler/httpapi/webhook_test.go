@@ -43,7 +43,7 @@ func newLimiter(t *testing.T, perSecond float64, burst int) *redis.RateLimiter {
 
 func postWebhook(t *testing.T, poster *stubPoster, body string) *httptest.ResponseRecorder {
 	t.Helper()
-	e := NewRouter(RouterConfig{WebhookPoster: poster, WebhookRateLimiter: newLimiter(t, WebhookRatePerSecond, WebhookBurst)})
+	e := NewRouter(RouterConfig{WebhookPoster: poster, WebhookRateLimiter: newLimiter(t, 1, 10)})
 	rec := httptest.NewRecorder()
 	e.ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/webhooks/wh/tok", strings.NewReader(body)))
 	return rec

@@ -9,6 +9,7 @@ import (
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	domainservice "github.com/newt239/chat/internal/domain/service"
 	domaintransaction "github.com/newt239/chat/internal/domain/transaction"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 var (
@@ -156,10 +157,7 @@ func (i *Interactor) ListMembers(ctx context.Context, workspaceID, requesterID s
 	if err != nil {
 		return nil, fmt.Errorf("failed to list members: %w", err)
 	}
-	userIDs := make([]string, len(members))
-	for idx, m := range members {
-		userIDs[idx] = m.UserID
-	}
+	userIDs := slicex.Map(members, func(m *entity.WorkspaceMember) string { return m.UserID })
 	users, err := i.userRepo.FindByIDs(ctx, userIDs)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get user info: %w", err)
@@ -191,10 +189,7 @@ func (i *Interactor) ListPublicWorkspaces(ctx context.Context, userID string) ([
 	for _, m := range joined {
 		joinedMap[m.WorkspaceID] = true
 	}
-	ids := make([]string, len(workspaces))
-	for idx, w := range workspaces {
-		ids[idx] = w.ID
-	}
+	ids := slicex.Map(workspaces, func(w *entity.Workspace) string { return w.ID })
 	counts, err := i.workspaceRepo.CountMembersBatch(ctx, ids)
 	if err != nil {
 		return nil, fmt.Errorf("failed to count members: %w", err)

@@ -20,12 +20,6 @@ var (
 	ErrScheduleInPast           = domerr.New(domerr.ErrValidation, "予約日時は現在より後にしてください")
 )
 
-const (
-	dispatchBatchSize = 50
-	// 送信中のまま staleSendingAfter を過ぎた予約は、送信の途中でサーバーが止まったものとして失敗にする
-	staleSendingAfter = 5 * time.Minute
-)
-
 // MessagePoster は予約した内容を通常の投稿と同じ経路で投稿します
 type MessagePoster interface {
 	CreateMessage(ctx context.Context, input messageuc.CreateMessageInput) (*messageuc.MessageOutput, error)
@@ -160,7 +154,8 @@ func (i *Interactor) SendNow(ctx context.Context, id, userID string) error {
 // DispatchDue は期限の来た予約を送り、処理した件数を返します
 func (i *Interactor) DispatchDue(ctx context.Context) (int, error) {
 	now := time.Now()
-	messages, err := i.scheduledRepo.ClaimDue(ctx, now, now.Add(-staleSendingAfter), dispatchBatchSize)
+	// 送信中のまま5分を過ぎた予約は、送信の途中でサーバーが止まったものとして失敗にする
+	messages, err := i.scheduledRepo.ClaimDue(ctx, now, now.Add(-5*time.Minute), 50)
 	if err != nil {
 		return 0, fmt.Errorf("failed to claim due messages: %w", err)
 	}

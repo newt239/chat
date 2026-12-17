@@ -11,6 +11,7 @@ import (
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	domainservice "github.com/newt239/chat/internal/domain/service"
 	domaintransaction "github.com/newt239/chat/internal/domain/transaction"
+	"github.com/newt239/chat/internal/slicex"
 	"github.com/newt239/chat/internal/usecase/audit"
 	messageuc "github.com/newt239/chat/internal/usecase/message"
 )
@@ -445,9 +446,6 @@ func (i *Interactor) renameDescendants(ctx context.Context, ch *entity.Channel, 
 }
 
 func channelIDs(channels []*entity.Channel) []string {
-	ids := make([]string, len(channels))
-	for idx, ch := range channels {
-		ids[idx] = ch.ID
-	}
+	ids := slicex.Map(channels, func(ch *entity.Channel) string { return ch.ID })
 	return ids
 }

@@ -10,9 +10,6 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 )
 
-// observerTimeout は投稿の処理が終わったあとも外部への通知を続ける上限時間
-const observerTimeout = 30 * time.Second
-
 func (i *Interactor) CreateMessage(ctx context.Context, input CreateMessageInput) (*MessageOutput, error) {
 	if strings.TrimSpace(input.Body) == "" && len(input.AttachmentIDs) == 0 && input.Location == nil && input.Poll == nil {
 		return nil, ErrEmptyMessage
@@ -115,7 +112,8 @@ func (i *Interactor) publish(ctx context.Context, channel *entity.Channel, messa
 	// 投稿の応答を待たせないよう非同期で知らせ、失敗はログに残すだけにする
 	for _, observer := range i.observers {
 		go func() {
-			ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), observerTimeout)
+			// 投稿の処理が終わったあとも30秒まで通知を続ける
+			ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 30*time.Second)
 			defer cancel()
 			if err := observer.NotifyNewMessage(ctx, channel, *result); err != nil {
 				slog.WarnContext(ctx, "新着メッセージを外部へ知らせられません", "messageId", result.ID, "error", err)

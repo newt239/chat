@@ -10,6 +10,7 @@ import (
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	domainservice "github.com/newt239/chat/internal/domain/service"
+	"github.com/newt239/chat/internal/slicex"
 	"github.com/newt239/chat/internal/usecase/audit"
 )
 
@@ -72,10 +73,7 @@ func (i *Interactor) ListMembers(ctx context.Context, input WorkspaceInput) ([]M
 	if err != nil {
 		return nil, fmt.Errorf("failed to list members: %w", err)
 	}
-	userIDs := make([]string, 0, len(members))
-	for _, m := range members {
-		userIDs = append(userIDs, m.UserID)
-	}
+	userIDs := slicex.Map(members, func(m *entity.WorkspaceMember) string { return m.UserID })
 
 	users, err := i.userRepo.FindByIDs(ctx, userIDs)
 	if err != nil {

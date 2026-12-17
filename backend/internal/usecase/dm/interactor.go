@@ -7,6 +7,7 @@ import (
 	"github.com/newt239/chat/internal/domain/entity"
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	"github.com/newt239/chat/internal/domain/repository"
+	"github.com/newt239/chat/internal/slicex"
 )
 
 type Interactor struct {
@@ -105,10 +106,7 @@ func (i *Interactor) ListDMs(ctx context.Context, input ListDMsInput) ([]*DMOutp
 		return nil, err
 	}
 
-	channelIDs := make([]string, len(channels))
-	for idx, ch := range channels {
-		channelIDs[idx] = ch.ID
-	}
+	channelIDs := slicex.Map(channels, func(ch *entity.Channel) string { return ch.ID })
 	starred, err := i.channelStarRepo.FindStarredChannelIDs(ctx, input.UserID, channelIDs)
 	if err != nil {
 		return nil, err
@@ -136,10 +134,7 @@ func (i *Interactor) ListDMs(ctx context.Context, input ListDMsInput) ([]*DMOutp
 
 // buildDMOutputs は自分以外の参加者をまとめて読み込んで DM の出力を作ります
 func (i *Interactor) buildDMOutputs(ctx context.Context, channels []*entity.Channel, requestUserID string) ([]*DMOutput, error) {
-	channelIDs := make([]string, len(channels))
-	for idx, ch := range channels {
-		channelIDs[idx] = ch.ID
-	}
+	channelIDs := slicex.Map(channels, func(ch *entity.Channel) string { return ch.ID })
 	members, err := i.channelMemberRepo.FindMembersByChannelIDs(ctx, channelIDs)
 	if err != nil {
 		return nil, err

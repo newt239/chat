@@ -12,6 +12,7 @@ import (
 	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	domainservice "github.com/newt239/chat/internal/domain/service"
+	"github.com/newt239/chat/internal/slicex"
 	"github.com/newt239/chat/internal/usecase/audit"
 	messageuc "github.com/newt239/chat/internal/usecase/message"
 )
@@ -131,10 +132,7 @@ func (i *Interactor) Delete(ctx context.Context, input DeleteInput) error {
 }
 
 func (i *Interactor) toOutputs(ctx context.Context, emojis []*entity.CustomEmoji, viewer *entity.WorkspaceMember) ([]Output, error) {
-	creatorIDs := make([]string, 0, len(emojis))
-	for _, e := range emojis {
-		creatorIDs = append(creatorIDs, e.CreatedBy)
-	}
+	creatorIDs := slicex.Map(emojis, func(e *entity.CustomEmoji) string { return e.CreatedBy })
 	creators, err := i.userRepo.FindByIDs(ctx, creatorIDs)
 	if err != nil {
 		return nil, fmt.Errorf("failed to load creators: %w", err)
