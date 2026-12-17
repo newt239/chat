@@ -18,7 +18,7 @@ import { useChannels, useCreateChannel } from "#/features/channel/hooks/useChann
 import { validateChannelPath } from "#/features/channel/utils/channelPath.ts";
 import { useMembers } from "#/features/member/hooks/useMembers.ts";
 import { transitions } from "#/lib/motion.ts";
-import { myUserIdAtom } from "#/providers/store/auth.ts";
+import { myUserIdAtom } from "#/providers/store/store.ts";
 
 import { useCreateDM, useCreateGroupDM } from "../hooks/useDM";
 

@@ -8,7 +8,7 @@ import { Button } from "#/components/ui/Button/Button.tsx";
 import { useChannelMemberActions } from "#/features/channel/hooks/useChannelMemberActions.ts";
 import { MemberPickerForm } from "#/features/member/components/MemberPickerForm.tsx";
 import { ChannelRole } from "#/gen/chat/v1/channel_member_service_pb.ts";
-import { myUserIdAtom } from "#/providers/store/auth.ts";
+import { myUserIdAtom } from "#/providers/store/store.ts";
 
 import type { ChannelMember } from "#/gen/chat/v1/channel_member_service_pb.ts";
 

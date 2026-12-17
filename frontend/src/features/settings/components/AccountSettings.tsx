@@ -10,9 +10,10 @@ import { LinkButton } from "#/components/ui/LinkButton/LinkButton.tsx";
 import { TextField } from "#/components/ui/TextField/TextField.tsx";
 import { toast } from "#/components/ui/ToastRegion/toast.ts";
 import { LogoutConfirmDialog } from "#/features/auth/components/LogoutConfirmDialog.tsx";
-import { useDisablePushBeforeSignOut } from "#/features/auth/hooks/useLogout.ts";
+import { usePushNotifications } from "#/features/notification/hooks/usePushNotifications.ts";
 import { UserService } from "#/gen/chat/v1/user_service_pb.ts";
 import { useMe } from "#/hooks/useMe.ts";
+import { formField } from "#/lib/formField.ts";
 import { openPanel } from "#/lib/overlaySearch.ts";
 import { signOut } from "#/lib/session.ts";
 import { toastError } from "#/lib/toastError.ts";
@@ -22,13 +23,11 @@ import { SettingRow } from "./SettingRow";
 export const AccountSettings = () => {
   const { t } = useTranslation();
   const { data: user } = useMe();
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
   const [isDeleteConfirming, setIsDeleteConfirming] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   // 変更後はサーバー側の全セッションが失効する
   const updatePassword = useMutation(UserService.method.updatePassword);
-  const disablePush = useDisablePushBeforeSignOut();
+  const { disable: disablePush } = usePushNotifications();
   const deleteAccount = useMutation(UserService.method.deleteMe, {
     onError: (error) => {
       setIsDeleteConfirming(false);
@@ -65,12 +64,16 @@ export const AccountSettings = () => {
         className="flex max-w-sm flex-col gap-3"
         onSubmit={(event) => {
           event.preventDefault();
+          const form = event.currentTarget;
+          const data = new FormData(form);
           updatePassword.mutate(
-            { currentPassword, newPassword },
+            {
+              currentPassword: formField(data, "currentPassword"),
+              newPassword: formField(data, "newPassword"),
+            },
             {
               onSuccess: () => {
-                setCurrentPassword("");
-                setNewPassword("");
+                form.reset();
                 toast(t("settings.account.passwordChanged"), { tone: "success" });
               },
             },
@@ -81,18 +84,16 @@ export const AccountSettings = () => {
         <TextField
           label={t("settings.account.currentPassword")}
           type="password"
+          name="currentPassword"
           autoComplete="current-password"
-          value={currentPassword}
-          onChange={setCurrentPassword}
           isRequired
         />
         <TextField
           label={t("settings.account.newPassword")}
           description={t("auth.passwordRule")}
           type="password"
+          name="newPassword"
           autoComplete="new-password"
-          value={newPassword}
-          onChange={setNewPassword}
           minLength={8}
           isRequired
           errorMessage={updatePassword.isError ? updatePassword.error.message : undefined}

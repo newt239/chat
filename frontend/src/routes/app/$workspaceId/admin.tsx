@@ -3,9 +3,9 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 
 import { AdminPage } from "#/features/admin/components/AdminPage.tsx";
 import { adminSearchSchema } from "#/features/admin/schemas.ts";
+import { isAdminRole } from "#/features/workspace/hooks/useIsWorkspaceAdmin.ts";
 import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
 import { transport } from "#/lib/api/transport.ts";
-import { isAdminRole } from "#/lib/isAdminRole.ts";
 import { queryClient } from "#/providers/query/query.ts";
 
 // 一般メンバーは管理画面に入れずワークスペースのトップへ戻す（API 側でも拒否される）

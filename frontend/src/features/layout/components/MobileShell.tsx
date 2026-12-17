@@ -4,8 +4,8 @@ import { Outlet, useLocation, useMatches, useNavigate, useRouter } from "@tansta
 
 import { BackButton } from "#/components/block/BackButton/BackButton.tsx";
 import { DMsPage } from "#/features/channel/components/DMsPage.tsx";
-import { MentionsPage } from "#/features/inbox/components/MentionsPage.tsx";
 import { useVisualViewport } from "#/features/layout/hooks/useVisualViewport.ts";
+import { MentionsPage } from "#/features/mention/components/MentionsPage.tsx";
 
 import { useRightPanel } from "../hooks/useRightPanel";
 import { mobileTabs } from "../utils/mobileTabs";
@@ -20,8 +20,6 @@ type MobileShellProps = {
   workspaceId: string;
 };
 
-const THREAD_ROUTE_ID = "/app/$workspaceId/$channelId/thread/$messageId";
-
 // 下にボトムタブの画面を置き、チャンネルなどは右から、右パネルの内容はさらにその上に重ねる
 export const MobileShell = ({ workspaceId }: MobileShellProps) => {
   const router = useRouter();
@@ -34,7 +32,10 @@ export const MobileShell = ({ workspaceId }: MobileShellProps) => {
   });
   // スレッドは右パネルとして重ねるため、その下の画面はチャンネルのまま動かさない
   const stackKey = useMatches({
-    select: (matches) => matches.findLast((match) => match.routeId !== THREAD_ROUTE_ID)?.pathname,
+    select: (matches) =>
+      matches.findLast(
+        (match) => match.routeId !== "/app/$workspaceId/$channelId/thread/$messageId",
+      )?.pathname,
   });
   const routeTab = mobileTabs.find((candidate) => candidate.to === leafPath);
   // チャンネルなどを重ねている間は、最後に開いたタブを下に残す

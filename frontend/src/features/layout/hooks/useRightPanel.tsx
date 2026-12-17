@@ -17,7 +17,7 @@ import { UserGroupPanel } from "#/features/userGroup/components/UserGroupPanel.t
 import { ThreadService } from "#/gen/chat/v1/thread_service_pb.ts";
 import { closePanel, workspaceRoute } from "#/lib/overlaySearch.ts";
 import { isTauri } from "#/lib/platform/platform.ts";
-import { myUserIdAtom } from "#/providers/store/auth.ts";
+import { myUserIdAtom } from "#/providers/store/store.ts";
 
 /** 右パネル（モバイルでは全画面のページ）に出す内容と閉じる操作。 ?profile= などの search がスレッドのパスより優先する */
 export const useRightPanel = (workspaceId: string) => {

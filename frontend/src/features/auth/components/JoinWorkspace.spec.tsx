@@ -5,7 +5,7 @@ import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 
 import { AuthService } from "#/gen/chat/v1/auth_service_pb.ts";
 import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
-import { sessionAtom } from "#/providers/store/auth.ts";
+import { sessionAtom } from "#/providers/store/store.ts";
 import { renderWithProviders } from "#/test/renderWithProviders.tsx";
 
 import { JoinWorkspace } from "./JoinWorkspace";

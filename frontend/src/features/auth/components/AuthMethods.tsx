@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
 
-import { useQuery } from "@connectrpc/connect-query";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "#/components/ui/Button/Button.tsx";
 import { Skeleton } from "#/components/ui/Skeleton/Skeleton.tsx";
-import { AuthService } from "#/gen/chat/v1/auth_service_pb.ts";
+import { usePasswordAuthConfig } from "#/features/auth/hooks/usePasswordAuthConfig.ts";
 import { isTauri } from "#/lib/platform/platform.ts";
 
 import { GoogleSignInButton } from "./GoogleSignInButton";
@@ -19,11 +18,7 @@ type AuthMethodsProps = {
 // Google ログインを主に置き、パスワードのフォームは補助として下に並べる
 export const AuthMethods = ({ passwordForm, workspaceId }: AuthMethodsProps) => {
   const { t } = useTranslation();
-  const config = useQuery(
-    AuthService.method.getAuthConfig,
-    {},
-    { select: (res) => res.passwordAuthEnabled },
-  );
+  const config = usePasswordAuthConfig();
   const passwordAuthEnabled = config.data === true && passwordForm !== null;
   const googleClientId = import.meta.env.VITE_GOOGLE_OAUTH_CLIENT_ID;
 

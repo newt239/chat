@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { Code, ConnectError } from "@connectrpc/connect";
 import { IconPhoto } from "@tabler/icons-react";
@@ -10,10 +10,8 @@ import { TextField } from "#/components/ui/TextField/TextField.tsx";
 import { toast } from "#/components/ui/ToastRegion/toast.ts";
 
 import { useCustomEmojiActions } from "../hooks/useCustomEmojiActions";
-import { toCustomEmojiValue } from "../utils/customEmoji";
+import { customEmojiName, toCustomEmojiValue } from "../utils/customEmoji";
 import { EMOJI_IMAGE_TYPES, EmojiImageError } from "../utils/prepareEmojiImage";
-
-const NAME_PATTERN = /^[a-z0-9_-]{1,32}$/u;
 
 // ファイル名から名前の候補を作る。使えない文字は _ にする
 const nameFromFileName = (fileName: string) =>
@@ -35,17 +33,7 @@ export const CustomEmojiForm = ({ workspaceId, onAdded }: CustomEmojiFormProps) 
   const [name, setName] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
-  const isNameValid = NAME_PATTERN.test(name);
-
-  // 差し替えたときとアンマウントしたときに前のプレビューを解放する
-  useEffect(
-    () => () => {
-      if (preview !== null) {
-        URL.revokeObjectURL(preview);
-      }
-    },
-    [preview],
-  );
+  const isNameValid = customEmojiName(toCustomEmojiValue(name)) !== null;
 
   const errorMessage = (() => {
     const { error } = register;
@@ -120,7 +108,15 @@ export const CustomEmojiForm = ({ workspaceId, onAdded }: CustomEmojiFormProps) 
             {preview === null ? (
               <IconPhoto aria-hidden className="size-4" />
             ) : (
-              <img src={preview} alt="" className="size-5 object-contain" />
+              <img
+                src={preview}
+                alt=""
+                className="size-5 object-contain"
+                // 読み込めたらオブジェクト URL を解放する
+                onLoad={() => {
+                  URL.revokeObjectURL(preview);
+                }}
+              />
             )}
             {file === null ? t("workspace.emoji.selectImage") : t("workspace.emoji.changeImage")}
           </Button>

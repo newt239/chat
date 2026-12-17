@@ -13,6 +13,8 @@ import {
   IconLink,
 } from "@tabler/icons-react";
 
+import { httpHost } from "#/lib/httpHost.ts";
+
 import type { Icon } from "@tabler/icons-react";
 
 // ホスト名（www. を除く）ごとのアイコン。サブドメインも同じサイトとして扱う
@@ -36,7 +38,7 @@ const siteIcons: [string, Icon][] = [
 
 /** プロフィールのリンクの URL から、主要なサイトならそのアイコン、それ以外は汎用のリンクのアイコンを返す */
 export const linkIconOf = (url: string) => {
-  const host = URL.canParse(url) ? new URL(url).hostname.replace(/^www\./, "") : "";
+  const host = httpHost(url)?.replace(/^www\./, "") ?? "";
   return (
     siteIcons.find(([domain]) => host === domain || host.endsWith(`.${domain}`))?.[1] ?? IconLink
   );

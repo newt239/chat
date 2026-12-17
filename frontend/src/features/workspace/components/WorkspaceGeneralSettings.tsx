@@ -9,10 +9,10 @@ import { Button } from "#/components/ui/Button/Button.tsx";
 import { Checkbox } from "#/components/ui/Checkbox/Checkbox.tsx";
 import { TextArea } from "#/components/ui/TextArea/TextArea.tsx";
 import { TextField } from "#/components/ui/TextField/TextField.tsx";
+import { isAdminRole } from "#/features/workspace/hooks/useIsWorkspaceAdmin.ts";
 import { useWorkspaceMutation } from "#/features/workspace/hooks/useWorkspace.ts";
 import { ImagePurpose } from "#/gen/chat/v1/image_service_pb.ts";
 import { WorkspaceRole, WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
-import { isAdminRole } from "#/lib/isAdminRole.ts";
 import { toastError } from "#/lib/toastError.ts";
 
 import type { Workspace as WorkspaceSummary } from "#/gen/chat/v1/workspace_service_pb.ts";

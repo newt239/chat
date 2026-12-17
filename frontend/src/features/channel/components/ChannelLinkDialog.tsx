@@ -6,6 +6,7 @@ import { Button } from "#/components/ui/Button/Button.tsx";
 import { Dialog } from "#/components/ui/Dialog/Dialog.tsx";
 import { TextField } from "#/components/ui/TextField/TextField.tsx";
 import { toast } from "#/components/ui/ToastRegion/toast.ts";
+import { httpHost } from "#/lib/httpHost.ts";
 
 import { useChannelLinkActions } from "../hooks/useChannelLinks";
 import { ChannelLinkDeleteDialog } from "./ChannelLinkDeleteDialog";
@@ -19,15 +20,6 @@ type ChannelLinkDialogProps = {
   onClose: () => void;
 };
 
-const hostOf = (url: string) => {
-  try {
-    const { protocol, host } = new URL(url);
-    return protocol === "http:" || protocol === "https:" ? host : null;
-  } catch {
-    return null;
-  }
-};
-
 export const ChannelLinkDialog = ({ channelId, link, onClose }: ChannelLinkDialogProps) => {
   const { t } = useTranslation();
   const [url, setUrl] = useState(link?.url ?? "https://");
@@ -35,7 +27,7 @@ export const ChannelLinkDialog = ({ channelId, link, onClose }: ChannelLinkDialo
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const { create, update } = useChannelLinkActions(channelId);
-  const host = hostOf(url.trim());
+  const host = httpHost(url.trim());
   const failed = [create, update].find((mutation) => mutation.isError);
 
   const save = () => {

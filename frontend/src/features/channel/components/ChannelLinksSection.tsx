@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { IconButton } from "#/components/ui/IconButton/IconButton.tsx";
 import { LinkButton } from "#/components/ui/LinkButton/LinkButton.tsx";
 import { focusRing } from "#/components/ui/styles/styles.ts";
+import { httpHost } from "#/lib/httpHost.ts";
 import { openDialog } from "#/lib/overlaySearch.ts";
 
 import { useChannelLinkActions, useChannelLinks } from "../hooks/useChannelLinks";
@@ -20,7 +21,7 @@ export const ChannelLinksSection = ({ channelId }: ChannelLinksSectionProps) => 
   const { data } = useChannelLinks(channelId);
   const { move } = useChannelLinkActions(channelId);
   const navigate = useNavigate();
-  const links = data?.links ?? [];
+  const links = data?.links.filter((link) => httpHost(link.url) !== null) ?? [];
   const linkIds = links.map((link) => link.id);
   const canEdit = data?.canEdit ?? false;
 

@@ -6,7 +6,7 @@ import { CopyableUrl } from "#/components/block/CopyableUrl/CopyableUrl.tsx";
 import { Switch } from "#/components/ui/Switch/Switch.tsx";
 import { toast } from "#/components/ui/ToastRegion/toast.ts";
 import { useAdminActions } from "#/features/admin/hooks/useAdminActions.ts";
-import { usePasswordAuthEnabled } from "#/features/auth/hooks/usePasswordAuthEnabled.ts";
+import { usePasswordAuthConfig } from "#/features/auth/hooks/usePasswordAuthConfig.ts";
 import { WorkspaceService } from "#/gen/chat/v1/workspace_service_pb.ts";
 import { toShareUrl } from "#/lib/shareUrl.ts";
 
@@ -23,7 +23,7 @@ type SignupSettings = {
 export const AdminSignupSettings = ({ workspaceId }: AdminSignupSettingsProps) => {
   const { t } = useTranslation();
   const router = useRouter();
-  const passwordAuthEnabled = usePasswordAuthEnabled();
+  const passwordAuthEnabled = usePasswordAuthConfig().data === true;
   const { updateWorkspace } = useAdminActions();
   const { data: workspace } = useQuery(
     WorkspaceService.method.getWorkspace,

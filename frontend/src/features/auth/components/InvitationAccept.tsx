@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import { useMutation, useQuery } from "@connectrpc/connect-query";
 import { getRouteApi } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
@@ -9,6 +7,7 @@ import { TextField } from "#/components/ui/TextField/TextField.tsx";
 import { useCompleteLogin } from "#/features/auth/hooks/useCompleteLogin.ts";
 import { AuthService } from "#/gen/chat/v1/auth_service_pb.ts";
 import { InvitationService } from "#/gen/chat/v1/invitation_service_pb.ts";
+import { formField } from "#/lib/formField.ts";
 
 import { AuthCard } from "./AuthCard";
 import { AuthMethods } from "./AuthMethods";
@@ -24,8 +23,6 @@ export const InvitationAccept = () => {
   const signUp = useMutation(AuthService.method.signUpWithInvitation, {
     onSuccess: useCompleteLogin(null),
   });
-  const [displayName, setDisplayName] = useState("");
-  const [password, setPassword] = useState("");
 
   const footer = (
     <>
@@ -54,8 +51,12 @@ export const InvitationAccept = () => {
         workspaceId={null}
         passwordForm={
           <PasswordAuthForm
-            onSubmit={() => {
-              signUp.mutate({ displayName, password, token });
+            onSubmit={(data) => {
+              signUp.mutate({
+                displayName: formField(data, "displayName"),
+                password: formField(data, "password"),
+                token,
+              });
             }}
             error={signUp.error}
             isPending={signUp.isPending}
@@ -64,18 +65,16 @@ export const InvitationAccept = () => {
             <p className="m-0 text-caption text-muted">{t("auth.invite.passwordLead")}</p>
             <TextField
               label={t("auth.displayName")}
+              name="displayName"
               autoComplete="nickname"
-              value={displayName}
-              onChange={setDisplayName}
               isRequired
             />
             <TextField
               label={t("auth.password")}
+              name="password"
               description={t("auth.passwordRule")}
               type="password"
               autoComplete="new-password"
-              value={password}
-              onChange={setPassword}
               minLength={8}
               isRequired
             />

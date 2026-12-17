@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { WorkspaceList } from "#/features/workspace/components/WorkspaceList.tsx";
 import { useWorkspaces } from "#/features/workspace/hooks/useWorkspace.ts";
-import { lastWorkspaceIdAtom } from "#/providers/store/workspace.ts";
+import { lastWorkspaceIdAtom } from "#/providers/store/store.ts";
 
 const shortcutRoutes = {
   activity: "/app/$workspaceId/mentions",

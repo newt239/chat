@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { auditActions } from "#/features/admin/utils/labels.ts";
+import { workspaceRoles } from "#/features/member/utils/workspaceRoleKeys.ts";
 
 export const adminTabValues = [
   "overview",
@@ -25,6 +26,13 @@ export const adminSearchSchema = z.object({
     .catch(undefined),
   actor: z.string().optional().catch(undefined),
   period: z.enum(auditPeriodValues).optional().catch(undefined),
+  // メンバー一覧の検索語とロールの絞り込みは tab=members のときだけ使う
+  query: z.string().optional().catch(undefined),
+  role: z
+    .string()
+    .refine((value) => workspaceRoles.some((entry) => entry.key === value))
+    .optional()
+    .catch(undefined),
   since: localDateTime.optional().catch(undefined),
   tab: z.enum(adminTabValues).default("overview").catch("overview"),
   until: localDateTime.optional().catch(undefined),

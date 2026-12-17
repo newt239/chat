@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import { timestampFromDate } from "@bufbuild/protobuf/wkt";
 import { formatNumber } from "@chat/i18n/format";
 import { useInfiniteQuery } from "@connectrpc/connect-query";
@@ -28,15 +26,13 @@ import type { z } from "zod";
 
 type AdminSearch = z.infer<typeof adminSearchSchema>;
 
-const PAGE_SIZE = 50;
-const HOUR = 60 * 60 * 1000;
-
+// プリセットの期間（ミリ秒）
 const presetDurations = {
   all: null,
-  day: 24 * HOUR,
-  month: 30 * 24 * HOUR,
-  quarter: 90 * 24 * HOUR,
-  week: 7 * 24 * HOUR,
+  day: 86_400_000,
+  month: 2_592_000_000,
+  quarter: 7_776_000_000,
+  week: 604_800_000,
 } as const;
 
 const adminRoute = getRouteApi("/app/$workspaceId/admin");
@@ -50,14 +46,20 @@ const toLocalDateTime = (date: Date) =>
 const parseLocalDateTime = (value: string | undefined) =>
   value === undefined ? undefined : new Date(value);
 
-// 終了は含まない（until 未満）
-const auditRange = (search: AdminSearch, now: number) => {
+// 終了は含まない（until 未満）。プリセットの起点は選んだときに since へ保存し、URL にないときだけ分単位に丸めた現在から求める
+const auditRange = (search: AdminSearch) => {
   const period = search.period ?? "month";
   if (period === "custom") {
     return { since: parseLocalDateTime(search.since), until: parseLocalDateTime(search.until) };
   }
   const duration = presetDurations[period];
-  return { since: duration === null ? undefined : new Date(now - duration), until: undefined };
+  if (duration === null) {
+    return { since: undefined, until: undefined };
+  }
+  const since =
+    parseLocalDateTime(search.since) ??
+    new Date(Math.floor(Date.now() / 60_000) * 60_000 - duration);
+  return { since, until: undefined };
 };
 
 type AdminAuditTabProps = {
@@ -71,11 +73,9 @@ export const AdminAuditTab = ({ workspaceId, members }: AdminAuditTabProps) => {
   const { exportAuditLogs } = useAdminActions();
   const search = adminRoute.useSearch();
   const navigate = adminRoute.useNavigate();
-  // プリセットの期間の起点は絞り込みを変えたときに固定し、再描画のたびにクエリが変わらないようにする
-  const [now, setNow] = useState(() => Date.now());
 
   const period = search.period ?? "month";
-  const { since, until } = auditRange(search, now);
+  const { since, until } = auditRange(search);
   const isInvalidRange = since !== undefined && until !== undefined && since >= until;
   const action = auditActions.find((entry) => entry.key === search.action);
 
@@ -90,7 +90,7 @@ export const AdminAuditTab = ({ workspaceId, members }: AdminAuditTabProps) => {
     // 保存先を NoSQL に移せるよう総件数やオフセットは使わず、ページトークンで続きを読み込む。絞り込みを変えても前の結果を表示したままにする
     useInfiniteQuery(
       AdminService.method.listAuditLogs,
-      { ...filter, limit: PAGE_SIZE, pageToken: "" },
+      { ...filter, limit: 50, pageToken: "" },
       {
         getNextPageParam: (res) => res.nextPageToken || undefined,
         pageParamKey: "pageToken",
@@ -100,7 +100,6 @@ export const AdminAuditTab = ({ workspaceId, members }: AdminAuditTabProps) => {
   const logs = data?.pages.flatMap((page) => page.logs) ?? [];
 
   const updateSearch = (patch: Partial<AdminSearch>) => {
-    setNow(Date.now());
     void navigate({ replace: true, search: (prev) => ({ ...prev, ...patch }) });
   };
 
@@ -145,10 +144,17 @@ export const AdminAuditTab = ({ workspaceId, members }: AdminAuditTabProps) => {
                 value === "custom"
                   ? {
                       period: value,
-                      since: toLocalDateTime(since ?? new Date(now - presetDurations.month)),
+                      since: toLocalDateTime(since ?? new Date(Date.now() - presetDurations.month)),
                       until: undefined,
                     }
-                  : { period: value, since: undefined, until: undefined },
+                  : {
+                      period: value,
+                      since:
+                        presetDurations[value] === null
+                          ? undefined
+                          : toLocalDateTime(new Date(Date.now() - presetDurations[value])),
+                      until: undefined,
+                    },
               );
             }}
             options={auditPeriodValues.map((value) => ({

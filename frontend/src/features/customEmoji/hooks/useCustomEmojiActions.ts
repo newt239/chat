@@ -29,7 +29,7 @@ export const useCustomEmojiActions = (workspaceId: string) => {
         CustomEmojiService.method.presignCustomEmojiUpload,
         { contentType: image.type, sizeBytes: BigInt(image.size), workspaceId },
       );
-      await putToStorage(image, uploadUrl, () => {});
+      await putToStorage(image, uploadUrl);
       return callUnaryMethod(transport, CustomEmojiService.method.createCustomEmoji, {
         name,
         uploadId,

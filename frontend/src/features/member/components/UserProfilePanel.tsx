@@ -13,8 +13,9 @@ import { useCreateDM } from "#/features/channel/hooks/useDM.ts";
 import { useMembers } from "#/features/member/hooks/useMembers.ts";
 import { workspaceRoleKey } from "#/features/member/utils/workspaceRoleKeys.ts";
 import { usePreferences } from "#/hooks/usePreferences.ts";
+import { httpHost } from "#/lib/httpHost.ts";
 import { toastError } from "#/lib/toastError.ts";
-import { myUserIdAtom } from "#/providers/store/auth.ts";
+import { myUserIdAtom } from "#/providers/store/store.ts";
 
 import { useUserNote } from "../hooks/useUserNote";
 import { displayUrl, linkIconOf } from "../utils/linkIcon";
@@ -70,6 +71,8 @@ export const UserProfilePanel = ({ workspaceId, userId }: UserProfilePanelProps)
     );
   }
 
+  const links = member.links.filter((url) => httpHost(url) !== null);
+
   return (
     <div className="flex min-h-full flex-col bg-surface font-sans text-text">
       <section className="flex flex-col gap-2.5 border-b border-border px-4 pt-4 pb-3.5">
@@ -115,11 +118,11 @@ export const UserProfilePanel = ({ workspaceId, userId }: UserProfilePanelProps)
           </div>
         )}
       </section>
-      {member.links.length > 0 && (
+      {links.length > 0 && (
         <section className="flex flex-col gap-1.5 border-b border-border px-4 py-3">
           <h4 className="m-0 text-xs font-semibold text-muted">{t("member.profile.links")}</h4>
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
-            {member.links.map((url) => {
+            {links.map((url) => {
               const SiteIcon = linkIconOf(url);
               return (
                 <li key={url} className="flex min-w-0 items-center gap-1.5 text-body-sm">

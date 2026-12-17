@@ -66,11 +66,11 @@ export const takeGoogleOAuthResult = (url: string): GoogleOAuthResult | null => 
   if (raw === null) {
     return null;
   }
-  let pending: z.infer<typeof pendingSchema> | undefined;
+  let pending: z.infer<typeof pendingSchema> | undefined = undefined;
   try {
     pending = pendingSchema.safeParse(JSON.parse(raw)).data;
   } catch {
-    pending = undefined;
+    // 壊れた値は要求がないものとして扱う
   }
   const code = searchParams.get("code");
   // 偽の戻り URL で進行中のログインを消されないよう、state が一致しないうちは要求を残す

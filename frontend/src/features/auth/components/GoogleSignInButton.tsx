@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 import { useMutation } from "@connectrpc/connect-query";
 import { useTranslation } from "react-i18next";
@@ -22,15 +22,14 @@ export const GoogleSignInButton = ({ clientId, workspaceId }: GoogleSignInButton
     onSuccess: useCompleteLogin(workspaceId),
   });
   const { mutate } = loginWithGoogle;
-  const containerRef = useRef<HTMLDivElement>(null);
   const [loadFailed, setLoadFailed] = useState(false);
 
-  useEffect(() => {
+  // 設定が変わると ref が付け直され、ボタンを描き直す
+  const renderGoogleButton = (container: HTMLDivElement) => {
     let active = true;
     loadGoogleIdentity().then(
       () => {
-        const container = containerRef.current;
-        if (!active || container === null) {
+        if (!active) {
           return;
         }
         globalThis.google.accounts.id.initialize({
@@ -57,11 +56,11 @@ export const GoogleSignInButton = ({ clientId, workspaceId }: GoogleSignInButton
     return () => {
       active = false;
     };
-  }, [clientId, locale, mutate, workspaceId]);
+  };
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <div ref={containerRef} className="flex min-h-10 justify-center" />
+      <div ref={renderGoogleButton} className="flex min-h-10 justify-center" />
       {loadFailed && <p className="m-0 text-caption text-danger">{t("auth.google.loadFailed")}</p>}
       {loginWithGoogle.isError && (
         <p className="m-0 text-caption text-danger">{loginWithGoogle.error.message}</p>
