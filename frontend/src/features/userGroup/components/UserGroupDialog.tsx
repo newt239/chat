@@ -62,9 +62,6 @@ export const UserGroupDialog = ({ workspaceId, group, onClose }: UserGroupDialog
             description: formField(data, "description").trim(),
             name: formField(data, "name").trim(),
           };
-          if (input.name === "") {
-            return;
-          }
           if (group) {
             update.mutate(
               { ...input, groupId: group.id },
@@ -95,6 +92,7 @@ export const UserGroupDialog = ({ workspaceId, group, onClose }: UserGroupDialog
           description={t("userGroup.nameHint", { name: name.trim() || "group" })}
           defaultValue={group?.name}
           onChange={setName}
+          validate={(value) => (value.trim() === "" ? t("userGroup.nameRequired") : null)}
           isRequired
         />
         <TextField

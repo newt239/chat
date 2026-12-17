@@ -17,4 +17,18 @@ describe("Switch", () => {
     expect(toggle).toBeChecked();
     expect(onChange).toHaveBeenCalledWith(true);
   });
+
+  test("オンのときだけ name がフォームの値に載る", () => {
+    const { container } = render(
+      <form>
+        <Switch name="on" defaultSelected>
+          on
+        </Switch>
+        <Switch name="off">off</Switch>
+      </form>,
+    );
+    const data = new FormData(container.querySelector("form") ?? undefined);
+    expect(data.has("on")).toBe(true);
+    expect(data.has("off")).toBe(false);
+  });
 });

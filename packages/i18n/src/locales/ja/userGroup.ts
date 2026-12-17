@@ -1,4 +1,5 @@
 export const userGroup = {
+  nameRequired: "名前を入力してください",
   add: "追加",
   addMember: "メンバーを追加",
   addMemberPlaceholder: "ユーザーを選択",
