@@ -52,10 +52,11 @@ func (r *stubUserRepo) Update(context.Context, *entity.User) error { return nil 
 
 type stubSessionRepo struct {
 	domainrepository.SessionRepository
-	created []*entity.Session
-	active  []*entity.Session
-	rotated []string
-	revoked []string
+	created      []*entity.Session
+	active       []*entity.Session
+	rotated      []string
+	revoked      []string
+	revokedUsers []string
 }
 
 func (r *stubSessionRepo) Create(_ context.Context, s *entity.Session) error {
@@ -74,6 +75,11 @@ func (r *stubSessionRepo) FindActiveByTokenHash(_ context.Context, hash string) 
 
 func (r *stubSessionRepo) Revoke(_ context.Context, id string) error {
 	r.revoked = append(r.revoked, id)
+	return nil
+}
+
+func (r *stubSessionRepo) RevokeAllByUserID(_ context.Context, userID string) error {
+	r.revokedUsers = append(r.revokedUsers, userID)
 	return nil
 }
 
@@ -273,6 +279,32 @@ func TestLoginFailureRecordsAuditLogWithoutActor(t *testing.T) {
 	}
 }
 
+type countingPassword struct {
+	stubPassword
+	verified *[]string
+}
+
+func (p countingPassword) VerifyPassword(password, hash string) error {
+	*p.verified = append(*p.verified, hash)
+	return p.stubPassword.VerifyPassword(password, hash)
+}
+
+// 存在しないユーザーや Google のみのユーザーでも照合にかかる時間を揃える
+func TestLoginVerifiesDummyHashWhenNoPasswordToCheck(t *testing.T) {
+	f := newFixture(true)
+	var verified []string
+	f.uc.passwordSvc = countingPassword{verified: &verified}
+
+	for _, email := range []string{"nobody@example.com", "changed@example.com"} {
+		if _, err := f.uc.Login(context.Background(), LoginInput{Email: email, Password: "password123"}); !errors.Is(err, domerr.ErrInvalidCredentials) {
+			t.Errorf("%s: 認証エラーを期待しましたが %v でした", email, err)
+		}
+	}
+	if !slices.Equal(verified, []string{dummyPasswordHash, dummyPasswordHash}) {
+		t.Errorf("存在しないユーザーでも照合するはず: %v", verified)
+	}
+}
+
 func TestPasswordAuthCanBeDisabled(t *testing.T) {
 	f := newFixture(false)
 
@@ -394,6 +426,9 @@ func TestLoginWithGoogleLinksSubToExistingUser(t *testing.T) {
 	if alice.GoogleSub == nil || *alice.GoogleSub != "sub-alice" {
 		t.Errorf("Google アカウントが紐付いていません: %+v", alice)
 	}
+	if alice.PasswordHash != entity.UnusablePasswordHash || !slices.Equal(f.sessions.revokedUsers, []string{"alice"}) {
+		t.Errorf("紐付け時にパスワードとセッションが破棄されていません: %+v %v", alice, f.sessions.revokedUsers)
+	}
 }
 
 func TestLoginWithGoogleCreatesInvitedUser(t *testing.T) {
@@ -428,7 +463,9 @@ func TestSignUpWithInvitation(t *testing.T) {
 	if len(f.users.created) != 1 || f.users.created[0].PasswordHash != "password123" || f.users.created[0].Email != "new@example.com" {
 		t.Fatalf("パスワードを設定したユーザーが作られていません: %+v", f.users.created)
 	}
-	assertJoinedInvitedWorkspaces(t, f)
+	if len(f.workspaces.added) != 1 || f.workspaces.added[0].WorkspaceID != "ws1" || !slices.Equal(f.invitations.accepted, []string{"inv1"}) {
+		t.Errorf("提示したトークンの招待だけを受諾するはず: %+v %v", f.workspaces.added, f.invitations.accepted)
+	}
 }
 
 // 同じメールアドレスへの期限内の招待はすべて受諾し、期限切れの招待は使わない

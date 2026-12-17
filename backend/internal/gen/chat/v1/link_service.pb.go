@@ -114,9 +114,10 @@ var File_chat_v1_link_service_proto protoreflect.FileDescriptor
 
 const file_chat_v1_link_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1achat/v1/link_service.proto\x12\achat.v1\x1a\x1bbuf/validate/validate.proto\x1a\x15chat/v1/message.proto\"-\n" +
-	"\x0fFetchOgpRequest\x12\x1a\n" +
-	"\x03url\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01R\x03url\"6\n" +
+	"\x1achat/v1/link_service.proto\x12\achat.v1\x1a\x1bbuf/validate/validate.proto\x1a\x15chat/v1/message.proto\"\x8c\x01\n" +
+	"\x0fFetchOgpRequest\x12y\n" +
+	"\x03url\x18\x01 \x01(\tBg\xbaHd\xba\x01Y\n" +
+	"\bhttp_url\x12+http(s) の URL を指定してください\x1a this.matches('^https?://[^/?#]')r\x06\x18\x80\x10\x88\x01\x01R\x03url\"6\n" +
 	"\x10FetchOgpResponse\x12\"\n" +
 	"\x03ogp\x18\x01 \x01(\v2\x10.chat.v1.OgpDataR\x03ogp2N\n" +
 	"\vLinkService\x12?\n" +

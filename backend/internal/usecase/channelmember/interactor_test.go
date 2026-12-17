@@ -61,6 +61,9 @@ type stubChannelRepo struct {
 }
 
 func (stubChannelRepo) FindByID(_ context.Context, id string) (*entity.Channel, error) {
+	if id == "dm" {
+		return &entity.Channel{ID: id, WorkspaceID: "ws", Type: entity.ChannelTypeDM, CreatedBy: "owner"}, nil
+	}
 	return &entity.Channel{ID: id, WorkspaceID: "ws", Type: entity.ChannelTypePrivate, CreatedBy: "owner"}, nil
 }
 
@@ -147,5 +150,22 @@ func TestInviteMember(t *testing.T) {
 	}
 	if err := invite("owner", "carol"); err != nil {
 		t.Errorf("作成者は招待できるはず: %v", err)
+	}
+}
+
+func TestDMMembersCannotBeChanged(t *testing.T) {
+	uc, _, _ := newInteractor(map[string]entity.ChannelRole{"owner": entity.ChannelRoleAdmin, "bob": entity.ChannelRoleMember})
+	ctx := context.Background()
+	in := MemberInput{ChannelID: "dm", OperatorID: "owner", TargetUserID: "bob", Role: "member"}
+
+	for name, err := range map[string]error{
+		"招待":    uc.InviteMember(ctx, in),
+		"削除":    uc.RemoveMember(ctx, in),
+		"ロール変更": uc.UpdateMemberRole(ctx, in),
+		"退出":    uc.LeaveChannel(ctx, "dm", "bob"),
+	} {
+		if !errors.Is(err, domerr.ErrCannotModifyDM) {
+			t.Errorf("DM の%sは拒否するはず: %v", name, err)
+		}
 	}
 }

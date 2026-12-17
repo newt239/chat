@@ -91,7 +91,7 @@ func NewSearchIndexer(client *ent.Client, cfg config.SearchConfig) *searchindex.
 // New は依存関係を組み立てます。ready が false を返す間は readiness probe に 503 を返す
 func New(client *ent.Client, cfg *config.Config, rdb *goredis.Client, ready func() bool) *App {
 	userRepo := repository.NewUserRepository(client)
-	sessionRepo := repository.NewSessionRepository(client)
+	sessionRepo := redis.NewRevokingSessionRepository(repository.NewSessionRepository(client), rdb)
 	workspaceRepo := repository.NewWorkspaceRepository(client)
 	invitationRepo := repository.NewInvitationRepository(client)
 	channelRepo := repository.NewChannelRepository(client)
@@ -142,7 +142,7 @@ func New(client *ent.Client, cfg *config.Config, rdb *goredis.Client, ready func
 	indexer := searchindex.NewIndexer(messageRepo, searchIndex, mentionSvc)
 	observers := []messageuc.NewMessageObserver{
 		notificationuc.NewDispatcher(userRepo, channelMemberRepo, channelMuteRepo, threadRepo, pushTokenRepo, mentionSvc, channelAccess, newPushSender(cfg.Firebase.ProjectID)),
-		appuc.NewEventDispatcher(appRepo, mentionSvc, appwebhook.NewSender()),
+		appuc.NewEventDispatcher(appRepo, mentionSvc, channelAccess, appwebhook.NewSender()),
 	}
 	linkSvc := service.NewLinkProcessingService(ogpSvc, linkRepo, messageRepo, channelRepo)
 	message := messageuc.New(messageRepo, systemMessageRepo, userRepo, workspaceRepo, threadRepo, attachmentRepo, pollRepo, mentionRepo, linkRepo,
@@ -153,7 +153,14 @@ func New(client *ent.Client, cfg *config.Config, rdb *goredis.Client, ready func
 	command := commanduc.New(repository.NewReminderRepository(client), userRepo, workspaceRepo, channelRepo, channelAccess, app)
 	scheduled := scheduledmessageuc.New(repository.NewScheduledMessageRepository(client), messageRepo, attachmentRepo, channelAccess, message)
 
-	opts := rpc.HandlerOptions(jwtService, cfg.CORS.AllowedOrigins)
+	limits := rpc.RateLimits{
+		Login:      redis.NewRateLimiter(rdb, "login", 0.5, 20),
+		LoginEmail: redis.NewRateLimiter(rdb, "login-email", 1.0/6, 10),
+		SignUp:     redis.NewRateLimiter(rdb, "signup", 1.0/6, 10),
+		Refresh:    redis.NewRateLimiter(rdb, "refresh", 1, 60),
+		FetchOgp:   redis.NewRateLimiter(rdb, "fetch-ogp", 0.5, 30),
+	}
+	opts := rpc.HandlerOptions(jwtService, sessionRepo, limits, cfg.CORS.AllowedOrigins)
 	mux := http.NewServeMux()
 	mux.Handle(chatv1connect.NewAuthServiceHandler(&rpc.AuthServer{UC: authuc.New(userRepo, sessionRepo, workspaceRepo, invitationRepo, jwtService, passwordSvc,
 		auth.GoogleVerifier{ClientID: cfg.Auth.GoogleOAuthClientID}, googleOAuth, txManager, recorder, hub,
@@ -175,7 +182,7 @@ func New(client *ent.Client, cfg *config.Config, rdb *goredis.Client, ready func
 	mux.Handle(chatv1connect.NewUserGroupServiceHandler(&rpc.UserGroupServer{UC: usergroupuc.New(userGroupRepo, workspaceRepo, userRepo)}, opts...))
 	mux.Handle(chatv1connect.NewBookmarkServiceHandler(&rpc.BookmarkServer{UC: bookmarkuc.New(repository.NewBookmarkRepository(client), outputBuilder, channelAccess)}, opts...))
 	mux.Handle(chatv1connect.NewLinkServiceHandler(&rpc.LinkServer{UC: message}, opts...))
-	mux.Handle(chatv1connect.NewAttachmentServiceHandler(&rpc.AttachmentServer{UC: attachmentuc.New(attachmentRepo, messageRepo, channelAccess, storage)}, opts...))
+	mux.Handle(chatv1connect.NewAttachmentServiceHandler(&rpc.AttachmentServer{UC: attachmentuc.New(attachmentRepo, channelAccess, storage)}, opts...))
 	mux.Handle(chatv1connect.NewSearchServiceHandler(&rpc.SearchServer{UC: searchuc.New(workspaceRepo, channelRepo, messageRepo, searchIndex, userRepo, userGroupRepo, outputBuilder)}, opts...))
 	mux.Handle(chatv1connect.NewMentionServiceHandler(&rpc.MentionServer{UC: message}, opts...))
 	mux.Handle(chatv1connect.NewMessageServiceHandler(&rpc.MessageServer{UC: message}, opts...))

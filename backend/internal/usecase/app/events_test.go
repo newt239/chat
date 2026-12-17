@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/newt239/chat/internal/domain/entity"
+	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	domainservice "github.com/newt239/chat/internal/domain/service"
 	messageuc "github.com/newt239/chat/internal/usecase/message"
@@ -29,6 +30,18 @@ func (stubMentionService) RenderPlain(_ context.Context, body string) (string, e
 	return strings.ReplaceAll(body, "<@u1>", "@bob"), nil
 }
 
+type denyAccess struct {
+	domainservice.ChannelAccessService
+	denied map[string]bool
+}
+
+func (a denyAccess) EnsureChannelAccess(_ context.Context, channelID, userID string) (*entity.Channel, error) {
+	if a.denied[userID] {
+		return nil, domerr.ErrUnauthorized
+	}
+	return &entity.Channel{ID: channelID}, nil
+}
+
 type sent struct {
 	url     string
 	body    []byte
@@ -49,7 +62,8 @@ func TestDispatchSendsSignedEventsToSubscribedApps(t *testing.T) {
 	subscribed := &entity.App{ID: "a1", BotUserID: "bot-1", Permissions: []entity.AppPermission{entity.AppPermissionOutgoingWebhook}, OutgoingURL: &url, OutgoingSecret: &secret}
 	notAllowed := &entity.App{ID: "a2", BotUserID: "bot-2", OutgoingURL: &url, OutgoingSecret: &secret}
 	sender := &recordingSender{}
-	d := NewEventDispatcher(channelAppRepo{apps: []*entity.App{subscribed, notAllowed}}, stubMentionService{}, sender)
+	revoked := &entity.App{ID: "a3", BotUserID: "bot-3", CreatedBy: "gone", Permissions: []entity.AppPermission{entity.AppPermissionOutgoingWebhook}, OutgoingURL: &url, OutgoingSecret: &secret}
+	d := NewEventDispatcher(channelAppRepo{apps: []*entity.App{subscribed, notAllowed, revoked}}, stubMentionService{}, denyAccess{denied: map[string]bool{"gone": true}}, sender)
 	channel := &entity.Channel{ID: "c1", WorkspaceID: "ws", Name: "general"}
 
 	if err := d.NotifyNewMessage(context.Background(), channel, messageuc.MessageOutput{ID: "m1", UserID: "u2", Body: "hi <@u1>"}); err != nil {

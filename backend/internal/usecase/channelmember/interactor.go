@@ -77,8 +77,14 @@ func (i *Interactor) recordSystemMessage(ctx context.Context, ch *entity.Channel
 // ensureCanManageMembers は招待・削除・ロール変更を行えるのがワークスペースの管理者とチャンネルの作成者だけであることを確かめます
 func (i *Interactor) ensureCanManageMembers(ctx context.Context, channelID, operatorID string) (*entity.Channel, error) {
 	ch, err := i.channelAccessSvc.EnsureChannelAccess(ctx, channelID, operatorID)
-	if err != nil || ch.CreatedBy == operatorID {
-		return ch, err
+	if err != nil {
+		return nil, err
+	}
+	if ch.IsDM() {
+		return nil, domerr.ErrCannotModifyDM
+	}
+	if ch.CreatedBy == operatorID {
+		return ch, nil
 	}
 	if _, err := service.EnsureAdmin(ctx, i.workspaceRepo, ch.WorkspaceID, operatorID); err != nil {
 		return nil, err
@@ -197,6 +203,9 @@ func (i *Interactor) LeaveChannel(ctx context.Context, channelID, userID string)
 	}
 	if ch == nil {
 		return domerr.ErrChannelNotFound
+	}
+	if ch.IsDM() {
+		return domerr.ErrCannotModifyDM
 	}
 	return i.removeMember(ctx, ch, userID)
 }

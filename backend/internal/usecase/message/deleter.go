@@ -9,7 +9,7 @@ import (
 
 // DeleteMessage はメッセージとスレッドの返信を削除します。他人のメッセージは権限設定で許可されたロールだけが削除できます
 func (i *Interactor) DeleteMessage(ctx context.Context, input MessageInput) error {
-	message, channel, err := i.channelAccessSvc.EnsureMessageAccess(ctx, input.MessageID, input.UserID)
+	message, channel, err := i.channelAccessSvc.EnsureMessageAccessIncludingDeleted(ctx, input.MessageID, input.UserID)
 	if err != nil {
 		return err
 	}

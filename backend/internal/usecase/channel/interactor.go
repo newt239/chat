@@ -18,7 +18,6 @@ import (
 var (
 	ErrChannelNameExists    = domerr.New(domerr.ErrAlreadyExists, "同じ名前のチャンネルがすでに存在します")
 	ErrMemberNotInWorkspace = domerr.New(domerr.ErrValidation, "ワークスペースのメンバーではないユーザーが含まれています")
-	ErrCannotModifyDM       = domerr.New(domerr.ErrFailedPrecondition, "DM とグループ DM は変更できません")
 )
 
 // ChannelRevoker はチャンネルを見られなくなった接続へのリアルタイム配信を止めます
@@ -358,15 +357,12 @@ func (i *Interactor) SetChannelMuted(ctx context.Context, input SetFlagInput) er
 
 // UpdateChannel は DM でないチャンネルを、作成者かワークスペースの管理者だけが変更できます
 func (i *Interactor) UpdateChannel(ctx context.Context, input UpdateChannelInput) (*ChannelOutput, error) {
-	ch, err := i.channelRepo.FindByID(ctx, input.ChannelID)
+	ch, err := i.channelAccessSvc.EnsureChannelAccess(ctx, input.ChannelID, input.UserID)
 	if err != nil {
-		return nil, fmt.Errorf("failed to fetch channel: %w", err)
-	}
-	if ch == nil {
-		return nil, domerr.ErrChannelNotFound
+		return nil, err
 	}
 	if ch.IsDM() {
-		return nil, ErrCannotModifyDM
+		return nil, domerr.ErrCannotModifyDM
 	}
 	member, err := domainservice.EnsureMember(ctx, i.workspaceRepo, ch.WorkspaceID, input.UserID)
 	if err != nil {

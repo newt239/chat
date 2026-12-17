@@ -6,16 +6,35 @@ import (
 	"fmt"
 	"net"
 	"net/http"
+	"slices"
 	"time"
 )
 
 // ErrBlockedAddress は内部ネットワーク宛のリクエストを拒否したことを表します
 var ErrBlockedAddress = errors.New("内部ネットワーク宛の URL には接続できません")
 
-// isBlockedIP はループバック・プライベート・リンクローカル（クラウドのメタデータ含む）を弾きます
+// 標準ライブラリの判定にない、公開インターネットではない範囲
+var blockedNetworks = func() []*net.IPNet {
+	var networks []*net.IPNet
+	for _, cidr := range []string{
+		"0.0.0.0/8",     // このネットワーク
+		"100.64.0.0/10", // CGNAT
+		"192.0.0.0/24",  // IETF プロトコル割り当て
+		"198.18.0.0/15", // ベンチマーク用
+		"240.0.0.0/4",   // 予約済み
+		"64:ff9b::/96",  // NAT64。IPv4 の内部アドレスへ変換される
+	} {
+		_, network, _ := net.ParseCIDR(cidr)
+		networks = append(networks, network)
+	}
+	return networks
+}()
+
+// isBlockedIP はループバック・プライベート・リンクローカル（クラウドのメタデータ含む）・CGNAT などを弾きます
 func isBlockedIP(ip net.IP) bool {
 	return ip.IsLoopback() || ip.IsPrivate() || ip.IsLinkLocalUnicast() ||
-		ip.IsLinkLocalMulticast() || ip.IsUnspecified() || ip.IsMulticast()
+		ip.IsLinkLocalMulticast() || ip.IsUnspecified() || ip.IsMulticast() ||
+		slices.ContainsFunc(blockedNetworks, func(n *net.IPNet) bool { return n.Contains(ip) })
 }
 
 // NewClient は内部ネットワーク宛の接続を拒否する HTTP クライアントを作ります

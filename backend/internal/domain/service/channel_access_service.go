@@ -11,8 +11,10 @@ import (
 
 type ChannelAccessService interface {
 	EnsureChannelAccess(ctx context.Context, channelID string, userID string) (*entity.Channel, error)
-	// EnsureMessageAccess はメッセージがあり、そのチャンネルを閲覧できることを確かめます
+	// EnsureMessageAccess は削除されていないメッセージがあり、そのチャンネルを閲覧できることを確かめます
 	EnsureMessageAccess(ctx context.Context, messageID string, userID string) (*entity.Message, *entity.Channel, error)
+	// EnsureMessageAccessIncludingDeleted は削除済みのメッセージも返します。削除済みかどうかを呼び出し側が判定するときだけ使います
+	EnsureMessageAccessIncludingDeleted(ctx context.Context, messageID string, userID string) (*entity.Message, *entity.Channel, error)
 	// EnsureChannelMember は閲覧権限に加えて、チャンネルに参加していることを確かめます
 	EnsureChannelMember(ctx context.Context, channelID string, userID string) (*entity.Channel, error)
 	// FilterAccessible は公開チャンネルと参加中の非公開チャンネルだけを残します
@@ -74,6 +76,17 @@ func (s *channelAccessService) EnsureChannelAccess(ctx context.Context, channelI
 }
 
 func (s *channelAccessService) EnsureMessageAccess(ctx context.Context, messageID string, userID string) (*entity.Message, *entity.Channel, error) {
+	msg, ch, err := s.EnsureMessageAccessIncludingDeleted(ctx, messageID, userID)
+	if err != nil {
+		return nil, nil, err
+	}
+	if msg.DeletedAt != nil {
+		return nil, nil, domerr.ErrMessageNotFound
+	}
+	return msg, ch, nil
+}
+
+func (s *channelAccessService) EnsureMessageAccessIncludingDeleted(ctx context.Context, messageID string, userID string) (*entity.Message, *entity.Channel, error) {
 	msg, err := s.messageRepo.FindByID(ctx, messageID)
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to load message: %w", err)

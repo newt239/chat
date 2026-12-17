@@ -8,6 +8,7 @@ import (
 	"github.com/newt239/chat/ent/channel"
 	"github.com/newt239/chat/ent/scheduledmessage"
 	"github.com/newt239/chat/internal/domain/entity"
+	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
 )
@@ -100,12 +101,17 @@ func (r *scheduledMessageRepository) Reschedule(ctx context.Context, id string, 
 	if err != nil {
 		return err
 	}
-	return transaction.ResolveClient(ctx, r.client).ScheduledMessage.UpdateOneID(sid).
+	updated, err := transaction.ResolveClient(ctx, r.client).ScheduledMessage.Update().
+		Where(scheduledmessage.ID(sid), scheduledmessage.StatusIn(scheduledmessage.StatusScheduled, scheduledmessage.StatusFailed)).
 		SetBody(body).
 		SetScheduledAt(scheduledAt).
 		SetStatus(scheduledmessage.StatusScheduled).
 		ClearFailureReason().
-		Exec(ctx)
+		Save(ctx)
+	if err == nil && updated == 0 {
+		return domerr.ErrScheduledNotEditable
+	}
+	return err
 }
 
 func (r *scheduledMessageRepository) Delete(ctx context.Context, id string) error {

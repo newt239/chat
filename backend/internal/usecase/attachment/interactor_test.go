@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/newt239/chat/internal/domain/entity"
+	domerr "github.com/newt239/chat/internal/domain/errors"
 	domainrepository "github.com/newt239/chat/internal/domain/repository"
 	"github.com/newt239/chat/internal/domain/service"
 )
@@ -33,6 +34,13 @@ type stubChannelAccess struct {
 
 func (stubChannelAccess) EnsureChannelAccess(_ context.Context, channelID string, _ string) (*entity.Channel, error) {
 	return &entity.Channel{ID: channelID}, nil
+}
+
+func (stubChannelAccess) EnsureMessageAccess(_ context.Context, messageID string, _ string) (*entity.Message, *entity.Channel, error) {
+	if messageID == "deleted" {
+		return nil, nil, domerr.ErrMessageNotFound
+	}
+	return &entity.Message{ID: messageID}, &entity.Channel{ID: "ch1"}, nil
 }
 
 type stubStorage struct {
@@ -62,7 +70,7 @@ func (s *stubStorage) DeleteObject(context.Context, string) error {
 func TestPresignStoresMediaMetadata(t *testing.T) {
 	repo := &stubAttachmentRepo{}
 	storage := &stubStorage{}
-	interactor := New(repo, nil, stubChannelAccess{}, storage)
+	interactor := New(repo, stubChannelAccess{}, storage)
 	width, height, duration := int32(1920), int32(1080), 84.5
 
 	_, err := interactor.Presign(context.Background(), PresignInput{
@@ -106,7 +114,7 @@ func TestNormalizeMimeType(t *testing.T) {
 func TestPresignThumbnail(t *testing.T) {
 	repo := &stubAttachmentRepo{}
 	storage := &stubStorage{}
-	interactor := New(repo, nil, stubChannelAccess{}, storage)
+	interactor := New(repo, stubChannelAccess{}, storage)
 	thumbnail := &ThumbnailInput{MimeType: "image/jpeg", SizeBytes: 300, Width: 640, Height: 360}
 
 	out, err := interactor.Presign(context.Background(), PresignInput{
@@ -136,7 +144,7 @@ func TestPresignThumbnail(t *testing.T) {
 
 func TestGetDownloadURLThumbnail(t *testing.T) {
 	repo := &stubAttachmentRepo{found: &entity.Attachment{ID: "a1", ChannelID: "ch1", StorageKey: "attachments/ch1/a1"}}
-	interactor := New(repo, nil, stubChannelAccess{}, &stubStorage{})
+	interactor := New(repo, stubChannelAccess{}, &stubStorage{})
 
 	if _, err := interactor.GetDownloadURL(context.Background(), "u1", "a1", true); !errors.Is(err, ErrThumbnailNotFound) {
 		t.Errorf("サムネイルがないときのエラー = %v", err)
@@ -150,5 +158,15 @@ func TestGetDownloadURLThumbnail(t *testing.T) {
 	url, err = interactor.GetDownloadURL(context.Background(), "u1", "a1", false)
 	if err != nil || !strings.HasSuffix(url, "attachments/ch1/a1") {
 		t.Errorf("本体の URL = %v, %v", url, err)
+	}
+}
+
+func TestGetDownloadURLHidesDeletedMessageAttachment(t *testing.T) {
+	deleted := "deleted"
+	repo := &stubAttachmentRepo{found: &entity.Attachment{ID: "a1", ChannelID: "ch1", MessageID: &deleted, StorageKey: "attachments/ch1/a1"}}
+	interactor := New(repo, stubChannelAccess{}, &stubStorage{})
+
+	if _, err := interactor.GetDownloadURL(context.Background(), "u1", "a1", false); !errors.Is(err, domerr.ErrMessageNotFound) {
+		t.Errorf("削除済みメッセージの添付は取得できないはず: %v", err)
 	}
 }

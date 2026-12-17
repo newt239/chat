@@ -2,11 +2,13 @@ package repository
 
 import (
 	"context"
+	"errors"
 	"sync"
 	"testing"
 	"time"
 
 	"github.com/newt239/chat/internal/domain/entity"
+	domerr "github.com/newt239/chat/internal/domain/errors"
 	"github.com/newt239/chat/internal/infrastructure/transaction"
 )
 
@@ -69,6 +71,16 @@ func TestScheduledMessageClaimDueSkipsLockedRows(t *testing.T) {
 	rescheduled, _ := repo.FindByID(ctx, future.ID)
 	if rescheduled.Status != entity.ScheduledMessageScheduled || rescheduled.FailureReason != nil || rescheduled.Body != "直した" {
 		t.Errorf("失敗した予約が予約中に戻っていません: %+v", rescheduled)
+	}
+
+	if _, err := repo.Claim(ctx, future.ID); err != nil {
+		t.Fatalf("取り出しに失敗しました: %v", err)
+	}
+	if err := repo.Reschedule(ctx, future.ID, "送信中に変更", now.Add(3*time.Hour)); !errors.Is(err, domerr.ErrScheduledNotEditable) {
+		t.Errorf("送信中の予約は変更できないはず: %v", err)
+	}
+	if err := repo.MarkFailed(ctx, future.ID, "戻す"); err != nil {
+		t.Fatal(err)
 	}
 
 	// 送信中のまま止まった予約は失敗に戻し、今すぐ送信で送り直せるようにする
