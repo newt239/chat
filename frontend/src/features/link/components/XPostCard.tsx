@@ -28,7 +28,13 @@ export const XPostCard = ({ url, ogp, post }: XPostCardProps) => {
       <div className="flex flex-col gap-2 px-3 pt-2.5 pb-3">
         <div className="flex items-center gap-2">
           {!hasMedia && ogp.imageUrl && (
-            <img src={ogp.imageUrl} alt="" className="size-9 shrink-0 rounded-full object-cover" />
+            <img
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              src={ogp.imageUrl}
+              alt=""
+              className="size-9 shrink-0 rounded-full object-cover"
+            />
           )}
           <div className="flex min-w-0 flex-1 flex-col">
             <span className="truncate text-body-sm font-semibold text-text">{post.authorName}</span>
@@ -44,6 +50,8 @@ export const XPostCard = ({ url, ogp, post }: XPostCardProps) => {
       </div>
       {hasMedia && ogp.imageUrl && (
         <img
+          loading="lazy"
+          referrerPolicy="no-referrer"
           src={ogp.imageUrl}
           alt=""
           className="block max-h-80 w-full border-t border-border object-cover"

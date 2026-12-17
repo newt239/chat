@@ -27,7 +27,13 @@ export const YouTubeCard = ({ url, ogp, video }: YouTubeCardProps) => {
         aria-label={t("link.youtube.play")}
         className={`relative block aspect-video w-full bg-media ${focusRing}`}
       >
-        <img src={thumbnail} alt="" className="block size-full object-cover" />
+        <img
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          src={thumbnail}
+          alt=""
+          className="block size-full object-cover"
+        />
         <span className="absolute inset-0 m-auto grid h-10 w-14 place-items-center rounded-xl bg-media/72 text-media-fg [&_svg]:size-5">
           <IconPlayerPlayFilled aria-hidden />
         </span>

@@ -34,10 +34,19 @@ describe("takeGoogleOAuthResult", () => {
     expect(takeGoogleOAuthResult(`${CALLBACK}?code=c1&state=${state}`)).toBeNull();
   });
 
-  test("state が一致しなければ失敗にする", async () => {
-    await start();
+  test("state が一致しなければ失敗にし、進行中の要求は残す", async () => {
+    const state = await start();
 
     expect(takeGoogleOAuthResult(`${CALLBACK}?code=c1&state=forged`)).toEqual({ type: "error" });
+    expect(takeGoogleOAuthResult(`${CALLBACK}?code=c1&state=${state}`)).toMatchObject({
+      type: "success",
+    });
+  });
+
+  test("保存した要求が壊れていれば失敗にする", () => {
+    localStorage.setItem("google-oauth-pending", "{");
+
+    expect(takeGoogleOAuthResult(`${CALLBACK}?code=c1&state=s`)).toEqual({ type: "error" });
   });
 
   test("Google でキャンセルされたら失敗にする", async () => {

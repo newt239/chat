@@ -28,7 +28,7 @@ export const OgpCard = ({ url, ogp, onRemove }: OgpCardProps) => {
       )}
       <div className="flex flex-col gap-0.5 px-3 pt-2 pb-2.5">
         <span className="truncate text-caption text-muted">
-          {ogp.siteName || new URL(url).hostname}
+          {ogp.siteName || (URL.parse(url)?.hostname ?? url)}
         </span>
         <a
           href={url}
@@ -46,6 +46,8 @@ export const OgpCard = ({ url, ogp, onRemove }: OgpCardProps) => {
         <img
           src={ogp.imageUrl}
           alt=""
+          loading="lazy"
+          referrerPolicy="no-referrer"
           className="block aspect-1200/630 w-full border-t border-border object-cover"
         />
       )}
